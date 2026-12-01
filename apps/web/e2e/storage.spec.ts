@@ -169,7 +169,7 @@ test('daily tidy-up: clears only what is safe to clear, and never anything not y
   // Plant things for it to find, straight into the phone's database.
   const before = await a.evaluate(
     () =>
-      new Promise<{ ops: number }>((resolve, reject) => {
+      new Promise<{ ops: number; kept: string[] }>((resolve, reject) => {
         const open = indexedDB.open('trek');
         open.onerror = () => reject(open.error);
         open.onsuccess = () => {
@@ -192,10 +192,13 @@ test('daily tidy-up: clears only what is safe to clear, and never anything not y
             tx.objectStore('packs').put({ name: 'mumbai-20261124', bytes: 19092286, chunkSize: 2097152, have: 1, done: 0, updatedAt: now - 1 * day }); // still in progress: stays
             tx.objectStore('packs').put({ name: 'trek-z15-20250101.pmtiles', bytes: 1000, chunkSize: 2097152, have: 1, done: 1, updatedAt: now - 300 * day }); // old map, no new one yet: stays
           };
-          let ops = 0;
           tx.oncomplete = () => {
-            const count = db.transaction('ops').objectStore('ops').count();
-            count.onsuccess = () => ((ops = count.result), resolve({ ops }));
+            // The real trip's changes, by key. The app may add new ones of its own while the test runs, so the check below is that none of these go.
+            const all = db.transaction('ops').objectStore('ops').getAll();
+            all.onsuccess = () => {
+              const list = all.result as { trip: string; device: string; seq: number }[];
+              resolve({ ops: list.length, kept: list.filter((o) => o.trip !== 'tripthatisnotherenow00').map((o) => `${o.trip}|${o.device}|${o.seq}`) });
+            };
           };
         };
       }),
@@ -207,17 +210,18 @@ test('daily tidy-up: clears only what is safe to clear, and never anything not y
 
   const after = await a.evaluate(
     () =>
-      new Promise<{ files: string[]; packs: string[]; ops: number; strayOps: number }>((resolve, reject) => {
+      new Promise<{ files: string[]; packs: string[]; ops: number; strayOps: number; keys: string[] }>((resolve, reject) => {
         const open = indexedDB.open('trek');
         open.onerror = () => reject(open.error);
         open.onsuccess = () => {
           const tx = open.result.transaction(['files', 'ops', 'packs']);
-          const out = { files: [] as string[], packs: [] as string[], ops: 0, strayOps: 0 };
+          const out = { files: [] as string[], packs: [] as string[], ops: 0, strayOps: 0, keys: [] as string[] };
           tx.objectStore('files').getAllKeys().onsuccess = (e) => (out.files = ((e.target as IDBRequest<string[]>).result).map((k) => k[0]!));
           tx.objectStore('packs').getAllKeys().onsuccess = (e) => (out.packs = (e.target as IDBRequest<string[]>).result);
           tx.objectStore('ops').getAll().onsuccess = (e) => {
-            const all = (e.target as IDBRequest<{ trip: string }[]>).result;
+            const all = (e.target as IDBRequest<{ trip: string; device: string; seq: number }[]>).result;
             out.ops = all.length;
+            out.keys = all.map((o) => `${o.trip}|${o.device}|${o.seq}`);
             out.strayOps = all.filter((o) => o.trip === 'tripthatisnotherenow00').length;
           };
           tx.oncomplete = () => resolve(out);
@@ -227,7 +231,7 @@ test('daily tidy-up: clears only what is safe to clear, and never anything not y
   expect(after.files.sort()).toEqual(['b', 'c']); // the unsent one and the recent one are kept
   expect(after.packs.sort()).toEqual(['mumbai-20261124', 'trek-z15-20250101.pmtiles']);
   expect(after.strayOps).toBe(0);
-  expect(after.ops).toBe(before.ops - 1); // every change of the real trip is still there
+  expect(before.kept.filter((key) => !after.keys.includes(key))).toEqual([]); // every change of the real trip is still there
   // Running it again finds nothing more.
   await a.getByRole('button', { name: 'Tidy up now' }).click();
   await expect(a.getByRole('status').filter({ hasText: 'Last run' })).toContainText('nothing needed clearing');

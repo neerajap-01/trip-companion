@@ -366,7 +366,7 @@ test('money, the Splitwise way: several payers, percentages, a two-person expens
   const b = await join_(phoneB, invite, 'Bala');
   await join_(phoneC, invite, 'Chitra');
   await a.getByRole('link', { name: 'Money' }).click();
-  await expect(a.getByRole('button', { name: /Chitra/ })).toBeVisible({ timeout: 15_000 });
+  await expect(a.getByRole('main').getByRole('button', { name: /^Chitra/ })).toBeVisible({ timeout: 15_000 });
   const sheet = a.getByRole('dialog');
   const money = (text: string | RegExp) => a.getByRole('main').getByText(text);
 
