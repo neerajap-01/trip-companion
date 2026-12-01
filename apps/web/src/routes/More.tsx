@@ -208,7 +208,7 @@ export function More() {
 
         <Section title="App">
           <List>
-            <Go to="/settings" className="lg:hidden" icon={<SettingsIcon className={ICON} aria-hidden />} title="Settings" detail="Theme, sounds, notifications, backup" />
+            <Go to="/settings" className="lg:hidden" icon={<SettingsIcon className={ICON} aria-hidden />} title="Settings" detail={readOnly ? 'Theme and sounds' : 'Theme, sounds, notifications, backup'} />
             <Go to="/permissions" className="lg:hidden" icon={<ShieldCheck className={ICON} aria-hidden />} title="Permissions" detail="Microphone, camera, location: check and fix" />
             <Go to="/storage" className="lg:hidden" icon={<HardDrive className={ICON} aria-hidden />} title="Storage" detail={`What is kept on this ${DEVICE}, and freeing space`} />
             <Do onClick={() => setReportOpen(true)} icon={<LifeBuoy className={ICON} aria-hidden />} title="Report a problem" detail="Something went wrong? Tell the person who runs the app" />
