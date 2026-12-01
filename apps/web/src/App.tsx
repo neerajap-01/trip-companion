@@ -33,6 +33,8 @@ import { Archive } from 'lucide-react';
 import { onRefused } from '@/lib/store.ts';
 import { toast } from '@/ui/Toast.tsx';
 import { NudgeInbox } from '@/features/group/NudgeInbox.tsx';
+import { OffRouteBar } from '@/features/map/OffRouteBar.tsx';
+import { useOffRouteWatch } from '@/features/map/offroute.ts';
 import { DownloadPill } from '@/features/map/DownloadPill.tsx';
 import { resumeDownloadsFor } from '@/lib/downloads.ts';
 import { useDocCopies } from '@/lib/docCopies.ts';
@@ -147,6 +149,8 @@ function GroupServices() {
   useEffect(() => resumeDownloadsFor(tripId, tripKey), [tripId, tripKey]);
   // The group's shared documents (permits, boarding passes) come to this phone by themselves, ready for no signal.
   useDocCopies(tripId);
+  // A wrong turn is noticed on any screen, not only the map.
+  useOffRouteWatch();
   return (
     <>
       <VoiceInbox />
@@ -155,6 +159,7 @@ function GroupServices() {
       <Pocket />
       <LocalNotifier />
       <NudgeInbox />
+      <OffRouteBar />
       <DownloadPill />
       <PinSheets />
     </>

@@ -1,6 +1,7 @@
 import { Download, Upload } from 'lucide-react';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { InstallRow } from '@/features/Install.tsx';
+import { offRouteOn, setOffRouteOn } from '@/features/map/offroute.ts';
 import { DEVICE } from '@/lib/device.ts';
 import { setSoundMuted, soundMuted } from '@/lib/prefs.ts';
 import { disablePush, enablePush, pushState } from '@/lib/push.ts';
@@ -19,6 +20,7 @@ export function Settings() {
   const lite = useSyncExternalStore(liteMode.subscribe, liteMode.get);
   const muted = useSyncExternalStore(soundMuted.subscribe, soundMuted.get);
   const push = useSyncExternalStore(pushState.subscribe, pushState.get);
+  const offRouteWarning = useSyncExternalStore(offRouteOn.subscribe, offRouteOn.get);
   const [message, setMessage] = useState<{ tone: 'ok' | 'danger' | 'warn'; text: string } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -69,7 +71,9 @@ export function Settings() {
         </Section>
 
         <Section title="Sounds and notifications">
-          <Toggle label="Mute sounds" detail="No walkie-talkie or alert sounds from the app. A call for help is still heard." on={muted} onChange={setSoundMuted} />
+          <Toggle label="Mute sounds" detail="No walkie-talkie, alert or off-route sounds from the app. A call for help is still heard." on={muted} onChange={setSoundMuted} />
+          {/* A saved copy has no walk to follow. */}
+          {!readOnly && <Toggle label="Warn me when I leave the route" detail="A short soft sound when you walk away from the group's route or today's walk, with the way back on the map. Works while the app is open; pocket mode keeps it open." on={offRouteWarning} onChange={setOffRouteOn} />}
           {/* A saved copy is never sent anything, so there is nothing to be notified of. */}
           {!readOnly && <Toggle
             label="Notifications"

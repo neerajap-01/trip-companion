@@ -3,7 +3,7 @@ import { PersonButton } from '@/features/group/PersonButton.tsx';
 import { describeDate } from '@trek/core';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Flag, Moon, Check, ChevronDown, ChevronUp, Download, Ellipsis, FileUp, Footprints, Link2, Play, Radio, Square, Trash2, Layers, LocateFixed, MapPinPlus, Maximize2, MessageSquare, Minimize2, Minus, Mountain, Plus, Route, Search, UserRound, Users, X } from 'lucide-react';
+import { Flag, Moon, Check, ChevronDown, ChevronUp, Download, Ellipsis, FileUp, Footprints, Link2, Play, Radio, Square, Trash2, Layers, LocateFixed, Volume2, VolumeX, MapPinPlus, Maximize2, MessageSquare, Minimize2, Minus, Mountain, Plus, Route, Search, UserRound, Users, X } from 'lucide-react';
 import { pocketMode } from '@/features/Pocket.tsx';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { km, pathBetween, pathStats, PLACE_BY_ID, haversine, type PathLeg } from '@/features/map/geo.ts';
@@ -14,13 +14,14 @@ import { chooseRoute, deleteRoute, routeFromFile, routeFromLink, routePreview, s
 import { lastFix } from '@/lib/position.ts';
 import { MapsList } from '@/features/map/MapsList.tsx';
 import { duration, recording, recordingSmall, startTrack, stopTrack, useTracks } from '@/features/map/tracking.ts';
+import { offRoute, quietOffRoute, reportFix, roughly, showWayBack, wayWord } from '@/features/map/offroute.ts';
 import { toast } from '@/ui/Toast.tsx';
 import { onlineMembers } from '@/lib/sync.ts';
 import { avatarOf, MemberAvatar } from '@/ui/avatars.tsx';
 import { PLACES } from '@/features/map/places.ts';
 import poisJson from '@/data/pois.json';
 import { cardinal, requestCompass, useContinuousAngle, useHeading } from '@/lib/heading.ts';
-import { getPref, INSECURE_REASON, insecureAddress } from '@/lib/prefs.ts';
+import { getPref, INSECURE_REASON, insecureAddress, setSoundMuted, soundMuted } from '@/lib/prefs.ts';
 import { SosContent } from './Sos.tsx';
 import { List, Row } from '@/ui/bits.tsx';
 import { TextInput } from '@/ui/fields.tsx';
@@ -419,6 +420,23 @@ export function MapScreen() {
   }, [preview]);
   const startAt = useMemo(() => lastFix(), []);
 
+  // Off the route: the way back is drawn, and a card says how far the route is. Opened from the bar
+  // on another screen, the map goes straight to the way back.
+  const off = useSyncExternalStore(offRoute.subscribe, offRoute.get);
+  const muted = useSyncExternalStore(soundMuted.subscribe, soundMuted.get);
+  const wantWayBack = useSyncExternalStore(showWayBack.subscribe, showWayBack.get);
+  const isOff = !!off;
+  useEffect(() => {
+    if (!wantWayBack || !pack) return;
+    showWayBack.set(false);
+    const line = offRoute.get()?.wayBack ?? [];
+    if (line.length > 0) {
+      setSteering(false);
+      fitLine(line);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantWayBack, isOff, pack]);
+
   // Recording a walk (Start to Stop). While it runs the map behaves like a sat-nav: close in, tipped
   // forward, turning with the phone and staying on the phone's position until the map is dragged.
   const rec = useSyncExternalStore(recording.subscribe, recording.get);
@@ -476,6 +494,7 @@ export function MapScreen() {
     watch.current = navigator.geolocation.watchPosition(
       (pos) => {
         setMe({ lat: pos.coords.latitude, lon: pos.coords.longitude, altitude: pos.coords.altitude, accuracy: pos.coords.accuracy });
+        reportFix(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
         setPref('position', `${pos.coords.latitude},${pos.coords.longitude}`);
         setLocating(false);
         setLocError('');
@@ -589,7 +608,7 @@ export function MapScreen() {
   return (
     <div className={cx('fixed right-0 top-0 left-[var(--nav-w)] overflow-hidden bg-wash', fullscreen ? 'bottom-0 z-40' : 'bottom-[calc(var(--tabbar-h)+var(--safe-bottom))]')}>
       <Suspense fallback={null}>
-        <MapView key={extraMaps.key} pack={pack} extras={extraMaps.maps} terrain={extraMaps.terrain} pins={pins} today={walk} selected={selected} onSelect={setSelected} me={me} focus={command} routes={drawn} hiddenLines={hiddenLines} start={startAt} tracks={tracks} onDrag={() => setSteering(false)} onView={setView} heading={following ? (heading ?? rec?.course ?? null) : null} onPoi={(p) => (setPoi(p), setPerson(null))} onCentre={setCentre} hidden={hidden} people={hiddenLines.includes('people') ? NOBODY : people} onPerson={(id) => (setPerson(id), setSelected(null), setPoi(null))} />
+        <MapView key={extraMaps.key} pack={pack} extras={extraMaps.maps} terrain={extraMaps.terrain} pins={pins} today={walk} selected={selected} onSelect={setSelected} me={me} focus={command} routes={drawn} hiddenLines={hiddenLines} start={startAt} tracks={tracks} wayBack={off?.wayBack} onDrag={() => setSteering(false)} onView={setView} heading={following ? (heading ?? rec?.course ?? null) : null} onPoi={(p) => (setPoi(p), setPerson(null))} onCentre={setCentre} hidden={hidden} people={hiddenLines.includes('people') ? NOBODY : people} onPerson={(id) => (setPerson(id), setSelected(null), setPoi(null))} />
       </Suspense>
 
       {/* The three-dots menu closes when the map behind it is clicked. */}
@@ -654,7 +673,7 @@ export function MapScreen() {
 
       <div className={cx('pointer-events-none absolute inset-x-0 bottom-0 z-10 px-3', fullscreen ? 'pb-[max(12px,var(--safe-bottom))]' : 'pb-3')}>
         {!picking && (
-          <div className={cx('flex items-end justify-end gap-2', !noCard && 'mb-2')}>
+          <div className={cx('flex items-end justify-end gap-2', (!noCard || (off && !toolsOpen)) && 'mb-2')}>
             {/* Left of the buttons, on the same bottom line, so nothing sits underneath pushing them up. */}
             {!toolsOpen && (
               <div className="mr-auto flex flex-col items-start gap-2">
@@ -675,7 +694,8 @@ export function MapScreen() {
               </div>
             )}
             {toolsOpen && (
-              <ul className="pointer-events-auto flex flex-col gap-1.5 rounded-lg border-2 border-ink bg-paper p-1.5">
+              // Rows sit close together so that the whole list fits a phone screen above the day's card.
+              <ul className="pointer-events-auto flex flex-col gap-0.5 rounded-lg border-2 border-ink bg-paper p-1">
                 {[
                   { icon: Users, label: 'People', run: () => setPeopleOpen(true) },
                   { icon: Search, label: 'Find a place', run: () => setSearchOpen(true) },
@@ -692,6 +712,8 @@ export function MapScreen() {
                   { icon: Footprints, label: 'Recorded walks', run: () => setWalksOpen(true) },
                   { icon: Mountain, label: tilted ? 'Flat view' : extraMaps.terrain ? '3D terrain view' : 'Tilted 3D view', run: () => send(tilted ? 'flat' : 'tilt') },
                   { icon: fullscreen ? Minimize2 : Maximize2, label: fullscreen ? 'Leave full screen' : 'Full screen', run: () => mapFullscreen.set(!fullscreen) },
+                  // The same switch as in Settings, within reach while walking.
+                  { icon: muted ? Volume2 : VolumeX, label: muted ? 'Turn sounds on' : 'Mute sounds', run: () => (setSoundMuted(!muted), toast(muted ? 'Sounds are on' : 'Sounds muted. A call for help is still heard.')) },
                 ].map(({ icon: Icon, label, run }) => (
                   <li key={label}>
                     <button type="button" onClick={() => (run(), setToolsOpen(false))} className="flex h-11 w-full items-center gap-3 rounded-md px-2.5 text-left text-sm font-semibold active:bg-wash">
@@ -727,6 +749,19 @@ export function MapScreen() {
         {locError && (
           <div className="pointer-events-auto mb-2">
             <Notice tone="warn">{locError}</Notice>
+          </div>
+        )}
+        {/* Out of the way while the menu is open, so the menu has the room it needs. */}
+        {off && !picking && !preview && !toolsOpen && (
+          <div className="pointer-events-auto mb-2 rounded-lg border-2 border-ink bg-amber-wash p-3" role="region" aria-label="Off the route">
+            <p className="font-bold">You are off the route</p>
+            <p className="text-sm">
+              It is about {roughly(off.distanceM)} to the {wayWord(off.bearing)}. The dashed red line is the way you came: going back along it is the surest way.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button onClick={() => (setSteering(false), fitLine(off.wayBack))}>Show the way back</Button>
+              {!off.quiet && <Button onClick={() => (quietOffRoute(), toast('No more warnings until you are back on the route'))}>Stop warning me</Button>}
+            </div>
           </div>
         )}
         {picking ? (

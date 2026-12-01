@@ -108,6 +108,8 @@ interface Props {
   start?: { lat: number; lon: number } | null;
   /** Recorded walks to draw. `live` is the one being recorded now. */
   tracks?: { id: string; line: [number, number][]; live?: boolean }[];
+  /** While the person is off the route: the way they came, back to where they left it. */
+  wayBack?: [number, number][];
   /** Called when the person moves the map with a finger (so the screen can stop re-centring it). */
   onDrag?: () => void;
   /** When set, the map turns so that this compass heading points up the screen. */
@@ -173,6 +175,12 @@ const trackData = (tracks: { id: string; line: [number, number][]; live?: boolea
   features: tracks.filter((t) => t.line.length > 1).map((t) => ({ type: 'Feature' as const, properties: { id: t.id, live: !!t.live }, geometry: { type: 'LineString' as const, coordinates: t.line } })),
 });
 
+const NO_LINE: [number, number][] = [];
+const wayBackData = (line: [number, number][]) => ({
+  type: 'FeatureCollection' as const,
+  features: line.length > 1 ? [{ type: 'Feature' as const, properties: {}, geometry: { type: 'LineString' as const, coordinates: line } }] : [],
+});
+
 const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const toFeature = (line: number[][], properties = {}) => ({ type: 'Feature' as const, properties, geometry: { type: 'LineString' as const, coordinates: line.map(([lon, lat]) => [lon!, lat!]) } });
 const boundsOf = (lines: number[][][]): LngLatBoundsLike | null => {
@@ -182,7 +190,7 @@ const boundsOf = (lines: number[][][]): LngLatBoundsLike | null => {
 };
 
 /** The map itself. Everything it draws comes from files on the phone: no tile is ever fetched from the network. */
-export function MapView({ pack, extras = [], terrain = null, pins, people = [], onPerson, today, selected, onSelect, me, focus, onView, heading = null, onPoi, onCentre, hidden = [], tracks = [], onDrag, routes = [], hiddenLines = [], start = null }: Props) {
+export function MapView({ pack, extras = [], terrain = null, pins, people = [], onPerson, today, selected, onSelect, me, focus, onView, heading = null, onPoi, onCentre, hidden = [], tracks = [], wayBack = NO_LINE, onDrag, routes = [], hiddenLines = [], start = null }: Props) {
   const startRef = useRef(start);
   const routesRef = useRef(routes);
   routesRef.current = routes;
@@ -192,6 +200,8 @@ export function MapView({ pack, extras = [], terrain = null, pins, people = [], 
   onDragRef.current = onDrag;
   const tracksRef = useRef(tracks);
   tracksRef.current = tracks;
+  const wayBackRef = useRef(wayBack);
+  wayBackRef.current = wayBack;
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markers = useRef(new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement }>());
@@ -304,6 +314,7 @@ export function MapView({ pack, extras = [], terrain = null, pins, people = [], 
       map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: LEGS.map((l) => toFeature(l.line)) } });
       map.addSource('today', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addSource('tracks', { type: 'geojson', data: trackData(tracksRef.current) });
+      map.addSource('wayback', { type: 'geojson', data: wayBackData(wayBackRef.current) });
       map.addSource('routes', { type: 'geojson', data: routeData(routesRef.current) });
       map.addSource('pois', {
         type: 'geojson',
@@ -323,6 +334,9 @@ export function MapView({ pack, extras = [], terrain = null, pins, people = [], 
       // Walks people actually recorded: a white edge and a strong blue, brighter for the one in progress.
       map.addLayer({ id: 'tracks-casing', type: 'line', source: 'tracks', layout: lineLayout, paint: { 'line-color': '#ffffff', 'line-width': 7 } });
       map.addLayer({ id: 'tracks', type: 'line', source: 'tracks', layout: lineLayout, paint: { 'line-color': ['case', ['get', 'live'], '#0b66ff', '#5a3fd6'], 'line-width': 4 } });
+      // Off the route: the way back, dashed, over everything else that is a line.
+      map.addLayer({ id: 'wayback-casing', type: 'line', source: 'wayback', layout: lineLayout, paint: { 'line-color': '#ffffff', 'line-width': 8 } });
+      map.addLayer({ id: 'wayback', type: 'line', source: 'wayback', layout: lineLayout, paint: { 'line-color': '#c8102e', 'line-width': 4, 'line-dasharray': [0.6, 1.6] } });
       // Minor places stay quiet: small dots that only appear once zoomed in.
       map.addLayer({ id: 'poi-lodges', type: 'circle', source: 'pois', minzoom: 14, filter: ['==', ['get', 'kind'], 'lodge'], paint: { 'circle-radius': 3, 'circle-color': cssVar('--ink-soft'), 'circle-stroke-color': snow, 'circle-stroke-width': 1 } });
       map.addLayer({ id: 'poi-water', type: 'circle', source: 'pois', minzoom: 12.5, filter: ['==', ['get', 'kind'], 'drinking-water'], paint: { 'circle-radius': 4.5, 'circle-color': cssVar('--glacier'), 'circle-stroke-color': snow, 'circle-stroke-width': 1.5 } });
@@ -462,6 +476,10 @@ export function MapView({ pack, extras = [], terrain = null, pins, people = [], 
   useEffect(() => {
     (mapRef.current?.getSource('tracks') as GeoJSONSource | undefined)?.setData(trackData(tracks));
   }, [tracks]);
+
+  useEffect(() => {
+    (mapRef.current?.getSource('wayback') as GeoJSONSource | undefined)?.setData(wayBackData(wayBack));
+  }, [wayBack]);
 
   useEffect(() => {
     (mapRef.current?.getSource('routes') as GeoJSONSource | undefined)?.setData(routeData(routes));

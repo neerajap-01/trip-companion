@@ -12,6 +12,7 @@ import { createStore } from '@/lib/prefs.ts';
 import { commit } from '@/lib/store.ts';
 import { useEntities, useTrip } from '@/lib/trip.tsx';
 import { haversine } from './geo.ts';
+import { reportFix } from './offroute.ts';
 
 export interface Recording {
   id: string;
@@ -94,6 +95,7 @@ export function startTrack(trip: string, member: string): string {
       const now = recording.get();
       if (!now) return;
       const here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      reportFix(here.lat, here.lon, pos.coords.accuracy);
       if (pos.coords.accuracy > MAX_ACCURACY_M) return recording.set({ ...now, at: now.at ?? here, problem: 'Waiting for a sharper GPS fix…' });
       const last = now.line[now.line.length - 1];
       const moved = last ? haversine({ lat: last[1], lon: last[0] }, here) : Infinity;

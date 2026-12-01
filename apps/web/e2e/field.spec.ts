@@ -1484,3 +1484,98 @@ test('a person\'s picture opens their profile wherever it is shown; the map\'s p
   await phoneA.close();
   await phoneB.close();
 });
+
+test('a wrong turn: leaving the route is said once on any screen, the map shows the way back, mute is in the map menu, and coming back is confirmed', async ({ browser }) => {
+  const invite = freshTrip();
+  // On the trail between Chhomrong and Sinuwa.
+  const ON = { latitude: 28.42618, longitude: 83.82264 };
+  const phone = await browser.newContext({ permissions: ['geolocation'], geolocation: { ...ON, accuracy: 8 } });
+  // Count the notes the app plays, since a test cannot listen.
+  await phone.addInitScript(() => {
+    const w = window as unknown as { __notes: number };
+    w.__notes = 0;
+    const make = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function (this: AudioContext) {
+      w.__notes += 1;
+      return make.call(this);
+    };
+  });
+  const a = await join_(phone, invite, 'Asha');
+  const notes = () => a.evaluate(() => (window as unknown as { __notes: number }).__notes);
+  /** Walk away from the trail to the south-east: `step` 2 is about 130 m off it, 3 about 195 m. */
+  const at = (step: number) => phone.setGeolocation({ latitude: ON.latitude - step * 0.0005, longitude: ON.longitude + step * 0.0006, accuracy: 8 });
+
+  await a.goto('/map');
+  await a.getByRole('button', { name: /Download the map/ }).click();
+  await a.locator('canvas').waitFor({ timeout: 120_000 });
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.getByRole('button', { name: 'Routes', exact: true }).click();
+  await a.getByRole('dialog').getByRole('button', { name: 'Use Ghandruk to Base Camp for the group' }).click();
+  await expect(a.getByRole('dialog').getByRole('listitem').filter({ hasText: 'Ghandruk to Base Camp' })).toContainText("The group's route");
+  await a.keyboard.press('Escape');
+
+  // Standing on the route, on another screen altogether: nothing is said.
+  await a.getByRole('link', { name: 'Plan' }).click();
+  await at(0.01);
+  await a.waitForTimeout(1500);
+  await expect(a.getByRole('alert')).toHaveCount(0);
+
+  // One stray position is not a wrong turn. Several in a row, over ten seconds, is.
+  await at(2);
+  await a.waitForTimeout(1500);
+  await expect(a.getByRole('alert')).toHaveCount(0);
+  const before = await notes();
+  for (const step of [2.2, 2.4, 2.6, 2.8, 3]) {
+    await a.waitForTimeout(2500);
+    await at(step);
+  }
+  const bar = a.getByRole('alert').filter({ hasText: 'You have left the route' });
+  await expect(bar).toContainText(/\(\d{3} m away\)\. Tap for the way back\./, { timeout: 10_000 });
+  expect((await notes()) - before).toBe(4); // two soft pairs of notes
+  await a.screenshot({ path: 'test-results/off-route-bar.png' });
+
+  // The bar opens the map on the way back, with how far the route is and which way.
+  await bar.click();
+  const card = a.getByRole('region', { name: 'Off the route' });
+  await expect(card).toContainText('You are off the route');
+  await expect(card).toContainText(/It is about \d{3} m to the (north|north-west|west)\./);
+  await a.waitForTimeout(2500);
+  await a.screenshot({ path: 'test-results/off-route-map.png' });
+
+  // Standing there says nothing more.
+  await at(3.01);
+  await a.waitForTimeout(1500);
+  await expect(a.getByRole('alert')).toHaveCount(0);
+  expect((await notes()) - before).toBe(4);
+
+  // Mute is one tap away in the map's menu, and is the same switch as in Settings.
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.screenshot({ path: 'test-results/map-menu-mute.png' });
+  await a.getByRole('button', { name: 'Mute sounds' }).click();
+  await expect(a.getByText('Sounds muted. A call for help is still heard.')).toBeVisible();
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await expect(a.getByRole('button', { name: 'Turn sounds on' })).toBeVisible();
+  await expect(card).toHaveCount(0); // out of the menu's way while it is open
+  await a.getByRole('button', { name: 'Map tools' }).click();
+
+  // "Stop warning me" is offered once.
+  await card.getByRole('button', { name: 'Stop warning me' }).click();
+  await expect(card.getByRole('button', { name: 'Stop warning me' })).toHaveCount(0);
+  await expect(card.getByRole('button', { name: 'Show the way back' })).toBeVisible();
+
+  // Back on the route: the card goes, it is confirmed, and (being muted) without a sound.
+  const muted = await notes();
+  await at(0.02);
+  await a.waitForTimeout(1500);
+  await at(0.03);
+  await expect(a.getByText('Back on the route')).toBeVisible({ timeout: 10_000 });
+  await expect(card).toHaveCount(0);
+  expect(await notes()).toBe(muted);
+
+  // Settings has the switch for the warning itself, and shows the mute set from the map.
+  await a.goto('/settings');
+  await expect(a.getByRole('switch', { name: /Mute sounds/ })).toBeChecked();
+  await expect(a.getByRole('switch', { name: /Warn me when I leave the route/ })).toBeChecked();
+  await a.screenshot({ path: 'test-results/off-route-settings.png', fullPage: true });
+  await phone.close();
+});
