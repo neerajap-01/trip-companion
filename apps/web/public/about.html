@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Trip Companion: offline group trip app for treks, shared expenses and walkie-talkie</title>
+    <meta name="description" content="A free, open-source web app for group trips and treks: a day-by-day plan, offline maps, shared expenses in two currencies, chat, walkie-talkie and SOS. Everything is saved on the phone first, so it keeps working with no signal." />
+    <link rel="canonical" href="https://trip.neerajpal.dev/about" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Trip Companion" />
+    <meta property="og:title" content="Trip Companion: the group trip app that works with no signal" />
+    <meta property="og:description" content="The plan, the money and each other. One place for the whole group, and it keeps working when the signal does not." />
+    <meta property="og:url" content="https://trip.neerajpal.dev/about" />
+    <meta property="og:image" content="https://trip.neerajpal.dev/social-preview.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Trip Companion: offline first, shared expenses, walkie-talkie, open source" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Trip Companion: the group trip app that works with no signal" />
+    <meta name="twitter:description" content="The plan, the money and each other. One place for the whole group, and it keeps working when the signal does not." />
+    <meta name="twitter:image" content="https://trip.neerajpal.dev/social-preview.png" />
+    <meta name="twitter:image:alt" content="Trip Companion: offline first, shared expenses, walkie-talkie, open source" />
+    <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1a33" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Trip Companion",
+        "url": "https://trip.neerajpal.dev/",
+        "description": "A free, open-source app for group trips and treks: a day-by-day plan, offline maps, shared expenses, chat, walkie-talkie and SOS. It keeps working with no signal.",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Android, iOS, Windows, macOS, Linux (any modern browser)",
+        "browserRequirements": "Requires a modern web browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/neerajap-01/trip-companion",
+        "image": "https://trip.neerajpal.dev/social-preview.png",
+        "screenshot": [
+          "https://trip.neerajpal.dev/screens/plan.jpg",
+          "https://trip.neerajpal.dev/screens/money.jpg",
+          "https://trip.neerajpal.dev/screens/map.jpg",
+          "https://trip.neerajpal.dev/screens/walkie.jpg",
+          "https://trip.neerajpal.dev/screens/sos.jpg",
+          "https://trip.neerajpal.dev/screens/nearby.jpg"
+        ],
+        "author": { "@type": "Person", "name": "Neeraj Pal" }
+      }
+    </script>
+    <style>
+      /*
+        The app's own fonts, served from its build. The file names carry a content hash, so they only
+        change when the font packages are upgraded; if they ever go missing the page falls back to
+        system fonts and still reads fine.
+      */
+      @font-face {
+        font-family: 'Atkinson Hyperlegible Next Variable';
+        font-style: normal;
+        font-display: swap;
+        font-weight: 200 800;
+        src: url('/assets/atkinson-hyperlegible-next-latin-wght-normal-BcXVPD7q.woff2') format('woff2-variations');
+      }
+      @font-face {
+        font-family: 'Barlow Condensed';
+        font-style: normal;
+        font-display: swap;
+        font-weight: 600;
+        src: url('/assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2') format('woff2');
+      }
+
+      /* The app's colours: ink on snow by day, swapped at night. Marigold marks the one thing to do next. */
+      :root {
+        --snow: #f2f5f8;
+        --paper: #ffffff;
+        --wash: #e3e9f1;
+        --line: #c9d3e2;
+        --ink: #11224a;
+        --ink-soft: #46557c;
+        --marigold: #f5b700;
+        --marigold-press: #dea500;
+        --on-marigold: #11224a;
+        --danger: #c8102e;
+        --sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --snow: #0d1a33;
+          --paper: #152548;
+          --wash: #1c2f59;
+          --line: #2c3f6b;
+          --ink: #eef2f8;
+          --ink-soft: #a8b5d2;
+          --marigold-press: #ffc929;
+          --danger: #ff6b7d;
+          color-scheme: dark;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--snow);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 1.0625rem;
+        line-height: 1.55;
+        overflow-wrap: break-word;
+      }
+      a {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--line);
+      }
+      a:hover {
+        text-decoration-color: currentColor;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--marigold);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        letter-spacing: 0.005em;
+        line-height: 1.05;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(2.375rem, 7vw, 3.5rem);
+      }
+      h2 {
+        font-size: clamp(1.75rem, 4.5vw, 2.375rem);
+      }
+      h3 {
+        font-size: 1.75rem;
+      }
+      p,
+      ul,
+      ol {
+        margin: 0;
+      }
+      .soft {
+        color: var(--ink-soft);
+      }
+      .wrap {
+        width: 100%;
+        max-width: 68rem;
+        margin-inline: auto;
+        padding-inline: 16px;
+      }
+      @media (min-width: 700px) {
+        .wrap {
+          padding-inline: 32px;
+        }
+      }
+
+      /* Top bar */
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: calc(env(safe-area-inset-top, 0px) + 16px) 16px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: var(--display);
+        font-size: 1.375rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .brand img {
+        border-radius: 8px;
+      }
+      .top a.small {
+        font-size: 0.9375rem;
+      }
+
+      /* Buttons, like the app's: marigold for the one main action, a quiet outline for the other. */
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 52px;
+        padding: 0 1.4rem;
+        border-radius: 8px;
+        border: 2px solid transparent;
+        font-weight: 700;
+        font-size: 1.0625rem;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--marigold);
+        color: var(--on-marigold);
+      }
+      .btn-primary:hover {
+        background: var(--marigold-press);
+      }
+      .btn-quiet {
+        border-color: var(--line);
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .btn-quiet:hover {
+        border-color: var(--ink);
+      }
+      @media (max-width: 420px) {
+        .btn {
+          flex: 1 1 100%;
+        }
+      }
+
+      /* Opening */
+      .hero {
+        padding-block: 2.5rem 3rem;
+        max-width: 44rem;
+      }
+      .eyebrow {
+        font-family: var(--display);
+        font-size: 1.125rem;
+        color: var(--ink-soft);
+        margin-bottom: 0.75rem;
+      }
+      .hero .lead {
+        margin-top: 1rem;
+        font-size: 1.25rem;
+        line-height: 1.5;
+      }
+      .hero .note {
+        margin-top: 0.75rem;
+      }
+      .hero .actions {
+        margin-top: 1.75rem;
+      }
+
+      /* Sections */
+      section {
+        padding-block: 3rem;
+        border-top: 2px solid var(--line);
+      }
+      section > .intro {
+        margin-top: 0.75rem;
+        max-width: 42rem;
+      }
+
+      /* One feature: words and a screenshot, side by side on wide screens. */
+      .feature {
+        display: grid;
+        gap: 1.5rem;
+        align-items: center;
+        margin-top: 2.5rem;
+      }
+      .feature p,
+      .feature ul {
+        margin-top: 0.75rem;
+      }
+      .feature ul {
+        padding-left: 1.2rem;
+      }
+      .feature li + li {
+        margin-top: 0.35rem;
+      }
+      .shot {
+        margin: 0;
+        justify-self: center;
+        width: 100%;
+        max-width: 240px;
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        border: 2px solid var(--line);
+        background: var(--paper);
+      }
+      @media (min-width: 760px) {
+        .feature {
+          grid-template-columns: minmax(0, 1fr) 260px;
+          gap: 3rem;
+          margin-top: 3.5rem;
+        }
+        .feature:nth-of-type(even) {
+          grid-template-columns: 260px minmax(0, 1fr);
+        }
+        .feature:nth-of-type(even) .shot {
+          order: -1;
+        }
+        .shot {
+          max-width: 260px;
+        }
+      }
+
+      /* Short facts in cards */
+      .cards {
+        display: grid;
+        gap: 12px;
+        margin-top: 1.5rem;
+        padding: 0;
+        list-style: none;
+      }
+      @media (min-width: 760px) {
+        .cards {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .cards.two {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .card {
+        background: var(--paper);
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 1.1rem 1.2rem 1.25rem;
+      }
+      .card h3 {
+        font-size: 1.375rem;
+      }
+      .card p {
+        margin-top: 0.5rem;
+      }
+      .plain {
+        margin-top: 1rem;
+        padding-left: 1.2rem;
+        max-width: 44rem;
+      }
+      .plain li + li {
+        margin-top: 0.6rem;
+      }
+
+      footer {
+        border-top: 2px solid var(--line);
+        padding-block: 2rem calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+        font-size: 0.9375rem;
+      }
+      footer p + p {
+        margin-top: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href="/">
+        <img src="/icon.svg" alt="" width="32" height="32" />
+        Trip Companion
+      </a>
+      <a class="small" href="/">Open the app</a>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <div class="hero">
+          <p class="eyebrow">Free and open source</p>
+          <h1>The group trip app that keeps working with no signal</h1>
+          <p class="lead">The plan, the money and each other. One place for the whole group, and it keeps working when the signal does not.</p>
+          <p class="note soft">Built for a trek to Annapurna Base Camp, where there is no signal for days. It runs in the browser on phones, tablets and computers, and installs like an app.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/">Open the app</a>
+            <a class="btn btn-quiet" href="https://github.com/neerajap-01/trip-companion">View the code on GitHub</a>
+          </div>
+        </div>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What it does</h2>
+          <p class="intro soft">Everything the group needs on the way, in one app that everyone shares.</p>
+
+          <article class="feature">
+            <div>
+              <h3>A day-by-day plan for the whole group</h3>
+              <p>Each day's stops, times, bookings and notes, the same on every phone. Anyone in the group can add or change things.</p>
+              <ul>
+                <li>When a day could go two ways, keep a Plan A and a Plan B and choose later. Only the chosen one counts.</li>
+                <li>The history shows who changed what, and when.</li>
+                <li>Packing lists, to-dos, and copies of tickets and permits sit beside the plan.</li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img src="/screens/plan.jpg" width="443" height="960" alt="The Plan screen: a row of days with today picked, each day's walk with start and end times, and a choice between Plan A and Plan B for one day." />
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div>
+              <h3>Maps and routes that work offline</h3>
+              <p>Download the map once while you still have a connection. After that it works anywhere.</p>
+              <ul>
+                <li>See where you are. GPS works without signal.</li>
+                <li>Pick the group's route, so every phone shows the same one. Import a route from a GPX or KML file or a Google Maps directions link.</li>
+                <li>Record your walk, and turn on 3D terrain if you like.</li>
+              </ul>
+              <p class="soft">The map that comes with the app covers the Annapurna area in Nepal. If you host your own copy, you can build a map for your own trip.</p>
+            </div>
+            <figure class="shot">
+              <img src="/screens/map.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Map screen: an offline map of Phewa Lake with a dashed route between two stops, and a preview of an imported route called Lake loop." />
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div>
+              <h3>Shared expenses, in two currencies</h3>
+              <p>Add what was spent and who paid. The app works out who owes whom.</p>
+              <ul>
+                <li>Pay in Indian rupees, Nepali rupees or US dollars, and see the totals in the currency you choose. The exchange rate is saved with each expense, so every phone gets the same numbers.</li>
+                <li>A kitty for the money the group puts in together.</li>
+                <li>A budget, to see how much of it is left.</li>
+                <li>Settle up: record a payment between two people and the balances update.</li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img src="/screens/money.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Money screen: buttons to add an expense, settle up, use the kitty and set rates, a switch between INR and NPR, and a list showing money put in the kitty and a lunch that is settled." />
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div>
+              <h3>Chat and a walkie-talkie</h3>
+              <p>A group chat with voice messages and shared locations.</p>
+              <ul>
+                <li>The walkie-talkie: hold the button and talk, let go when you finish. Everyone connected hears you live.</li>
+                <li>It works over the internet, or between phones linked with Nearby when there is no internet at all.</li>
+                <li>It is live only. Nothing said on it is recorded.</li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img src="/screens/walkie.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The walkie-talkie screen at night: two people connected, a large red talk button, and the words You are on air." />
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div>
+              <h3>SOS and emergency help</h3>
+              <p>One press of SOS warns the group, with your position. It waits one minute first, so you can cancel a false alarm.</p>
+              <ul>
+                <li>Whistle and light signals the phone can sound or flash.</li>
+                <li>Numbers for police, rescue, medical help, embassies and insurance, and your position to read out to a rescuer.</li>
+                <li>Health check-ins, and advice on when to go down at altitude.</li>
+                <li>An emergency card with your blood group and who to call, as a QR code. You can show it on the lock screen, so a rescuer can read it without unlocking the phone.</li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img src="/screens/sos.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Emergency screen: a red Send SOS button that tells the group after one minute unless cancelled, tabs for signals, calls, location and the group, and a button to get your position." />
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div>
+              <h3>Nearby: phones that talk to each other</h3>
+              <p>When there is no internet, phones on the same Wi-Fi or hotspot can link directly. They keep sharing trip changes and carry the walkie-talkie between them.</p>
+              <ul>
+                <li>Link by scanning a QR code on the other phone, or by typing a short code.</li>
+                <li>One phone can link to several others and pass things along between them.</li>
+                <li>A hotel's Wi-Fi works even when the hotel has no internet. So does one phone's hotspot.</li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img src="/screens/nearby.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Nearby screen: linked with one other person, a button to open the walkie-talkie, and buttons to show or scan a code to link another phone." />
+            </figure>
+          </article>
+        </section>
+
+        <section aria-labelledby="offline">
+          <h2 id="offline">How it works with no signal</h2>
+          <ul class="cards">
+            <li class="card">
+              <h3>Saved on the phone first</h3>
+              <p>Everything you add is saved on your phone straight away. You never wait for a connection, and nothing is lost if there is none.</p>
+            </li>
+            <li class="card">
+              <h3>Syncs with any connection</h3>
+              <p>When any connection shows up (hotel Wi-Fi, a hotspot, or another phone in the group), it swaps changes by itself. Phones pass on what they got from others.</p>
+            </li>
+            <li class="card">
+              <h3>Nobody's edits lost</h3>
+              <p>If two people change the same expense while offline, one the amount and one the title, both changes stay. Only when both change the very same detail does the later one win.</p>
+            </li>
+          </ul>
+          <p class="intro soft">Joining a trip needs a connection once, to download it. After that it works offline.</p>
+        </section>
+
+        <section aria-labelledby="install">
+          <h2 id="install">Install it</h2>
+          <p class="intro">It is a web app: no app store needed. Open <a href="/">trip.neerajpal.dev</a> in your browser, then:</p>
+          <ul class="cards">
+            <li class="card">
+              <h3>iPhone and iPad</h3>
+              <p>In Safari, tap the Share button, then “Add to Home Screen”. Open it from the Home Screen and join your trip there, because the installed app keeps its data apart from Safari.</p>
+            </li>
+            <li class="card">
+              <h3>Android</h3>
+              <p>Tap “Install” in the app, or choose “Install app” or “Add to Home screen” from the browser menu.</p>
+            </li>
+            <li class="card">
+              <h3>Computer</h3>
+              <p>In Chrome or Edge, click “Install” in the app or the install icon in the address bar. It then opens in its own window.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="who">
+          <h2 id="who">Who it is for, and your privacy</h2>
+          <p class="intro">Groups of friends or family on a trek or any trip where the signal comes and goes. Everyone in the group uses the same trip.</p>
+          <ul class="plain">
+            <li><strong>No accounts.</strong> No sign-up, no email, no password. You join with an invite link from someone in the group, or by scanning its QR code. You can lock your name with a 4-digit code if you like.</li>
+            <li><strong>The invite link is the key.</strong> The trip's key sits after the # in the link. Browsers do not send that part of a link when they open a page, so it stays out of web logs. The app then uses the key like a password for that one trip, and the server keeps only a scrambled form of it. Anyone with the link can join, so share it only with your group.</li>
+            <li><strong>Where your trip is kept.</strong> On each phone, and on the server so phones can sync. It is not end-to-end encrypted, so whoever runs the server could read it. The app has no ads and no analytics scripts.</li>
+            <li><strong>When the trip is over.</strong> Two weeks after the last day, the server saves the whole trip in one file and deletes everything else about it.</li>
+            <li><strong>This copy is for one group.</strong> Anyone with an invite link can join a trip here, but creating a new trip on this site needs a key that only its owner has. To run trips for your own group, host your own copy. It is free.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="open-source">
+          <h2 id="open-source">Open source</h2>
+          <p class="intro">All the code is on GitHub under the MIT licence. You can read it, change it, and run your own copy.</p>
+          <ul class="cards two">
+            <li class="card">
+              <h3>Host your own copy</h3>
+              <p>It runs on a free Cloudflare account. The steps are in the README: <a href="https://github.com/neerajap-01/trip-companion#host-your-own-copy">Host your own copy</a>.</p>
+            </li>
+            <li class="card">
+              <h3>Help make it better</h3>
+              <p>Bug reports, ideas and pull requests are welcome. Start with <a href="https://github.com/neerajap-01/trip-companion/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+            </li>
+          </ul>
+          <div class="actions" style="margin-top: 1.75rem">
+            <a class="btn btn-primary" href="/">Open the app</a>
+            <a class="btn btn-quiet" href="https://github.com/neerajap-01/trip-companion">View the code on GitHub</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="wrap soft">
+      <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Map tiles from <a href="https://protomaps.com">Protomaps</a>.</p>
+      <p>Trip Companion is open source under the <a href="https://github.com/neerajap-01/trip-companion/blob/main/LICENSE">MIT licence</a>. Code on <a href="https://github.com/neerajap-01/trip-companion">GitHub</a>.</p>
+    </footer>
+  </body>
+</html>

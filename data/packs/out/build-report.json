@@ -1,0 +1,961 @@
+{
+  "generated": "2026-11-25",
+  "tool": "pmtiles 1.31.2, commit a3e4951ea6a0477b784c27c1dcbfd9c130878c5a, built at 2026-07-22T18:59:03Z",
+  "build": {
+    "url": "https://build.protomaps.com/20261124.pmtiles",
+    "key": "20261124.pmtiles",
+    "uploaded": "2026-11-24T09:10:14.966Z",
+    "b3sum": "caef97638a32913af92506fc59c40d80debe3b6d6b9cc39b641fc7e0633e704a",
+    "planet_bytes": 139733387110,
+    "basemap_tiles_version": "4.15.2",
+    "note": "same build as out/map-pack.json (20261124.pmtiles)",
+    "same_as_trek_pack": true
+  },
+  "vector": {
+    "bengaluru": {
+      "region": {
+        "file": "packs/regions/bengaluru.geojson",
+        "bbox": [
+          77.4299,
+          12.8035,
+          77.8141,
+          13.2413
+        ],
+        "sources": [
+          {
+            "osm": "R7902476",
+            "name": "Bengaluru",
+            "boundingbox": [
+              "12.8334905",
+              "13.1426196",
+              "77.4598797",
+              "77.7840639"
+            ]
+          },
+          {
+            "osm": "W252746837",
+            "name": "Kempegowda International Airport",
+            "boundingbox": [
+              "13.1838244",
+              "13.2113221",
+              "77.6759371",
+              "77.7365915"
+            ]
+          }
+        ],
+        "nominatim": "https://nominatim.openstreetmap.org/lookup?osm_ids=R7902476,W252746837&format=jsonv2",
+        "margin_deg": 0.03
+      },
+      "centre": {
+        "lonlat": [
+          77.59008,
+          12.97679
+        ],
+        "name": "Bengaluru",
+        "osm": "R7902476"
+      },
+      "dry_run": [
+        {
+          "z": 15,
+          "region_tiles": 2121,
+          "dry_run_archive_size": "38 MB",
+          "approx_bytes": 38000000
+        },
+        {
+          "z": 14,
+          "region_tiles": 609,
+          "dry_run_archive_size": "16 MB",
+          "approx_bytes": 16000000
+        }
+      ],
+      "sizes": [
+        {
+          "z": 15,
+          "bytes": 37910007,
+          "mb": 36.2,
+          "addressed_tiles": 2121,
+          "tile_contents": 2121,
+          "measured": "built file"
+        },
+        {
+          "z": 14,
+          "bytes": 15591938,
+          "addressed_tiles": 609,
+          "tile_contents": 609,
+          "mb": 14.9,
+          "measured": "local cut from built file"
+        }
+      ],
+      "pmtiles_show": [
+        "pmtiles spec version: 3",
+        "tile type: mvt",
+        "bounds: (long: 77.429900, lat: 12.803500) (long: 77.814100, lat: 13.241300)",
+        "min zoom: 0",
+        "max zoom: 15",
+        "center: (long: 77.622000, lat: 13.022400)",
+        "center zoom: 0",
+        "addressed tiles count: 2121",
+        "tile entries count: 2121",
+        "tile contents count: 2121",
+        "clustered: true",
+        "internal compression: gzip",
+        "tile compression: gzip",
+        "name Protomaps Basemap",
+        "pgf:devanagari:name NotoSansDevanagari-Regular",
+        "planetiler:buildtime 2026-03-28T14:41:39.524Z",
+        "planetiler:githash 0e5588c4a6e8c29a270a33afe8df62027d889604",
+        "planetiler:osm:osmosisreplicationseq 124461",
+        "planetiler:osm:osmosisreplicationtime 2026-11-24T04:00:00Z",
+        "vector_layers <object, use --metadata to view full JSON metadata>",
+        "pgf:devanagari:version 1",
+        "planetiler:osm:osmosisreplicationurl https://planet.osm.org/replication/hour/",
+        "planetiler:version 0.10.2",
+        "type baselayer",
+        "version 4.15.2",
+        "attribution <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>",
+        "description Basemap layers derived from OpenStreetMap and Natural Earth"
+      ],
+      "verify_ok": true,
+      "verify": "2026/11/25 14:47:32 verify.go:169: Completed verify in 282.25µs.",
+      "probe": {
+        "z": 15,
+        "x": 23446,
+        "y": 15192,
+        "bytes": 38920,
+        "layers": {
+          "buildings": 312,
+          "earth": 1,
+          "landuse": 159,
+          "places": 1,
+          "pois": 740,
+          "roads": 70,
+          "water": 17
+        }
+      }
+    },
+    "delhi": {
+      "region": {
+        "file": "packs/regions/delhi.geojson",
+        "bbox": [
+          76.8088,
+          28.2663,
+          77.6465,
+          28.9134
+        ],
+        "sources": [
+          {
+            "osm": "R1942586",
+            "name": "Delhi",
+            "boundingbox": [
+              "28.4046285",
+              "28.8834464",
+              "76.8388351",
+              "77.3453379"
+            ]
+          },
+          {
+            "osm": "R19597141",
+            "name": "Indira Gandhi International Airport",
+            "boundingbox": [
+              "28.5361503",
+              "28.5746629",
+              "77.0611896",
+              "77.1330547"
+            ]
+          },
+          {
+            "osm": "R10398244",
+            "name": "Gurugram",
+            "boundingbox": [
+              "28.3153915",
+              "28.5409048",
+              "76.8656338",
+              "77.1265409"
+            ]
+          },
+          {
+            "osm": "R18814682",
+            "name": "Noida",
+            "boundingbox": [
+              "28.4006672",
+              "28.6354703",
+              "77.2928863",
+              "77.5065172"
+            ]
+          },
+          {
+            "osm": "R9999582",
+            "name": "Ghaziabad",
+            "boundingbox": [
+              "28.6221757",
+              "28.8350392",
+              "77.1992428",
+              "77.6164967"
+            ]
+          },
+          {
+            "osm": "R10398275",
+            "name": "Faridabad",
+            "boundingbox": [
+              "28.2963369",
+              "28.5134531",
+              "77.1492769",
+              "77.4838810"
+            ]
+          }
+        ],
+        "nominatim": "https://nominatim.openstreetmap.org/lookup?osm_ids=R1942586,R19597141,R10398244,R18814682,R9999582,R10398275&format=jsonv2",
+        "margin_deg": 0.03
+      },
+      "centre": {
+        "lonlat": [
+          77.21977,
+          28.6328
+        ],
+        "name": "Delhi",
+        "osm": "R1942586"
+      },
+      "dry_run": [
+        {
+          "z": 15,
+          "region_tiles": 7056,
+          "dry_run_archive_size": "45 MB",
+          "approx_bytes": 45000000
+        },
+        {
+          "z": 14,
+          "region_tiles": 1820,
+          "dry_run_archive_size": "22 MB",
+          "approx_bytes": 22000000
+        }
+      ],
+      "sizes": [
+        {
+          "z": 15,
+          "bytes": 45065274,
+          "mb": 43,
+          "addressed_tiles": 7056,
+          "tile_contents": 7049,
+          "measured": "built file"
+        },
+        {
+          "z": 14,
+          "bytes": 21480380,
+          "addressed_tiles": 1820,
+          "tile_contents": 1820,
+          "mb": 20.5,
+          "measured": "local cut from built file"
+        }
+      ],
+      "pmtiles_show": [
+        "pmtiles spec version: 3",
+        "tile type: mvt",
+        "bounds: (long: 76.808800, lat: 28.266300) (long: 77.646500, lat: 28.913400)",
+        "min zoom: 0",
+        "max zoom: 15",
+        "center: (long: 77.227650, lat: 28.589850)",
+        "center zoom: 0",
+        "addressed tiles count: 7056",
+        "tile entries count: 7055",
+        "tile contents count: 7049",
+        "clustered: true",
+        "internal compression: gzip",
+        "tile compression: gzip",
+        "attribution <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>",
+        "description Basemap layers derived from OpenStreetMap and Natural Earth",
+        "pgf:devanagari:name NotoSansDevanagari-Regular",
+        "planetiler:buildtime 2026-03-28T14:41:39.524Z",
+        "planetiler:githash 0e5588c4a6e8c29a270a33afe8df62027d889604",
+        "planetiler:osm:osmosisreplicationseq 124461",
+        "planetiler:osm:osmosisreplicationtime 2026-11-24T04:00:00Z",
+        "planetiler:osm:osmosisreplicationurl https://planet.osm.org/replication/hour/",
+        "vector_layers <object, use --metadata to view full JSON metadata>",
+        "name Protomaps Basemap",
+        "pgf:devanagari:version 1",
+        "planetiler:version 0.10.2",
+        "type baselayer",
+        "version 4.15.2"
+      ],
+      "verify_ok": true,
+      "verify": "2026/11/25 14:47:32 verify.go:169: Completed verify in 659.167µs.",
+      "probe": {
+        "z": 15,
+        "x": 23412,
+        "y": 13661,
+        "bytes": 42652,
+        "layers": {
+          "boundaries": 1,
+          "buildings": 446,
+          "earth": 1,
+          "landuse": 32,
+          "places": 3,
+          "pois": 864,
+          "roads": 79,
+          "water": 1
+        }
+      }
+    },
+    "mumbai": {
+      "region": {
+        "file": "packs/regions/mumbai.geojson",
+        "bbox": [
+          72.7432,
+          18.8622,
+          73.1071,
+          19.3302
+        ],
+        "sources": [
+          {
+            "osm": "R7964376",
+            "name": "Mumbai City District",
+            "boundingbox": [
+              "18.8921596",
+              "19.0525850",
+              "72.7916763",
+              "72.9068144"
+            ]
+          },
+          {
+            "osm": "R7964375",
+            "name": "Mumbai Suburban District",
+            "boundingbox": [
+              "18.9924937",
+              "19.2694771",
+              "72.7732289",
+              "72.9817485"
+            ]
+          },
+          {
+            "osm": "W22826676",
+            "name": "Chhatrapati Shivaji Maharaj International Airport",
+            "boundingbox": [
+              "19.0790846",
+              "19.1012253",
+              "72.8438683",
+              "72.8819613"
+            ]
+          },
+          {
+            "osm": "R7120000",
+            "name": "Thane",
+            "boundingbox": [
+              "19.1316484",
+              "19.3001875",
+              "72.9103803",
+              "73.0770635"
+            ]
+          },
+          {
+            "osm": "R13180880",
+            "name": "Navi Mumbai",
+            "boundingbox": [
+              "18.9984479",
+              "19.1894691",
+              "72.9778898",
+              "73.0497037"
+            ]
+          }
+        ],
+        "nominatim": "https://nominatim.openstreetmap.org/lookup?osm_ids=R7964376,R7964375,W22826676,R7120000,R13180880,N16173235&format=jsonv2",
+        "margin_deg": 0.03
+      },
+      "centre": {
+        "lonlat": [
+          72.8692,
+          19.055
+        ],
+        "name": "Mumbai",
+        "osm": "N16173235"
+      },
+      "dry_run": [
+        {
+          "z": 15,
+          "region_tiles": 2152,
+          "dry_run_archive_size": "19 MB",
+          "approx_bytes": 19000000
+        },
+        {
+          "z": 14,
+          "region_tiles": 588,
+          "dry_run_archive_size": "8.9 MB",
+          "approx_bytes": 8900000
+        }
+      ],
+      "sizes": [
+        {
+          "z": 15,
+          "bytes": 19092286,
+          "mb": 18.2,
+          "addressed_tiles": 2152,
+          "tile_contents": 1828,
+          "measured": "built file"
+        },
+        {
+          "z": 14,
+          "bytes": 8870920,
+          "addressed_tiles": 588,
+          "tile_contents": 521,
+          "mb": 8.5,
+          "measured": "local cut from built file"
+        }
+      ],
+      "pmtiles_show": [
+        "pmtiles spec version: 3",
+        "tile type: mvt",
+        "bounds: (long: 72.743200, lat: 18.862200) (long: 73.107100, lat: 19.330200)",
+        "min zoom: 0",
+        "max zoom: 15",
+        "center: (long: 72.925150, lat: 19.096200)",
+        "center zoom: 0",
+        "addressed tiles count: 2152",
+        "tile entries count: 1920",
+        "tile contents count: 1828",
+        "clustered: true",
+        "internal compression: gzip",
+        "tile compression: gzip",
+        "pgf:devanagari:name NotoSansDevanagari-Regular",
+        "planetiler:buildtime 2026-03-28T14:41:39.524Z",
+        "planetiler:githash 0e5588c4a6e8c29a270a33afe8df62027d889604",
+        "planetiler:osm:osmosisreplicationseq 124461",
+        "planetiler:osm:osmosisreplicationtime 2026-11-24T04:00:00Z",
+        "planetiler:version 0.10.2",
+        "vector_layers <object, use --metadata to view full JSON metadata>",
+        "name Protomaps Basemap",
+        "pgf:devanagari:version 1",
+        "planetiler:osm:osmosisreplicationurl https://planet.osm.org/replication/hour/",
+        "type baselayer",
+        "version 4.15.2",
+        "attribution <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>",
+        "description Basemap layers derived from OpenStreetMap and Natural Earth"
+      ],
+      "verify_ok": true,
+      "verify": "2026/11/25 14:47:32 verify.go:169: Completed verify in 301.75µs.",
+      "probe": {
+        "z": 15,
+        "x": 23016,
+        "y": 14616,
+        "bytes": 15407,
+        "layers": {
+          "boundaries": 1,
+          "buildings": 132,
+          "earth": 1,
+          "landuse": 56,
+          "places": 4,
+          "pois": 94,
+          "roads": 57,
+          "water": 8
+        }
+      }
+    },
+    "nepal": {
+      "region": {
+        "file": "packs/regions/nepal.geojson",
+        "bbox": [
+          80.0571,
+          26.3478,
+          88.2015,
+          30.4469
+        ],
+        "sources": [
+          {
+            "osm": "R184633",
+            "name": "नेपाल",
+            "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=R184633&format=geojson&polygon_geojson=1"
+          }
+        ],
+        "nominatim": "https://nominatim.openstreetmap.org/lookup?osm_ids=R184633&format=geojson&polygon_geojson=1",
+        "margin_deg": 0
+      },
+      "centre": {
+        "lonlat": [
+          85.32058,
+          27.70832
+        ],
+        "name": "काठमाडौँ महानगरपालिका",
+        "osm": "R12394677"
+      },
+      "dry_run": [
+        {
+          "z": 15,
+          "region_tiles": 173661,
+          "dry_run_archive_size": "544 MB",
+          "approx_bytes": 544000000
+        },
+        {
+          "z": 14,
+          "region_tiles": 44205,
+          "dry_run_archive_size": "245 MB",
+          "approx_bytes": 245000000
+        },
+        {
+          "z": 13,
+          "region_tiles": 11429,
+          "dry_run_archive_size": "137 MB",
+          "approx_bytes": 137000000
+        },
+        {
+          "z": 12,
+          "region_tiles": 3040,
+          "dry_run_archive_size": "69 MB",
+          "approx_bytes": 69000000
+        },
+        {
+          "z": 11,
+          "region_tiles": 848,
+          "dry_run_archive_size": "32 MB",
+          "approx_bytes": 32000000
+        }
+      ],
+      "sizes": [
+        {
+          "z": 15,
+          "bytes": 544000000,
+          "mb": 518.8,
+          "addressed_tiles": 173661,
+          "measured": "pmtiles --dry-run estimate (\"544 MB\", SI units, rounded)"
+        },
+        {
+          "z": 14,
+          "bytes": 245000000,
+          "mb": 233.7,
+          "addressed_tiles": 44205,
+          "measured": "pmtiles --dry-run estimate (\"245 MB\", SI units, rounded)"
+        },
+        {
+          "z": 13,
+          "bytes": 136921530,
+          "mb": 130.6,
+          "addressed_tiles": 11429,
+          "tile_contents": 11427,
+          "measured": "built file"
+        },
+        {
+          "z": 12,
+          "bytes": 68635905,
+          "addressed_tiles": 3040,
+          "tile_contents": 3040,
+          "mb": 65.5,
+          "measured": "local cut from built file"
+        },
+        {
+          "z": 11,
+          "bytes": 31472806,
+          "addressed_tiles": 848,
+          "tile_contents": 848,
+          "mb": 30,
+          "measured": "local cut from built file"
+        }
+      ],
+      "pmtiles_show": [
+        "pmtiles spec version: 3",
+        "tile type: mvt",
+        "bounds: (long: 80.057081, lat: 26.347758) (long: 88.201526, lat: 30.446945)",
+        "min zoom: 0",
+        "max zoom: 13",
+        "center: (long: 84.129303, lat: 28.397351)",
+        "center zoom: 0",
+        "addressed tiles count: 11429",
+        "tile entries count: 11429",
+        "tile contents count: 11427",
+        "clustered: true",
+        "internal compression: gzip",
+        "tile compression: gzip",
+        "planetiler:buildtime 2026-03-28T14:41:39.524Z",
+        "planetiler:osm:osmosisreplicationseq 124461",
+        "planetiler:osm:osmosisreplicationtime 2026-11-24T04:00:00Z",
+        "version 4.15.2",
+        "vector_layers <object, use --metadata to view full JSON metadata>",
+        "attribution <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>",
+        "description Basemap layers derived from OpenStreetMap and Natural Earth",
+        "name Protomaps Basemap",
+        "planetiler:githash 0e5588c4a6e8c29a270a33afe8df62027d889604",
+        "planetiler:osm:osmosisreplicationurl https://planet.osm.org/replication/hour/",
+        "planetiler:version 0.10.2",
+        "type baselayer",
+        "pgf:devanagari:name NotoSansDevanagari-Regular",
+        "pgf:devanagari:version 1"
+      ],
+      "verify_ok": true,
+      "verify": "2026/11/25 14:47:32 verify.go:169: Completed verify in 1.41ms.",
+      "probe": {
+        "z": 13,
+        "x": 6037,
+        "y": 3439,
+        "bytes": 87966,
+        "layers": {
+          "boundaries": 1,
+          "buildings": 8,
+          "earth": 1,
+          "landuse": 315,
+          "places": 115,
+          "pois": 113,
+          "roads": 287,
+          "water": 15
+        }
+      }
+    },
+    "kathmandu-valley": {
+      "region": {
+        "file": "packs/regions/kathmandu-valley.geojson",
+        "bbox": [
+          85.18,
+          27.57,
+          85.52,
+          27.82
+        ],
+        "sources": [
+          {
+            "file": "config/map-region.geojson",
+            "part": "Kathmandu valley incl. Tribhuvan airport, Thamel, Bhaktapur: lon 85.18..85.52, lat 27.57..27.82"
+          }
+        ],
+        "nominatim": "https://nominatim.openstreetmap.org/lookup?osm_ids=R12394677&format=jsonv2",
+        "margin_deg": 0
+      },
+      "centre": {
+        "lonlat": [
+          85.32058,
+          27.70832
+        ],
+        "name": "काठमाडौँ महानगरपालिका",
+        "osm": "R12394677"
+      },
+      "dry_run": [
+        {
+          "z": 15,
+          "region_tiles": 1206,
+          "dry_run_archive_size": "22 MB",
+          "approx_bytes": 22000000
+        },
+        {
+          "z": 14,
+          "region_tiles": 342,
+          "dry_run_archive_size": "8.4 MB",
+          "approx_bytes": 8400000
+        }
+      ],
+      "sizes": [
+        {
+          "z": 15,
+          "bytes": 22050323,
+          "mb": 21,
+          "addressed_tiles": 1206,
+          "tile_contents": 1205,
+          "measured": "built file"
+        },
+        {
+          "z": 14,
+          "bytes": 8410348,
+          "addressed_tiles": 342,
+          "tile_contents": 342,
+          "mb": 8,
+          "measured": "local cut from built file"
+        }
+      ],
+      "pmtiles_show": [
+        "pmtiles spec version: 3",
+        "tile type: mvt",
+        "bounds: (long: 85.180000, lat: 27.570000) (long: 85.520000, lat: 27.820000)",
+        "min zoom: 0",
+        "max zoom: 15",
+        "center: (long: 85.350000, lat: 27.695000)",
+        "center zoom: 0",
+        "addressed tiles count: 1206",
+        "tile entries count: 1206",
+        "tile contents count: 1205",
+        "clustered: true",
+        "internal compression: gzip",
+        "tile compression: gzip",
+        "planetiler:githash 0e5588c4a6e8c29a270a33afe8df62027d889604",
+        "planetiler:osm:osmosisreplicationtime 2026-11-24T04:00:00Z",
+        "type baselayer",
+        "version 4.15.2",
+        "vector_layers <object, use --metadata to view full JSON metadata>",
+        "description Basemap layers derived from OpenStreetMap and Natural Earth",
+        "pgf:devanagari:name NotoSansDevanagari-Regular",
+        "pgf:devanagari:version 1",
+        "planetiler:buildtime 2026-03-28T14:41:39.524Z",
+        "planetiler:osm:osmosisreplicationseq 124461",
+        "planetiler:osm:osmosisreplicationurl https://planet.osm.org/replication/hour/",
+        "planetiler:version 0.10.2",
+        "attribution <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>",
+        "name Protomaps Basemap"
+      ],
+      "verify_ok": true,
+      "verify": "2026/11/25 14:47:33 verify.go:169: Completed verify in 189.958µs.",
+      "probe": {
+        "z": 15,
+        "x": 24150,
+        "y": 13757,
+        "bytes": 116960,
+        "layers": {
+          "buildings": 4771,
+          "earth": 1,
+          "landuse": 74,
+          "places": 8,
+          "pois": 880,
+          "roads": 111,
+          "water": 13
+        }
+      }
+    },
+    "pokhara": {
+      "region": {
+        "file": "packs/regions/pokhara.geojson",
+        "bbox": [
+          83.62,
+          28.1,
+          84.12,
+          28.34
+        ],
+        "sources": [
+          {
+            "file": "config/map-region.geojson",
+            "part": "Pokhara city + Phewa/Begnas lakes west through Kande, Nayapul, Australian Camp, Dhampus and Kushma/The Cliff: lon 83.62..84.12, lat 28.10..28.34"
+          }
+        ],
+        "nominatim": "https://nominatim.openstreetmap.org/lookup?osm_ids=R6104486&format=jsonv2",
+        "margin_deg": 0
+      },
+      "centre": {
+        "lonlat": [
+          83.9914,
+          28.20954
+        ],
+        "name": "Pokhara",
+        "osm": "R6104486"
+      },
+      "dry_run": [
+        {
+          "z": 15,
+          "region_tiles": 1659,
+          "dry_run_archive_size": "16 MB",
+          "approx_bytes": 16000000
+        },
+        {
+          "z": 14,
+          "region_tiles": 463,
+          "dry_run_archive_size": "8.3 MB",
+          "approx_bytes": 8300000
+        }
+      ],
+      "sizes": [
+        {
+          "z": 15,
+          "bytes": 16359078,
+          "mb": 15.6,
+          "addressed_tiles": 1659,
+          "tile_contents": 1657,
+          "measured": "built file"
+        },
+        {
+          "z": 14,
+          "bytes": 8299264,
+          "addressed_tiles": 463,
+          "tile_contents": 463,
+          "mb": 7.9,
+          "measured": "local cut from built file"
+        }
+      ],
+      "pmtiles_show": [
+        "pmtiles spec version: 3",
+        "tile type: mvt",
+        "bounds: (long: 83.620000, lat: 28.100000) (long: 84.120000, lat: 28.340000)",
+        "min zoom: 0",
+        "max zoom: 15",
+        "center: (long: 83.870000, lat: 28.220000)",
+        "center zoom: 0",
+        "addressed tiles count: 1659",
+        "tile entries count: 1658",
+        "tile contents count: 1657",
+        "clustered: true",
+        "internal compression: gzip",
+        "tile compression: gzip",
+        "planetiler:osm:osmosisreplicationseq 124461",
+        "planetiler:osm:osmosisreplicationtime 2026-11-24T04:00:00Z",
+        "type baselayer",
+        "attribution <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>",
+        "description Basemap layers derived from OpenStreetMap and Natural Earth",
+        "pgf:devanagari:version 1",
+        "planetiler:githash 0e5588c4a6e8c29a270a33afe8df62027d889604",
+        "planetiler:osm:osmosisreplicationurl https://planet.osm.org/replication/hour/",
+        "planetiler:version 0.10.2",
+        "version 4.15.2",
+        "vector_layers <object, use --metadata to view full JSON metadata>",
+        "name Protomaps Basemap",
+        "pgf:devanagari:name NotoSansDevanagari-Regular",
+        "planetiler:buildtime 2026-03-28T14:41:39.524Z"
+      ],
+      "verify_ok": true,
+      "verify": "2026/11/25 14:47:33 verify.go:169: Completed verify in 264.208µs.",
+      "probe": {
+        "z": 15,
+        "x": 24029,
+        "y": 13705,
+        "bytes": 48429,
+        "layers": {
+          "buildings": 1989,
+          "earth": 1,
+          "landuse": 46,
+          "places": 2,
+          "pois": 171,
+          "roads": 35,
+          "water": 6
+        }
+      }
+    }
+  },
+  "terrain": {
+    "source": "https://download.mapterhorn.com/planet.pmtiles",
+    "source_header": {
+      "tile_type": "webp",
+      "tile_compression": "none",
+      "min_zoom": 0,
+      "max_zoom": 12,
+      "bounds": [
+        -180,
+        -85.051129,
+        180,
+        85.051129
+      ],
+      "addressed_tiles": 13485266,
+      "tile_entries": 9394750,
+      "tile_contents": 9316839
+    },
+    "bbox": [
+      83.62,
+      28.1,
+      84.12,
+      28.62
+    ],
+    "dry_run": [
+      {
+        "z": 12,
+        "region_tiles": 99,
+        "dry_run_archive_size": "15 MB",
+        "approx_bytes": 15000000
+      },
+      {
+        "z": 11,
+        "region_tiles": 43,
+        "dry_run_archive_size": "7.8 MB",
+        "approx_bytes": 7800000
+      },
+      {
+        "z": 10,
+        "region_tiles": 23,
+        "dry_run_archive_size": "4.9 MB",
+        "approx_bytes": 4900000
+      },
+      {
+        "z": 9,
+        "region_tiles": 14,
+        "dry_run_archive_size": "3.1 MB",
+        "approx_bytes": 3100000
+      },
+      {
+        "z": 8,
+        "region_tiles": 10,
+        "dry_run_archive_size": "2.1 MB",
+        "approx_bytes": 2100000
+      }
+    ],
+    "sizes": [
+      {
+        "z": 12,
+        "bytes": 15159809,
+        "mb": 14.5,
+        "addressed_tiles": 99,
+        "measured": "built file"
+      },
+      {
+        "z": 11,
+        "bytes": 7759002,
+        "addressed_tiles": 43,
+        "tile_contents": 43,
+        "mb": 7.4,
+        "measured": "local cut from built file"
+      },
+      {
+        "z": 10,
+        "bytes": 4930085,
+        "addressed_tiles": 23,
+        "tile_contents": 23,
+        "mb": 4.7,
+        "measured": "local cut from built file"
+      },
+      {
+        "z": 9,
+        "bytes": 3110003,
+        "addressed_tiles": 14,
+        "tile_contents": 14,
+        "mb": 3,
+        "measured": "local cut from built file"
+      },
+      {
+        "z": 8,
+        "bytes": 2080703,
+        "addressed_tiles": 10,
+        "tile_contents": 10,
+        "mb": 2,
+        "measured": "local cut from built file"
+      }
+    ],
+    "pmtiles_show": [
+      "pmtiles spec version: 3",
+      "tile type: webp",
+      "bounds: (long: 83.620000, lat: 28.100000) (long: 84.120000, lat: 28.620000)",
+      "min zoom: 0",
+      "max zoom: 12",
+      "center: (long: 83.870000, lat: 28.360000)",
+      "center zoom: 6",
+      "addressed tiles count: 99",
+      "tile entries count: 99",
+      "tile contents count: 99",
+      "clustered: true",
+      "internal compression: gzip",
+      "tile compression: none",
+      "attribution <a href=\"https://mapterhorn.com/attribution\">© Mapterhorn</a>"
+    ],
+    "verify_ok": true,
+    "probe": {
+      "z": 12,
+      "x": 3002,
+      "y": 1709,
+      "bytes": 139446,
+      "webp": {
+        "w": 512,
+        "h": 512,
+        "chunk": "VP8L"
+      }
+    },
+    "abc_check": {
+      "pixel": [
+        175,
+        36
+      ],
+      "rgb": [
+        144,
+        29,
+        0
+      ],
+      "terrarium_m": 4125,
+      "mapbox_m_if_misread": 934460.8,
+      "compare": "out/places.json ABC ele_m 4116 (SRTM30)",
+      "image": "512x512"
+    },
+    "encoding": "terrarium",
+    "tile_format": "webp",
+    "tile_size": 512,
+    "maplibre_source": {
+      "type": "raster-dem",
+      "url": "pmtiles://<served path>/trek-terrain.pmtiles",
+      "encoding": "terrarium",
+      "tileSize": 512,
+      "maxzoom": 12,
+      "attribution": "<a href=\"https://mapterhorn.com/attribution\">© Mapterhorn</a>"
+    },
+    "attribution_sources": "Mapterhorn (https://mapterhorn.com/attribution); over Nepal: Copernicus GLO-30, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA",
+    "mapterhorn_release": "0.0.13"
+  }
+}

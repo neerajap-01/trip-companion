@@ -1,0 +1,719 @@
+{
+  "generated": "2026-11-25",
+  "note": "Every OSM element matched by each place's name regex + filter; `pick` is the one used.",
+  "audit": [
+    {
+      "id": "kathmandu-thamel",
+      "regex": "thamel|ठमेल",
+      "filter": "place",
+      "pick": "node/1349697740",
+      "candidates": [
+        {
+          "osm": "node/1349697740",
+          "name": "ठमेल",
+          "name:en": "Thamel",
+          "lat": 27.7166578,
+          "lon": 85.3127015
+        }
+      ]
+    },
+    {
+      "id": "tribhuvan-airport",
+      "regex": "tribhuvan international|त्रिभुवन अन्तर्राष्ट्रिय",
+      "filter": "aeroway=aerodrome",
+      "pick": "way/118505122",
+      "candidates": [
+        {
+          "osm": "way/118505122",
+          "name": "त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल",
+          "name:en": "Tribhuvan International Airport",
+          "lat": 27.6937162,
+          "lon": 85.3591349,
+          "ele": "1339.5"
+        }
+      ]
+    },
+    {
+      "id": "kathmandu-tourist-bus-stop",
+      "regex": "pokhara tourist bus|tourist bus",
+      "filter": "highway=bus_stop|amenity=bus_station",
+      "pick": "node/5864596986",
+      "candidates": [
+        {
+          "osm": "node/3826903070",
+          "name": "पर्यटक बस स्टेशन",
+          "name:en": "Tourist Bus Station",
+          "lat": 27.7116217,
+          "lon": 85.3151174
+        },
+        {
+          "osm": "node/5864596986",
+          "name": "Pokhara Tourist Bus",
+          "name:en": "Pokhara Tourist Bus",
+          "lat": 27.7185446,
+          "lon": 85.3082196
+        },
+        {
+          "osm": "node/6945144593",
+          "name": "Tourist Bus Pokhara",
+          "name:en": "Tourist Bus Pokhara",
+          "lat": 27.7178762,
+          "lon": 85.3067864
+        },
+        {
+          "osm": "node/12832655801",
+          "name": "Sauraha Tourist Bus",
+          "lat": 27.7186881,
+          "lon": 85.3085466
+        }
+      ]
+    },
+    {
+      "id": "pokhara",
+      "regex": "^pokhara$|^पोखरा$",
+      "filter": "place",
+      "pick": "node/29922899",
+      "candidates": [
+        {
+          "osm": "node/29922899",
+          "name": "पोखरा",
+          "name:en": "Pokhara",
+          "lat": 28.209538,
+          "lon": 83.991402,
+          "ele": "900"
+        }
+      ]
+    },
+    {
+      "id": "pokhara-lakeside",
+      "regex": "^lakeside (road|marg)$",
+      "filter": "highway",
+      "pick": "way/591300129",
+      "candidates": [
+        {
+          "osm": "way/203969643",
+          "name": "Lakeside Marg",
+          "lat": 28.2059221,
+          "lon": 83.9627952
+        },
+        {
+          "osm": "way/475236772",
+          "name": "Lakeside Marg",
+          "lat": 28.2161824,
+          "lon": 83.9585391
+        },
+        {
+          "osm": "way/475243549",
+          "name": "Lakeside Marg",
+          "lat": 28.2143685,
+          "lon": 83.9579292
+        },
+        {
+          "osm": "way/591300125",
+          "name": "Lakeside Road",
+          "lat": 28.2113349,
+          "lon": 83.957184
+        },
+        {
+          "osm": "way/591300126",
+          "name": "Lakeside Marg",
+          "lat": 28.2107229,
+          "lon": 83.957116
+        },
+        {
+          "osm": "way/591300128",
+          "name": "Lakeside Marg",
+          "lat": 28.2107229,
+          "lon": 83.9571469
+        },
+        {
+          "osm": "way/591300129",
+          "name": "Lakeside Road",
+          "lat": 28.2130927,
+          "lon": 83.957454
+        },
+        {
+          "osm": "way/591300132",
+          "name": "Lakeside Marg",
+          "lat": 28.2119377,
+          "lon": 83.9571475
+        }
+      ]
+    },
+    {
+      "id": "pokhara-airport",
+      "regex": "pokhara international airport|पोखरा अन्तराष्ट्रिय",
+      "filter": "aeroway=aerodrome",
+      "pick": "way/364334224",
+      "candidates": [
+        {
+          "osm": "way/364334224",
+          "name": "Pokhara International Airport",
+          "lat": 28.1878758,
+          "lon": 84.0150484,
+          "ele": "803.89"
+        }
+      ]
+    },
+    {
+      "id": "pokhara-old-airport",
+      "regex": "^pokhara airport$",
+      "filter": "aeroway=aerodrome",
+      "pick": "way/126708147",
+      "candidates": [
+        {
+          "osm": "way/126708147",
+          "name": "Pokhara Airport",
+          "name:en": "Pokhara Airport",
+          "lat": 28.2005783,
+          "lon": 83.9811431,
+          "ele": "827"
+        }
+      ]
+    },
+    {
+      "id": "nayapul",
+      "regex": "^naya ?pul$",
+      "filter": "place",
+      "pick": "node/293719256",
+      "candidates": [
+        {
+          "osm": "node/293719256",
+          "name": "Nayapul",
+          "name:en": "Nayapul",
+          "lat": 28.2981395,
+          "lon": 83.7679074,
+          "ele": "1013"
+        },
+        {
+          "osm": "node/1445494881",
+          "name": "Naya Pul",
+          "lat": 28.327723,
+          "lon": 83.8932162
+        }
+      ]
+    },
+    {
+      "id": "birethanti",
+      "regex": "birethanti",
+      "filter": "place",
+      "pick": "node/293718991",
+      "candidates": [
+        {
+          "osm": "node/293718991",
+          "name": "Birethanti",
+          "name:en": "Birethanti",
+          "lat": 28.3095021,
+          "lon": 83.774818,
+          "ele": "1025"
+        }
+      ]
+    },
+    {
+      "id": "siwai",
+      "regex": "siwai|sewai",
+      "filter": "place",
+      "pick": "node/4475423119",
+      "candidates": [
+        {
+          "osm": "node/4475423119",
+          "name": "Siwai",
+          "lat": 28.3597187,
+          "lon": 83.8113044
+        }
+      ]
+    },
+    {
+      "id": "kimche",
+      "regex": "kimche|kimchi",
+      "filter": "place",
+      "pick": "node/1383015207",
+      "candidates": [
+        {
+          "osm": "node/1383015207",
+          "name": "Kimche",
+          "name:en": "Kimche (1550)",
+          "lat": 28.3562961,
+          "lon": 83.8047307
+        }
+      ]
+    },
+    {
+      "id": "ghandruk",
+      "regex": "gh?andruk|घान्द्रुक",
+      "filter": "place",
+      "pick": "node/388572114",
+      "candidates": [
+        {
+          "osm": "node/388572114",
+          "name": "Ghandruk",
+          "name:en": "Ghandruk",
+          "lat": 28.376865,
+          "lon": 83.807793,
+          "ele": "2050"
+        },
+        {
+          "osm": "node/6991555219",
+          "name": "Purano Ghandruk",
+          "lat": 28.3810601,
+          "lon": 83.804706
+        }
+      ]
+    },
+    {
+      "id": "komrong-danda",
+      "regex": "komrong|kimrong danda|kimorong danda",
+      "filter": "place",
+      "pick": "node/1747827110",
+      "candidates": [
+        {
+          "osm": "node/1747827110",
+          "name": "Komrong",
+          "name:en": "Komrong Danda (2220)",
+          "lat": 28.3957979,
+          "lon": 83.7975934,
+          "ele": "2220"
+        }
+      ]
+    },
+    {
+      "id": "kimrong-khola",
+      "regex": "kimrong kh?o?h?la|kimorong khola|kimrong kohla",
+      "filter": "place",
+      "pick": "node/2291204206",
+      "candidates": [
+        {
+          "osm": "node/2291204206",
+          "name": "Kimorong Khola",
+          "name:en": "Kimrong Kohla (1715)",
+          "lat": 28.4056917,
+          "lon": 83.7946944
+        }
+      ]
+    },
+    {
+      "id": "chhomrong",
+      "regex": "chh?om?rong|chomrong|chhomrung|chomrung",
+      "filter": "place",
+      "pick": "node/293722508",
+      "candidates": [
+        {
+          "osm": "node/293722508",
+          "name": "Chhomrong",
+          "lat": 28.4184939,
+          "lon": 83.8182751,
+          "ele": "2160"
+        },
+        {
+          "osm": "node/5858824233",
+          "name": "Chhomrong",
+          "lat": 28.4242621,
+          "lon": 83.8185274,
+          "ele": "2160"
+        }
+      ]
+    },
+    {
+      "id": "lower-sinuwa",
+      "regex": "bhanuwa|lower sinuwa",
+      "filter": "place",
+      "pick": "node/3424902285",
+      "candidates": [
+        {
+          "osm": "node/3424902285",
+          "name": "Bhanuwa (Lower Sinuwa)",
+          "lat": 28.4281576,
+          "lon": 83.8299398
+        }
+      ]
+    },
+    {
+      "id": "upper-sinuwa",
+      "regex": "^sinuwa$|^sinuwa \\(",
+      "filter": "place",
+      "pick": "node/293722510",
+      "candidates": [
+        {
+          "osm": "node/293722510",
+          "name": "Sinuwa",
+          "name:en": "Sinuwa (2340)",
+          "lat": 28.4353061,
+          "lon": 83.8384987
+        }
+      ]
+    },
+    {
+      "id": "bamboo",
+      "regex": "bamboo",
+      "filter": "place",
+      "pick": "node/293722511",
+      "candidates": [
+        {
+          "osm": "node/293722511",
+          "name": "Bamboo",
+          "name:en": "Bamboo",
+          "lat": 28.4570214,
+          "lon": 83.8569287,
+          "ele": "2310"
+        }
+      ]
+    },
+    {
+      "id": "dovan",
+      "regex": "dovan|dobhan|doban",
+      "filter": "place",
+      "pick": "node/293725458",
+      "candidates": [
+        {
+          "osm": "node/293725458",
+          "name": "Dovan",
+          "name:en": "Dovan (2505)",
+          "lat": 28.4698802,
+          "lon": 83.8699379
+        },
+        {
+          "osm": "node/6966300011",
+          "name": "Upper Doban",
+          "lat": 28.4734128,
+          "lon": 83.8744435
+        }
+      ]
+    },
+    {
+      "id": "himalaya",
+      "regex": "^himalaya$|^himalaya hotel",
+      "filter": "place",
+      "pick": "node/293725459",
+      "candidates": [
+        {
+          "osm": "node/293725459",
+          "name": "Himalaya",
+          "name:en": "Himalaya",
+          "lat": 28.4847685,
+          "lon": 83.8886619
+        }
+      ]
+    },
+    {
+      "id": "hinku-cave",
+      "regex": "hinku|hinko",
+      "filter": "natural=cave_entrance",
+      "pick": "node/1382932111",
+      "candidates": [
+        {
+          "osm": "node/1382932111",
+          "name": "Hinku Cave",
+          "lat": 28.493107,
+          "lon": 83.8927034
+        }
+      ]
+    },
+    {
+      "id": "deurali",
+      "regex": "^deurali",
+      "filter": "place",
+      "pick": "node/293725461",
+      "candidates": [
+        {
+          "osm": "node/293725461",
+          "name": "Deurali",
+          "name:en": "Deurali (3200)",
+          "lat": 28.4975598,
+          "lon": 83.8983343
+        },
+        {
+          "osm": "node/293843938",
+          "name": "Deurali",
+          "lat": 28.3968192,
+          "lon": 83.7291045
+        },
+        {
+          "osm": "node/6062660884",
+          "name": "देउरालि",
+          "name:en": "Deurali",
+          "lat": 28.2992797,
+          "lon": 83.7260341
+        },
+        {
+          "osm": "node/6070926967",
+          "name": "Deurali",
+          "lat": 28.2841794,
+          "lon": 83.7375569
+        },
+        {
+          "osm": "node/6984578132",
+          "name": "Deurali",
+          "lat": 28.264037,
+          "lon": 83.8205096
+        },
+        {
+          "osm": "node/12777475741",
+          "name": "Deurali",
+          "lat": 28.3351785,
+          "lon": 83.6919443
+        }
+      ]
+    },
+    {
+      "id": "mbc",
+      "regex": "machh?a?puchh?h?a?re base|machapuchare base|mbc",
+      "filter": null,
+      "pick": "way/620058338",
+      "candidates": [
+        {
+          "osm": "way/620058338",
+          "name": "Machhapuchhare Base Camp",
+          "name:en": "Machhapuchhare Base Camp",
+          "lat": 28.5265658,
+          "lon": 83.907798,
+          "ele": "3700"
+        }
+      ]
+    },
+    {
+      "id": "abc",
+      "regex": "annapurna base camp|^abc$",
+      "filter": null,
+      "pick": "way/620058337",
+      "candidates": [
+        {
+          "osm": "node/6968177683",
+          "name": "Annapurna Base Camp - ABC (अन्नपूर्ण आधार शिविर)",
+          "lat": 28.5310167,
+          "lon": 83.8797849
+        },
+        {
+          "osm": "way/620058337",
+          "name": "Annapurna Base Camp",
+          "name:en": "Annapurna Base Camp",
+          "lat": 28.5307476,
+          "lon": 83.8778447,
+          "ele": "4130"
+        },
+        {
+          "osm": "relation/17548991",
+          "name": "Annapurna Base Camp Trek",
+          "lat": 28.4686916,
+          "lon": 83.8626886
+        }
+      ]
+    },
+    {
+      "id": "jhinu-danda",
+      "regex": "jhinu|jhinnu|jinu",
+      "filter": "place",
+      "pick": "node/293722563",
+      "candidates": [
+        {
+          "osm": "node/293722563",
+          "name": "Jhinu Danda",
+          "lat": 28.4096333,
+          "lon": 83.8241298,
+          "ele": "1720"
+        }
+      ]
+    },
+    {
+      "id": "jhinu-hot-springs",
+      "regex": "jhinu hot|jinu hot|hot ?spring",
+      "filter": "natural=hot_spring",
+      "pick": "node/881809317",
+      "candidates": [
+        {
+          "osm": "node/881809317",
+          "name": "Jhinu Hot Springs",
+          "lat": 28.4155369,
+          "lon": 83.828381
+        },
+        {
+          "osm": "node/1485423757",
+          "name": "Kharpani Hot Spring",
+          "lat": 28.3607173,
+          "lon": 83.9599485
+        },
+        {
+          "osm": "node/9183471004",
+          "name": "Ratopani hotspring",
+          "lat": 28.4780699,
+          "lon": 83.6412147
+        },
+        {
+          "osm": "way/1157748430",
+          "name": "Tatopani Hot Springs II",
+          "lat": 28.5001555,
+          "lon": 83.6554991
+        }
+      ]
+    },
+    {
+      "id": "samrung",
+      "regex": "samrung|samrong",
+      "filter": "place",
+      "pick": "node/293722564",
+      "candidates": [
+        {
+          "osm": "node/293722564",
+          "name": "Samrung",
+          "lat": 28.4066333,
+          "lon": 83.822451
+        }
+      ]
+    },
+    {
+      "id": "new-bridge",
+      "regex": "new bridge|naya pul",
+      "filter": "place",
+      "pick": "node/293718994",
+      "candidates": [
+        {
+          "osm": "node/293718994",
+          "name": "New Bridge",
+          "lat": 28.3985344,
+          "lon": 83.8255708,
+          "ele": "1480"
+        },
+        {
+          "osm": "node/1445494881",
+          "name": "Naya Pul",
+          "lat": 28.327723,
+          "lon": 83.8932162
+        }
+      ]
+    },
+    {
+      "id": "landruk",
+      "regex": "landruk",
+      "filter": "place",
+      "pick": "node/987557830",
+      "candidates": [
+        {
+          "osm": "node/987557830",
+          "name": "Landruk",
+          "lat": 28.3712685,
+          "lon": 83.825821,
+          "ele": "1640"
+        }
+      ]
+    },
+    {
+      "id": "tolka",
+      "regex": "tolka",
+      "filter": "place",
+      "pick": "node/987557837",
+      "candidates": [
+        {
+          "osm": "node/987557837",
+          "name": "Tolka",
+          "lat": 28.3517291,
+          "lon": 83.8290351
+        }
+      ]
+    },
+    {
+      "id": "pothana",
+      "regex": "pothana",
+      "filter": "place",
+      "pick": "node/988616553",
+      "candidates": [
+        {
+          "osm": "node/988616553",
+          "name": "Pothana",
+          "lat": 28.3134344,
+          "lon": 83.8304552,
+          "ele": "1990"
+        }
+      ]
+    },
+    {
+      "id": "australian-camp",
+      "regex": "australian",
+      "filter": "place",
+      "pick": "node/1366597402",
+      "candidates": [
+        {
+          "osm": "node/1366597402",
+          "name": "Australian Camp",
+          "lat": 28.3044635,
+          "lon": 83.8282946,
+          "ele": "2045"
+        }
+      ]
+    },
+    {
+      "id": "dhampus",
+      "regex": "^dhampus$",
+      "filter": "place",
+      "pick": "node/988616263",
+      "candidates": [
+        {
+          "osm": "node/988616263",
+          "name": "Dhampus",
+          "lat": 28.300303,
+          "lon": 83.858681
+        }
+      ]
+    },
+    {
+      "id": "kande",
+      "regex": "^kande$|^kade$",
+      "filter": "place",
+      "pick": "node/6976485209",
+      "candidates": [
+        {
+          "osm": "node/6976485209",
+          "name": "Kade",
+          "name:en": "Kande",
+          "lat": 28.2926503,
+          "lon": 83.8232964
+        }
+      ]
+    },
+    {
+      "id": "kushma",
+      "regex": "kushma|kusma|कुश्मा",
+      "filter": "place",
+      "pick": "node/3385063307",
+      "candidates": [
+        {
+          "osm": "node/3385063307",
+          "name": "कुश्मा",
+          "name:en": "Kusma",
+          "lat": 28.2192946,
+          "lon": 83.6768133
+        }
+      ]
+    },
+    {
+      "id": "the-cliff-bungee",
+      "regex": "^the cliff$|bungee|bungy",
+      "filter": null,
+      "pick": "node/13055717501",
+      "candidates": [
+        {
+          "osm": "node/9044782738",
+          "name": "Kushma Bungee Jump",
+          "lat": 28.2227487,
+          "lon": 83.6726507
+        },
+        {
+          "osm": "node/13055717501",
+          "name": "The Cliff",
+          "lat": 28.2231843,
+          "lon": 83.6740691
+        },
+        {
+          "osm": "node/13226983001",
+          "name": "The Cliff - Bungy jumping",
+          "lat": 28.2233315,
+          "lon": 83.6746705
+        },
+        {
+          "osm": "way/870647006",
+          "name": "Kusma-Balewa Bridge (Kushma Bungee Footbridge)",
+          "lat": 28.2226442,
+          "lon": 83.6722387
+        }
+      ]
+    }
+  ]
+}

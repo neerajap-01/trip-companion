@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mumbai",
+        "sources": [
+          {
+            "osm": "R7964376",
+            "name": "Mumbai City District",
+            "boundingbox": [
+              "18.8921596",
+              "19.0525850",
+              "72.7916763",
+              "72.9068144"
+            ]
+          },
+          {
+            "osm": "R7964375",
+            "name": "Mumbai Suburban District",
+            "boundingbox": [
+              "18.9924937",
+              "19.2694771",
+              "72.7732289",
+              "72.9817485"
+            ]
+          },
+          {
+            "osm": "W22826676",
+            "name": "Chhatrapati Shivaji Maharaj International Airport",
+            "boundingbox": [
+              "19.0790846",
+              "19.1012253",
+              "72.8438683",
+              "72.8819613"
+            ]
+          },
+          {
+            "osm": "R7120000",
+            "name": "Thane",
+            "boundingbox": [
+              "19.1316484",
+              "19.3001875",
+              "72.9103803",
+              "73.0770635"
+            ]
+          },
+          {
+            "osm": "R13180880",
+            "name": "Navi Mumbai",
+            "boundingbox": [
+              "18.9984479",
+              "19.1894691",
+              "72.9778898",
+              "73.0497037"
+            ]
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.7432,
+              18.8622
+            ],
+            [
+              73.1071,
+              18.8622
+            ],
+            [
+              73.1071,
+              19.3302
+            ],
+            [
+              72.7432,
+              19.3302
+            ],
+            [
+              72.7432,
+              18.8622
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

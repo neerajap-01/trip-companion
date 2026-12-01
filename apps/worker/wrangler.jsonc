@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "trek-companion",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // The same Worker serves the built web app and the API, so there is one origin and no CORS.
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "TRIP", "class_name": "TripRoomV2" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["TripRoom"] },
+    // v2 moved the app onto fresh storage; v3 deleted the old class, and with it everything every trip had
+    // stored: the full wipe of test data before the real trip (25 Nov 2026).
+    { "tag": "v2", "new_sqlite_classes": ["TripRoomV2"] },
+    { "tag": "v3", "deleted_classes": ["TripRoom"] }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "trek-companion-files" }],
+  "routes": [{ "pattern": "trip.neerajpal.dev", "custom_domain": true }],
+  "observability": { "enabled": true }
+  // Secret (set with `wrangler secret put CREATOR_KEY`): required to create a new trip.
+}

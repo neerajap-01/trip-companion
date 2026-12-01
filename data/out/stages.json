@@ -1,0 +1,799 @@
+{
+  "generated": "2026-11-25",
+  "method": {
+    "distances": "sum of route.geojson legs (BRouter over OSM footpaths); a leg walked in reverse swaps ascent/descent",
+    "ascent": "ascent_m/descent_m (recommended): 10 m hysteresis on the median profile (a climb/drop is only counted once elevation moves >= 10 m from the last counted level). ascent_range_m/descent_range_m = min..max of three estimates: recommended, BRouter elevation alone, and the median profile after a 100 m moving average. Alternatives: *_thr5 = 5 m hysteresis; *_smoothed100 = 100 m moving average first; *_median_raw_glo = median with unsmoothed GLO-90 (previous method); *_by_source = the 10 m rule on each source alone. Cross-checked against published per-day figures (see data/README.md).",
+    "ascent_range_m": "sum of the per-leg ranges (min of each leg, max of each leg), so it is a deliberately wide envelope",
+    "altitudes": "start/end/sleep altitudes are places.json ele_m (NASA SRTM GL1 30 m at the OSM point, +/- ~30 m); max_ele_m is the highest point of the route profile (median of three elevation sources) along the day's legs",
+    "sleep_gain_m": "sleeping altitude minus the previous night's sleeping altitude (6 Dec night = Ghandruk)",
+    "road_sections": "14 Dec jeep/bus rides are not included; walking part only"
+  },
+  "stages": [
+    {
+      "date": "2026-12-07",
+      "plan": "main",
+      "title": "Ghandruk → Chhomrong",
+      "path": [
+        "ghandruk",
+        "komrong-danda",
+        "kimrong-khola",
+        "chhomrong"
+      ],
+      "legs": [
+        {
+          "from": "ghandruk",
+          "to": "komrong-danda",
+          "reversed": false,
+          "distance_m": 3540,
+          "ascent_m": 299,
+          "descent_m": 95
+        },
+        {
+          "from": "komrong-danda",
+          "to": "kimrong-khola",
+          "reversed": false,
+          "distance_m": 2284,
+          "ascent_m": 22,
+          "descent_m": 442
+        },
+        {
+          "from": "kimrong-khola",
+          "to": "chhomrong",
+          "reversed": false,
+          "distance_m": 4207,
+          "ascent_m": 620,
+          "descent_m": 219
+        }
+      ],
+      "distance_m": 10031,
+      "distance_km": 10,
+      "ascent_m": 941,
+      "descent_m": 756,
+      "ascent_range_m": [
+        799,
+        964
+      ],
+      "descent_range_m": [
+        614,
+        772
+      ],
+      "start": {
+        "id": "ghandruk",
+        "ele_m": 2031
+      },
+      "end": {
+        "id": "chhomrong",
+        "ele_m": 2202
+      },
+      "max_ele_m": 2346,
+      "sleep": {
+        "id": "chhomrong",
+        "ele_m": 2202
+      },
+      "previous_night": {
+        "id": "ghandruk",
+        "ele_m": 2031
+      },
+      "sleep_gain_m": 171
+    },
+    {
+      "date": "2026-12-08",
+      "plan": "main",
+      "title": "Chhomrong → Bamboo",
+      "path": [
+        "chhomrong",
+        "lower-sinuwa",
+        "upper-sinuwa",
+        "bamboo"
+      ],
+      "legs": [
+        {
+          "from": "chhomrong",
+          "to": "lower-sinuwa",
+          "reversed": false,
+          "distance_m": 2808,
+          "ascent_m": 211,
+          "descent_m": 341
+        },
+        {
+          "from": "lower-sinuwa",
+          "to": "upper-sinuwa",
+          "reversed": false,
+          "distance_m": 1370,
+          "ascent_m": 297,
+          "descent_m": 15
+        },
+        {
+          "from": "upper-sinuwa",
+          "to": "bamboo",
+          "reversed": false,
+          "distance_m": 3494,
+          "ascent_m": 165,
+          "descent_m": 211
+        }
+      ],
+      "distance_m": 7672,
+      "distance_km": 7.7,
+      "ascent_m": 673,
+      "descent_m": 567,
+      "ascent_range_m": [
+        602,
+        719
+      ],
+      "descent_range_m": [
+        511,
+        613
+      ],
+      "start": {
+        "id": "chhomrong",
+        "ele_m": 2202
+      },
+      "end": {
+        "id": "bamboo",
+        "ele_m": 2313
+      },
+      "max_ele_m": 2484,
+      "sleep": {
+        "id": "bamboo",
+        "ele_m": 2313
+      },
+      "previous_night": {
+        "id": "chhomrong",
+        "ele_m": 2202
+      },
+      "sleep_gain_m": 111
+    },
+    {
+      "date": "2026-12-09",
+      "plan": "main",
+      "title": "Bamboo → Himalaya",
+      "path": [
+        "bamboo",
+        "dovan",
+        "himalaya"
+      ],
+      "legs": [
+        {
+          "from": "bamboo",
+          "to": "dovan",
+          "reversed": false,
+          "distance_m": 2229,
+          "ascent_m": 244,
+          "descent_m": 46
+        },
+        {
+          "from": "dovan",
+          "to": "himalaya",
+          "reversed": false,
+          "distance_m": 2837,
+          "ascent_m": 381,
+          "descent_m": 50
+        }
+      ],
+      "distance_m": 5066,
+      "distance_km": 5.1,
+      "ascent_m": 625,
+      "descent_m": 96,
+      "ascent_range_m": [
+        545,
+        637
+      ],
+      "descent_range_m": [
+        27,
+        108
+      ],
+      "start": {
+        "id": "bamboo",
+        "ele_m": 2313
+      },
+      "end": {
+        "id": "himalaya",
+        "ele_m": 2850
+      },
+      "max_ele_m": 2856,
+      "sleep": {
+        "id": "himalaya",
+        "ele_m": 2850
+      },
+      "previous_night": {
+        "id": "bamboo",
+        "ele_m": 2313
+      },
+      "sleep_gain_m": 537
+    },
+    {
+      "date": "2026-12-10",
+      "plan": "A",
+      "title": "Plan A: Himalaya → ABC in one push",
+      "path": [
+        "himalaya",
+        "deurali",
+        "mbc",
+        "abc"
+      ],
+      "legs": [
+        {
+          "from": "himalaya",
+          "to": "deurali",
+          "reversed": false,
+          "distance_m": 1998,
+          "ascent_m": 349,
+          "descent_m": 23
+        },
+        {
+          "from": "deurali",
+          "to": "mbc",
+          "reversed": false,
+          "distance_m": 3720,
+          "ascent_m": 601,
+          "descent_m": 92
+        },
+        {
+          "from": "mbc",
+          "to": "abc",
+          "reversed": false,
+          "distance_m": 3064,
+          "ascent_m": 427,
+          "descent_m": 0
+        }
+      ],
+      "distance_m": 8782,
+      "distance_km": 8.8,
+      "ascent_m": 1377,
+      "descent_m": 115,
+      "ascent_range_m": [
+        1276,
+        1384
+      ],
+      "descent_range_m": [
+        51,
+        117
+      ],
+      "start": {
+        "id": "himalaya",
+        "ele_m": 2850
+      },
+      "end": {
+        "id": "abc",
+        "ele_m": 4116
+      },
+      "max_ele_m": 4117,
+      "sleep": {
+        "id": "abc",
+        "ele_m": 4116
+      },
+      "previous_night": {
+        "id": "himalaya",
+        "ele_m": 2850
+      },
+      "sleep_gain_m": 1266,
+      "leg_warnings": [
+        "deurali->mbc: elevation sources disagree on ascent: {\"srtm30m\":1167,\"glo90_smoothed\":575,\"brouter\":606}"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "plan": "B",
+      "title": "Plan B: Himalaya → MBC",
+      "path": [
+        "himalaya",
+        "deurali",
+        "mbc"
+      ],
+      "legs": [
+        {
+          "from": "himalaya",
+          "to": "deurali",
+          "reversed": false,
+          "distance_m": 1998,
+          "ascent_m": 349,
+          "descent_m": 23
+        },
+        {
+          "from": "deurali",
+          "to": "mbc",
+          "reversed": false,
+          "distance_m": 3720,
+          "ascent_m": 601,
+          "descent_m": 92
+        }
+      ],
+      "distance_m": 5718,
+      "distance_km": 5.7,
+      "ascent_m": 950,
+      "descent_m": 115,
+      "ascent_range_m": [
+        879,
+        957
+      ],
+      "descent_range_m": [
+        51,
+        117
+      ],
+      "start": {
+        "id": "himalaya",
+        "ele_m": 2850
+      },
+      "end": {
+        "id": "mbc",
+        "ele_m": 3667
+      },
+      "max_ele_m": 3690,
+      "sleep": {
+        "id": "mbc",
+        "ele_m": 3667
+      },
+      "previous_night": {
+        "id": "himalaya",
+        "ele_m": 2850
+      },
+      "sleep_gain_m": 817,
+      "leg_warnings": [
+        "deurali->mbc: elevation sources disagree on ascent: {\"srtm30m\":1167,\"glo90_smoothed\":575,\"brouter\":606}"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "plan": "A",
+      "title": "Plan A: rest day at ABC",
+      "path": [
+        "abc"
+      ],
+      "legs": [],
+      "distance_m": 0,
+      "distance_km": 0,
+      "ascent_m": 0,
+      "descent_m": 0,
+      "ascent_range_m": [
+        0,
+        0
+      ],
+      "descent_range_m": [
+        0,
+        0
+      ],
+      "start": {
+        "id": "abc",
+        "ele_m": 4116
+      },
+      "end": {
+        "id": "abc",
+        "ele_m": 4116
+      },
+      "max_ele_m": 4116,
+      "sleep": {
+        "id": "abc",
+        "ele_m": 4116
+      },
+      "previous_night": {
+        "id": "abc",
+        "ele_m": 4116
+      },
+      "sleep_gain_m": 0
+    },
+    {
+      "date": "2026-12-11",
+      "plan": "B",
+      "title": "Plan B: MBC → ABC pre-dawn for sunrise",
+      "path": [
+        "mbc",
+        "abc"
+      ],
+      "legs": [
+        {
+          "from": "mbc",
+          "to": "abc",
+          "reversed": false,
+          "distance_m": 3064,
+          "ascent_m": 427,
+          "descent_m": 0
+        }
+      ],
+      "distance_m": 3064,
+      "distance_km": 3.1,
+      "ascent_m": 427,
+      "descent_m": 0,
+      "ascent_range_m": [
+        397,
+        427
+      ],
+      "descent_range_m": [
+        0,
+        0
+      ],
+      "start": {
+        "id": "mbc",
+        "ele_m": 3667
+      },
+      "end": {
+        "id": "abc",
+        "ele_m": 4116
+      },
+      "max_ele_m": 4117,
+      "sleep": {
+        "id": "abc",
+        "ele_m": 4116
+      },
+      "previous_night": {
+        "id": "mbc",
+        "ele_m": 3667
+      },
+      "sleep_gain_m": 449
+    },
+    {
+      "date": "2026-12-12",
+      "plan": "main",
+      "title": "ABC → Bamboo",
+      "path": [
+        "abc",
+        "mbc",
+        "deurali",
+        "himalaya",
+        "dovan",
+        "bamboo"
+      ],
+      "legs": [
+        {
+          "from": "abc",
+          "to": "mbc",
+          "reversed": true,
+          "distance_m": 3064,
+          "ascent_m": 0,
+          "descent_m": 427
+        },
+        {
+          "from": "mbc",
+          "to": "deurali",
+          "reversed": true,
+          "distance_m": 3720,
+          "ascent_m": 92,
+          "descent_m": 601
+        },
+        {
+          "from": "deurali",
+          "to": "himalaya",
+          "reversed": true,
+          "distance_m": 1998,
+          "ascent_m": 23,
+          "descent_m": 349
+        },
+        {
+          "from": "himalaya",
+          "to": "dovan",
+          "reversed": true,
+          "distance_m": 2837,
+          "ascent_m": 50,
+          "descent_m": 381
+        },
+        {
+          "from": "dovan",
+          "to": "bamboo",
+          "reversed": true,
+          "distance_m": 2229,
+          "ascent_m": 46,
+          "descent_m": 244
+        }
+      ],
+      "distance_m": 13848,
+      "distance_km": 13.8,
+      "ascent_m": 211,
+      "descent_m": 2002,
+      "ascent_range_m": [
+        78,
+        225
+      ],
+      "descent_range_m": [
+        1821,
+        2021
+      ],
+      "start": {
+        "id": "abc",
+        "ele_m": 4116
+      },
+      "end": {
+        "id": "bamboo",
+        "ele_m": 2313
+      },
+      "max_ele_m": 4117,
+      "sleep": {
+        "id": "bamboo",
+        "ele_m": 2313
+      },
+      "previous_night": {
+        "id": "abc",
+        "ele_m": 4116
+      },
+      "sleep_gain_m": -1803,
+      "leg_warnings": [
+        "mbc->deurali: elevation sources disagree on ascent: {\"srtm30m\":1167,\"glo90_smoothed\":575,\"brouter\":606}"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "plan": "main",
+      "title": "Bamboo → Jhinu Danda (+ hot springs)",
+      "path": [
+        "bamboo",
+        "upper-sinuwa",
+        "lower-sinuwa",
+        "chhomrong",
+        "jhinu-danda"
+      ],
+      "legs": [
+        {
+          "from": "bamboo",
+          "to": "upper-sinuwa",
+          "reversed": true,
+          "distance_m": 3494,
+          "ascent_m": 211,
+          "descent_m": 165
+        },
+        {
+          "from": "upper-sinuwa",
+          "to": "lower-sinuwa",
+          "reversed": true,
+          "distance_m": 1370,
+          "ascent_m": 15,
+          "descent_m": 297
+        },
+        {
+          "from": "lower-sinuwa",
+          "to": "chhomrong",
+          "reversed": true,
+          "distance_m": 2808,
+          "ascent_m": 341,
+          "descent_m": 211
+        },
+        {
+          "from": "chhomrong",
+          "to": "jhinu-danda",
+          "reversed": false,
+          "distance_m": 2033,
+          "ascent_m": 79,
+          "descent_m": 570
+        }
+      ],
+      "distance_m": 9705,
+      "distance_km": 9.7,
+      "ascent_m": 646,
+      "descent_m": 1243,
+      "ascent_range_m": [
+        575,
+        692
+      ],
+      "descent_range_m": [
+        1155,
+        1289
+      ],
+      "start": {
+        "id": "bamboo",
+        "ele_m": 2313
+      },
+      "end": {
+        "id": "jhinu-danda",
+        "ele_m": 1720
+      },
+      "max_ele_m": 2484,
+      "sleep": {
+        "id": "jhinu-danda",
+        "ele_m": 1720
+      },
+      "previous_night": {
+        "id": "bamboo",
+        "ele_m": 2313
+      },
+      "sleep_gain_m": -593,
+      "side_trip": {
+        "title": "Jhinu Danda → hot springs and back",
+        "distance_m": 1910,
+        "ascent_m": 111,
+        "descent_m": 111
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "plan": "jeep-siwai",
+      "title": "Jhinu Danda → New Bridge → Siwai (jeep point), then jeep to Pokhara",
+      "path": [
+        "jhinu-danda",
+        "samrung",
+        "new-bridge",
+        "siwai"
+      ],
+      "legs": [
+        {
+          "from": "jhinu-danda",
+          "to": "samrung",
+          "reversed": false,
+          "distance_m": 674,
+          "ascent_m": 10,
+          "descent_m": 145
+        },
+        {
+          "from": "samrung",
+          "to": "new-bridge",
+          "reversed": false,
+          "distance_m": 1333,
+          "ascent_m": 35,
+          "descent_m": 165
+        },
+        {
+          "from": "new-bridge",
+          "to": "siwai",
+          "reversed": false,
+          "distance_m": 5421,
+          "ascent_m": 229,
+          "descent_m": 329
+        }
+      ],
+      "distance_m": 7428,
+      "distance_km": 7.4,
+      "ascent_m": 274,
+      "descent_m": 639,
+      "ascent_range_m": [
+        138,
+        332
+      ],
+      "descent_range_m": [
+        488,
+        665
+      ],
+      "start": {
+        "id": "jhinu-danda",
+        "ele_m": 1720
+      },
+      "end": {
+        "id": "siwai",
+        "ele_m": 1396
+      },
+      "max_ele_m": 1722,
+      "sleep": {
+        "id": "pokhara-lakeside",
+        "ele_m": 808
+      },
+      "previous_night": {
+        "id": "jhinu-danda",
+        "ele_m": 1720
+      },
+      "sleep_gain_m": -912
+    },
+    {
+      "date": "2026-12-14",
+      "plan": "jeep-ghandruk",
+      "title": "Jhinu Danda → Ghandruk (jeep point), then jeep to Pokhara",
+      "path": [
+        "jhinu-danda",
+        "ghandruk"
+      ],
+      "legs": [
+        {
+          "from": "jhinu-danda",
+          "to": "ghandruk",
+          "reversed": false,
+          "distance_m": 6057,
+          "ascent_m": 686,
+          "descent_m": 389
+        }
+      ],
+      "distance_m": 6057,
+      "distance_km": 6.1,
+      "ascent_m": 686,
+      "descent_m": 389,
+      "ascent_range_m": [
+        579,
+        686
+      ],
+      "descent_range_m": [
+        285,
+        389
+      ],
+      "start": {
+        "id": "jhinu-danda",
+        "ele_m": 1720
+      },
+      "end": {
+        "id": "ghandruk",
+        "ele_m": 2031
+      },
+      "max_ele_m": 2025,
+      "sleep": {
+        "id": "pokhara-lakeside",
+        "ele_m": 808
+      },
+      "previous_night": {
+        "id": "jhinu-danda",
+        "ele_m": 1720
+      },
+      "sleep_gain_m": -912,
+      "leg_warnings": [
+        "jhinu-danda->ghandruk: elevation sources disagree on ascent: {\"srtm30m\":769,\"glo90_smoothed\":696,\"brouter\":618}"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "plan": "alt-exit-kande",
+      "title": "Alternative exit: Jhinu Danda → Landruk → Tolka → Pothana → Australian Camp → Kande (road)",
+      "path": [
+        "jhinu-danda",
+        "landruk",
+        "tolka",
+        "pothana",
+        "australian-camp",
+        "kande"
+      ],
+      "legs": [
+        {
+          "from": "jhinu-danda",
+          "to": "landruk",
+          "reversed": false,
+          "distance_m": 6285,
+          "ascent_m": 500,
+          "descent_m": 582
+        },
+        {
+          "from": "landruk",
+          "to": "tolka",
+          "reversed": false,
+          "distance_m": 2889,
+          "ascent_m": 178,
+          "descent_m": 57
+        },
+        {
+          "from": "tolka",
+          "to": "pothana",
+          "reversed": false,
+          "distance_m": 6119,
+          "ascent_m": 481,
+          "descent_m": 248
+        },
+        {
+          "from": "pothana",
+          "to": "australian-camp",
+          "reversed": false,
+          "distance_m": 1198,
+          "ascent_m": 99,
+          "descent_m": 44
+        },
+        {
+          "from": "australian-camp",
+          "to": "kande",
+          "reversed": false,
+          "distance_m": 2450,
+          "ascent_m": 10,
+          "descent_m": 341
+        }
+      ],
+      "distance_m": 18941,
+      "distance_km": 18.9,
+      "ascent_m": 1268,
+      "descent_m": 1272,
+      "ascent_range_m": [
+        1101,
+        1310
+      ],
+      "descent_range_m": [
+        1112,
+        1317
+      ],
+      "start": {
+        "id": "jhinu-danda",
+        "ele_m": 1720
+      },
+      "end": {
+        "id": "kande",
+        "ele_m": 1727
+      },
+      "max_ele_m": 2171,
+      "sleep": {
+        "id": "pokhara-lakeside",
+        "ele_m": 808
+      },
+      "previous_night": {
+        "id": "jhinu-danda",
+        "ele_m": 1720
+      },
+      "sleep_gain_m": -912,
+      "note": "Shown so its distance and climb can be compared with the jeep options; the walking part ends at the road at Kande."
+    }
+  ]
+}

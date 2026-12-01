@@ -1,0 +1,185 @@
+{
+  "generated": "2026-11-25",
+  "build": {
+    "url": "https://build.protomaps.com/20261124.pmtiles",
+    "key": "20261124.pmtiles",
+    "uploaded": "2026-11-24T09:10:14.966Z",
+    "planet_bytes": 139733387110,
+    "b3sum": "caef97638a32913af92506fc59c40d80debe3b6d6b9cc39b641fc7e0633e704a",
+    "listing": "https://build-metadata.protomaps.dev/builds.json",
+    "basemap_tiles_version": "4.15.2"
+  },
+  "style": {
+    "note": "Tiles are Protomaps basemap schema v4.15.2. Use @protomaps/basemaps 5.7.2 (latest at generation time) with sprite set v4; check the basemaps CHANGELOG that the style major you pin supports tiles v4.x.",
+    "npm_package": "@protomaps/basemaps",
+    "version": "5.7.2",
+    "tarball": "https://registry.npmjs.org/@protomaps/basemaps/-/basemaps-5.7.2.tgz",
+    "font_stacks": [
+      "Noto Sans Devanagari Regular v1",
+      "Noto Sans Italic",
+      "Noto Sans Medium",
+      "Noto Sans Regular"
+    ],
+    "sprite_set": "v4"
+  },
+  "region": "config/map-region.geojson",
+  "tool": {
+    "version": "pmtiles 1.31.2, commit a3e4951ea6a0477b784c27c1dcbfd9c130878c5a, built at 2026-07-22T18:59:03Z",
+    "zip_sha256": "40528f7f616fcbf91207cd48c8fc023d213f6d86c0cbf1f748732803d1880f3d",
+    "url": "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles-1.31.2_Darwin_arm64.zip"
+  },
+  "extracts": {
+    "z13": {
+      "file": "out/trek-z13.pmtiles",
+      "bytes": 10153949,
+      "tile_type": "mvt",
+      "min_zoom": 0,
+      "max_zoom": 13,
+      "bounds": "(long: 83.620000, lat: 27.570000) (long: 85.520000, lat: 28.620000)",
+      "addressed_tiles": 334,
+      "tile_entries": 334,
+      "tile_contents": 334,
+      "tile_compression": "gzip",
+      "kept": false,
+      "mb": 9.7
+    },
+    "z14": {
+      "file": "out/trek-z14.pmtiles",
+      "bytes": 17054581,
+      "tile_type": "mvt",
+      "min_zoom": 0,
+      "max_zoom": 14,
+      "bounds": "(long: 83.620000, lat: 27.570000) (long: 85.520000, lat: 28.620000)",
+      "addressed_tiles": 1094,
+      "tile_entries": 1094,
+      "tile_contents": 1094,
+      "tile_compression": "gzip",
+      "kept": true,
+      "mb": 16.3
+    },
+    "z15": {
+      "file": "out/trek-z15.pmtiles",
+      "bytes": 39530026,
+      "tile_type": "mvt",
+      "min_zoom": 0,
+      "max_zoom": 15,
+      "bounds": "(long: 83.620000, lat: 27.570000) (long: 85.520000, lat: 28.620000)",
+      "addressed_tiles": 3966,
+      "tile_entries": 3953,
+      "tile_contents": 3918,
+      "tile_compression": "gzip",
+      "pmtiles_show": [
+        "pmtiles spec version: 3",
+        "tile type: mvt",
+        "bounds: (long: 83.620000, lat: 27.570000) (long: 85.520000, lat: 28.620000)",
+        "min zoom: 0",
+        "max zoom: 15",
+        "center: (long: 84.570000, lat: 28.095000)",
+        "center zoom: 0",
+        "addressed tiles count: 3966",
+        "tile entries count: 3953",
+        "tile contents count: 3918",
+        "clustered: true",
+        "internal compression: gzip",
+        "tile compression: gzip",
+        "planetiler:osm:osmosisreplicationurl https://planet.osm.org/replication/hour/",
+        "planetiler:version 0.10.2",
+        "type baselayer",
+        "attribution <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>",
+        "description Basemap layers derived from OpenStreetMap and Natural Earth",
+        "pgf:devanagari:name NotoSansDevanagari-Regular",
+        "pgf:devanagari:version 1",
+        "planetiler:buildtime 2026-03-28T14:41:39.524Z",
+        "version 4.15.2",
+        "vector_layers <object, use --metadata to view full JSON metadata>",
+        "name Protomaps Basemap",
+        "planetiler:githash 0e5588c4a6e8c29a270a33afe8df62027d889604",
+        "planetiler:osm:osmosisreplicationseq 124461",
+        "planetiler:osm:osmosisreplicationtime 2026-11-24T04:00:00Z"
+      ],
+      "probes": [
+        {
+          "label": "ABC (Annapurna Base Camp)",
+          "z": 15,
+          "x": 24018,
+          "y": 13672,
+          "bytes": 2177,
+          "layers": {
+            "buildings": 11,
+            "earth": 2,
+            "landuse": 4,
+            "pois": 14,
+            "roads": 1,
+            "water": 2
+          }
+        },
+        {
+          "label": "ABC (Annapurna Base Camp)",
+          "z": 14,
+          "x": 12009,
+          "y": 6836,
+          "bytes": 2164,
+          "layers": {
+            "buildings": 1,
+            "earth": 3,
+            "landuse": 6,
+            "pois": 1,
+            "roads": 1,
+            "water": 2
+          }
+        },
+        {
+          "label": "Thamel, Kathmandu",
+          "z": 15,
+          "x": 24149,
+          "y": 13756,
+          "bytes": 127365,
+          "layers": {
+            "buildings": 3335,
+            "earth": 1,
+            "landuse": 65,
+            "places": 9,
+            "pois": 1979,
+            "roads": 116,
+            "water": 13
+          }
+        },
+        {
+          "label": "Thamel, Kathmandu",
+          "z": 14,
+          "x": 12074,
+          "y": 6878,
+          "bytes": 85062,
+          "layers": {
+            "buildings": 22,
+            "earth": 1,
+            "landuse": 160,
+            "places": 40,
+            "pois": 131,
+            "roads": 411,
+            "water": 9
+          }
+        }
+      ],
+      "kept": true,
+      "mb": 37.7
+    }
+  },
+  "recommended": {
+    "primary": "z15",
+    "lighter_alternative": "z14"
+  },
+  "assets": {
+    "dir": "out/map-assets",
+    "repo": "https://github.com/protomaps/basemaps-assets",
+    "commit": "028c18f713baecad011301ff7a69acc39bcc2ae7",
+    "files": 925,
+    "total_bytes": 1578847,
+    "mb": 1.5,
+    "glyphs_url_template": "map-assets/fonts/{fontstack}/{range}.pbf",
+    "sprite_url": "map-assets/sprites/v4/light (or dark)",
+    "ranges_bundled": "0-255, 256-511, 2304-2559, 8192-8447 for Latin stacks; every non-empty range of the Devanagari v1 stack; plus every range file <= 1024 bytes (empty stubs)",
+    "app_note": "MapLibre requests a glyph range per character block; serve an empty PBF for any range not bundled so labels never fail offline."
+  },
+  "attribution": "Protomaps © OpenStreetMap contributors (ODbL). Fonts: Noto Sans, SIL Open Font License (OFL.txt bundled)."
+}

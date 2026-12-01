@@ -1,0 +1,5814 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "generated": "2026-11-25",
+    "source": "OpenStreetMap via Overpass API (© OpenStreetMap contributors, ODbL)",
+    "selection": "within 1000 m of any leg in route.geojson or 800 m of a trek place; bridges only within 150 m of the route and only if named or suspension",
+    "water_caveat": "drinking-water = a mapped tap/spring/water point; it does NOT mean the water is safe untreated. Treat or filter all water.",
+    "caveat": "OSM coverage is volunteer-made: absence of a POI does not mean it does not exist; lodge names/existence change every season.",
+    "counts": {
+      "viewpoint": 5,
+      "lodge": 278,
+      "drinking-water": 67,
+      "checkpost": 7,
+      "hospital": 4,
+      "clinic": 7,
+      "pharmacy": 6,
+      "police": 3,
+      "bridge": 9
+    },
+    "dropped_unnamed_viewpoints": 79
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Suspension bridge",
+        "kind": "bridge",
+        "osm": "way/26787334"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.821426,
+          28.428045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Jhinu Danda suspension bridge",
+        "kind": "bridge",
+        "osm": "way/651003807"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.823058,
+          28.406933
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "way To ABC-Komrong",
+        "kind": "bridge",
+        "osm": "way/1394481028"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.794121,
+          28.404885
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Suspension bridge",
+        "kind": "bridge",
+        "osm": "way/219995364"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.8261,
+          28.395892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Suspension bridge",
+        "kind": "bridge",
+        "osm": "way/219995362"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.797252,
+          28.382026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Suspension bridge",
+        "kind": "bridge",
+        "osm": "way/163013939"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.826127,
+          28.375282
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Suspension bridge",
+        "kind": "bridge",
+        "osm": "way/620139013"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.810887,
+          28.360526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Suspension bridge",
+        "kind": "bridge",
+        "osm": "way/85253681"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82992,
+          28.353023
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Suspension bridge",
+        "kind": "bridge",
+        "osm": "way/85253692"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.832567,
+          28.339775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "ACAP- Office",
+        "kind": "checkpost",
+        "osm": "node/6965620710"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.817444,
+          28.420384
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "ACAP, Ghandruk",
+        "kind": "checkpost",
+        "osm": "node/4796050941"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.810398,
+          28.375646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "ACA CHECKPOST",
+        "kind": "checkpost",
+        "osm": "node/13687959204"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.83025,
+          28.31535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "ACAP Tourist Check Post",
+        "kind": "checkpost",
+        "osm": "node/1382776320"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830299,
+          28.313225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "NTNC/ACAP Tourist Checkpost",
+        "kind": "checkpost",
+        "osm": "node/1383041989"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.775262,
+          28.309599
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "TIMS Check Post",
+        "kind": "checkpost",
+        "osm": "node/1383034124"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.774992,
+          28.308687
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "ACAP checkpoint",
+        "kind": "checkpost",
+        "osm": "node/6956662985"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82824,
+          28.304772
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Swasthya ikai",
+        "kind": "clinic",
+        "osm": "node/6968249326"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.817417,
+          28.420476
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Clinic",
+        "kind": "clinic",
+        "osm": "node/4574270538"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.79924,
+          28.389301
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gaunghar Clinic",
+        "kind": "clinic",
+        "osm": "node/6976467686"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.801553,
+          28.356009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Clinic",
+        "kind": "clinic",
+        "osm": "node/6976515196"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.824378,
+          28.352318
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GhaunGhar Clinic",
+        "kind": "clinic",
+        "osm": "node/6911459246"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.774391,
+          28.309848
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gaughar Clinic",
+        "kind": "clinic",
+        "osm": "way/643443884"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767227,
+          28.30892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kirana Pasal;Ghau GharClinic",
+        "kind": "clinic",
+        "osm": "node/6915291184"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830632,
+          28.286338
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13700532203"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.907803,
+          28.526266
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13700532202"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.899085,
+          28.498158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703170201"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.898832,
+          28.497999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703169802"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.898392,
+          28.497427
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13700532601"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.89825,
+          28.497404
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703169602"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.897761,
+          28.497258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13700532501"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.898079,
+          28.497214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703169803"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.88876,
+          28.48467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13700242207"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.870375,
+          28.470146
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13700242901"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.849989,
+          28.450806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703170901"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.83843,
+          28.435853
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703170205"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.838311,
+          28.435043
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703169806"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.8384,
+          28.434797
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703243301"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.827125,
+          28.429179
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703309201"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825751,
+          28.42823
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703236801"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.829185,
+          28.42818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703235101"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830132,
+          28.427993
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703309801"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.820943,
+          28.427429
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13700242704"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.818082,
+          28.424271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13703309901"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.817536,
+          28.422448
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dhunge Dhara",
+        "kind": "drinking-water",
+        "osm": "node/6968249333"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.817068,
+          28.421765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13697856701"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.819294,
+          28.412449
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13697855802"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.819223,
+          28.412183
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13697855301"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.821558,
+          28.411668
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13697854302"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.821793,
+          28.411504
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13697854301"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.823034,
+          28.410301
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water spring",
+        "kind": "drinking-water",
+        "osm": "node/6442940185"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.80009,
+          28.409596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6908278010"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.787266,
+          28.409281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6908278009"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.786851,
+          28.409039
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6908568973"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.788886,
+          28.400354
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/11925054269"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.815377,
+          28.399816
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/1382996315"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.800294,
+          28.38026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "water tank 2",
+        "kind": "drinking-water",
+        "osm": "node/6496908585"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.802566,
+          28.378245
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dhara",
+        "kind": "drinking-water",
+        "osm": "node/6904831224"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.80648,
+          28.376809
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "water tank",
+        "kind": "drinking-water",
+        "osm": "node/6496908685"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805393,
+          28.376582
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dhara",
+        "kind": "drinking-water",
+        "osm": "node/4795961221"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809888,
+          28.37609
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13694535002"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.831937,
+          28.375538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13694535301"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.832187,
+          28.375512
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6957408971"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805314,
+          28.375424
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "water tank 1",
+        "kind": "drinking-water",
+        "osm": "node/6496897285"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.793972,
+          28.37495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "ACAP Safe Drinking Water Station",
+        "kind": "drinking-water",
+        "osm": "node/4711668393"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808395,
+          28.374945
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/4406864351"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.800343,
+          28.374426
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6947485250"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825326,
+          28.372745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6947712124"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.826616,
+          28.371634
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6947712123"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.826747,
+          28.37155
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6947485266"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.811737,
+          28.370446
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6947502460"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.826133,
+          28.369521
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6957347237"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.804794,
+          28.356739
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13687959207"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.831939,
+          28.331534
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13687959402"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.829064,
+          28.325578
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/12675717601"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830287,
+          28.313164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6055190710"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.76955,
+          28.308598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6968556461"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.771224,
+          28.305545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tap",
+        "kind": "drinking-water",
+        "osm": "node/6968556395"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.771041,
+          28.305045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/13687959202"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.827356,
+          28.303529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Charchhare Muhan",
+        "kind": "drinking-water",
+        "osm": "node/6971855570"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.770698,
+          28.303313
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6971489981"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.769973,
+          28.303023
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6971489982"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.769601,
+          28.301
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dhara",
+        "kind": "drinking-water",
+        "osm": "node/4796072822"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.770146,
+          28.300326
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6968661802"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.77176,
+          28.300306
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tap",
+        "kind": "drinking-water",
+        "osm": "node/6968661712"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.77128,
+          28.29979
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6968340315"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767717,
+          28.296538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/1366516165"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.864978,
+          28.296263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tap",
+        "kind": "drinking-water",
+        "osm": "node/6976517757"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.827651,
+          28.296225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/6915265833"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.822965,
+          28.294768
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/7000701276"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.770911,
+          28.291981
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Water tap/point",
+        "kind": "drinking-water",
+        "osm": "node/7000701275"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.771117,
+          28.291672
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Health post",
+        "kind": "hospital",
+        "osm": "node/4261924702"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809825,
+          28.375685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Childcare centre, Ghandruk",
+        "kind": "hospital",
+        "osm": "node/4261924703"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809676,
+          28.375665
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Health post",
+        "kind": "hospital",
+        "osm": "node/5195632526"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.829246,
+          28.305154
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Samudayek Swasthiye Ikai",
+        "kind": "hospital",
+        "osm": "node/7000701255"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.770823,
+          28.292026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Paradise Garden and Restaurant",
+        "kind": "lodge",
+        "osm": "node/1382948717"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.878057,
+          28.530873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Annapurna Guest House & Restaurant",
+        "kind": "lodge",
+        "osm": "node/4165958406"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.87838,
+          28.530702
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Snowland Lodge And Restaurant",
+        "kind": "lodge",
+        "osm": "node/4193344390"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.878038,
+          28.530627
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sunrise Lodge",
+        "kind": "lodge",
+        "osm": "node/11729745069"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.87752,
+          28.530595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Annapurna Sanctuary Lodge & Restaurant",
+        "kind": "lodge",
+        "osm": "node/4193344490"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.878266,
+          28.530456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Fishtail Guesthouse",
+        "kind": "lodge",
+        "osm": "node/4165957007"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.907356,
+          28.526965
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Shankar Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/4193344090"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.907528,
+          28.52673
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gurung Co-Operative Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/1382946119"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.907653,
+          28.526536
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Machhapuchhare Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/4193320690"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.907755,
+          28.526317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ganga Purna View Lodge",
+        "kind": "lodge",
+        "osm": "node/4711669501"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.908568,
+          28.523844
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Deurali Guest House",
+        "kind": "lodge",
+        "osm": "node/4193344289"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.89917,
+          28.498301
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Shangrila Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/1382933234"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.89829,
+          28.497459
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dream Lodge",
+        "kind": "lodge",
+        "osm": "node/4193344089"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.898046,
+          28.497336
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New Panorama",
+        "kind": "lodge",
+        "osm": "node/1736453202"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.897867,
+          28.497267
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Himalaya Hotel and restaurant",
+        "kind": "lodge",
+        "osm": "way/425697575"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.88867,
+          28.484765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Himalaya Hotel & Restaurant",
+        "kind": "lodge",
+        "osm": "node/12254467801"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.888674,
+          28.484734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Himalaya Guesthouse",
+        "kind": "lodge",
+        "osm": "node/1736457253"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.888779,
+          28.484598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Greenland guest house and restaurant",
+        "kind": "lodge",
+        "osm": "node/13700242706"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.874831,
+          28.473455
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Destination ABC",
+        "kind": "lodge",
+        "osm": "node/5634143221"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.874607,
+          28.473427
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tip Top Lodge",
+        "kind": "lodge",
+        "osm": "way/350865280"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.870208,
+          28.470148
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Annapurna-Approach Lodge",
+        "kind": "lodge",
+        "osm": "way/350865283"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.869894,
+          28.470042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dovan Guest House",
+        "kind": "lodge",
+        "osm": "way/350865285"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.869642,
+          28.469869
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Bamboo Guest House",
+        "kind": "lodge",
+        "osm": "node/4701616590"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.856649,
+          28.456911
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Trekking Guest House",
+        "kind": "lodge",
+        "osm": "node/4711666110"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.856603,
+          28.456876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bambou Guest House & Restaurant",
+        "kind": "lodge",
+        "osm": "node/12254467701"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.856686,
+          28.45682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sinuwa Guesthouse",
+        "kind": "lodge",
+        "osm": "node/1736669828"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.838457,
+          28.435655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sinuwa lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6965613117"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.838376,
+          28.434879
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hill Top Lodge",
+        "kind": "lodge",
+        "osm": "node/1736662522"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.83849,
+          28.434645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Namaste Buddha Lodge",
+        "kind": "lodge",
+        "osm": "node/11372834470"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830459,
+          28.428781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Namaste Buddha Lodge",
+        "kind": "lodge",
+        "osm": "way/1226405162"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830455,
+          28.428765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Green View",
+        "kind": "lodge",
+        "osm": "node/1736683294"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.826067,
+          28.42835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sherpa Guesthouse",
+        "kind": "lodge",
+        "osm": "way/335047954"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.829981,
+          28.428295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Himal",
+        "kind": "lodge",
+        "osm": "node/1382924926"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.829413,
+          28.428103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Preeti Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6965630892"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830083,
+          28.428053
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sinuwa Inn",
+        "kind": "lodge",
+        "osm": "node/4701701989"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830045,
+          28.427974
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Century Sweet Home",
+        "kind": "lodge",
+        "osm": "node/6965620686"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.819021,
+          28.425815
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Garden Villa Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6968249336"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.81743,
+          28.422532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New Chhomrong Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995253"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.81746,
+          28.42002
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Chomrong Cottage",
+        "kind": "lodge",
+        "osm": "way/219995193"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.81752,
+          28.419636
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Elysium Guest House",
+        "kind": "lodge",
+        "osm": "way/219995195"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.81787,
+          28.419448
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Monalisha Lodge (Moonlight)",
+        "kind": "lodge",
+        "osm": "way/219995246"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.817614,
+          28.419355
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lucky Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995240"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.817742,
+          28.419041
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Chomrong Mountain View Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995194"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.818269,
+          28.418671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "International Guest-House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995230"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.818075,
+          28.418156
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kalpana Guest-House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995232"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.818692,
+          28.418127
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Excellent View Top Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995198"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.818504,
+          28.417826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Millenium Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6902237085"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.813978,
+          28.417538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Real chhomrong lodge and restaurant",
+        "kind": "lodge",
+        "osm": "node/5141185722"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.816853,
+          28.417124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Alpine",
+        "kind": "lodge",
+        "osm": "node/12862589839"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.817356,
+          28.417007
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Himalaya View Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995207"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.818834,
+          28.41596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Fishtail Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995199"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.819025,
+          28.415616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Panorama Guest House",
+        "kind": "lodge",
+        "osm": "way/219995255"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.819488,
+          28.415589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Heaven View Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995204"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.818438,
+          28.414275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nice View Lodge",
+        "kind": "lodge",
+        "osm": "node/1382858894"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.819155,
+          28.412286
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hill-Top Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6908169388"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.802908,
+          28.411815
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mountain Discovery Lodge",
+        "kind": "lodge",
+        "osm": "node/1382951825"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.790112,
+          28.410484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gurjung Lodge",
+        "kind": "lodge",
+        "osm": "node/4193327890"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.790351,
+          28.410428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Green Hill Hotel",
+        "kind": "lodge",
+        "osm": "node/4193165298"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.789641,
+          28.410285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hot Spring Cottage",
+        "kind": "lodge",
+        "osm": "node/6978891254"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.824112,
+          28.410068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Ever Green and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6978891170"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.823949,
+          28.40986
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Jhinu Guest House",
+        "kind": "lodge",
+        "osm": "node/6978891253"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82375,
+          28.409774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tibet Guest House & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6978891169"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.823887,
+          28.409453
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Greenland Lodge & Restaurant",
+        "kind": "lodge",
+        "osm": "node/12243136603"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.787121,
+          28.409288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Namaste and Restaurant",
+        "kind": "lodge",
+        "osm": "node/1736458295"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.824377,
+          28.409045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kimrong Viewpoint Guest House",
+        "kind": "lodge",
+        "osm": "node/13265313001"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.797071,
+          28.407605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kimrong View",
+        "kind": "lodge",
+        "osm": "node/2291204207"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.79557,
+          28.406055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kimrong Guest House",
+        "kind": "lodge",
+        "osm": "way/219995235"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.795577,
+          28.405841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel River Side and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995224"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.794462,
+          28.405189
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "starting point for ABC trek",
+        "kind": "lodge",
+        "osm": "node/12741375501"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82295,
+          28.404213
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Center Guesthouse and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6908568916"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.786122,
+          28.400934
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gopi Guest House",
+        "kind": "lodge",
+        "osm": "node/6968686652"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.816395,
+          28.399647
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New Bridge Guest House & Fast Food Restaurant",
+        "kind": "lodge",
+        "osm": "node/6978891214"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825328,
+          28.39864
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Modi Khola Guest House and Fast Food Restaurant",
+        "kind": "lodge",
+        "osm": "node/6978891215"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825391,
+          28.398589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hiunchuli Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995212"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825466,
+          28.39847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hiunchuli Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6978891213"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825611,
+          28.398392
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kalpana Guesthouse and Fast Food Restaurant",
+        "kind": "lodge",
+        "osm": "node/6978891212"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825762,
+          28.398214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Annapurna View Lodge and Restuarant",
+        "kind": "lodge",
+        "osm": "node/6908516427"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.797417,
+          28.395895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Komrong Guest House",
+        "kind": "lodge",
+        "osm": "node/6908516426"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.797738,
+          28.395838
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Machhapuchhre Guest House",
+        "kind": "lodge",
+        "osm": "way/219995241"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.7975,
+          28.395816
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Four Season Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6908516460"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.797913,
+          28.394567
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Himalpani Guest House",
+        "kind": "lodge",
+        "osm": "node/6978891211"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.826983,
+          28.392888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sun Rise Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995264"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.798963,
+          28.391941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sunrise Lodge and Hotel",
+        "kind": "lodge",
+        "osm": "node/6957498545"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.798962,
+          28.391918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Khullung Restaurant",
+        "kind": "lodge",
+        "osm": "node/6908516464"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.799229,
+          28.38929
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lama Heritage Resort",
+        "kind": "lodge",
+        "osm": "node/6911166107"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.804868,
+          28.381335
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Shangri-La Guest House Restaurant",
+        "kind": "lodge",
+        "osm": "node/4256151744"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.804058,
+          28.381323
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bishwa Guest House",
+        "kind": "lodge",
+        "osm": "node/4256151751"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.804721,
+          28.380863
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Excellent View Hotel & Restaurant",
+        "kind": "lodge",
+        "osm": "node/13410682701"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805077,
+          28.38021
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Karan arjun Homestay and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6957462178"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.806645,
+          28.379787
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Foo Guest House",
+        "kind": "lodge",
+        "osm": "node/6957498486"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805672,
+          28.379451
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lovely View Hotel",
+        "kind": "lodge",
+        "osm": "node/5216019621"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.803846,
+          28.37908
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Snowland Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995263"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805292,
+          28.378915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Snowland Traditional Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6957498485"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805283,
+          28.378904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Jungle Paradise",
+        "kind": "lodge",
+        "osm": "node/4793377624"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.799221,
+          28.378698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Himalaya Lodge",
+        "kind": "lodge",
+        "osm": "node/6031791186"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805067,
+          28.378442
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Lonely Planet",
+        "kind": "lodge",
+        "osm": "node/5137094610"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.796714,
+          28.378439
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Anjali and Binisha Home Stay",
+        "kind": "lodge",
+        "osm": "node/8496106618"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.806888,
+          28.378407
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lonely Planet Hotel",
+        "kind": "lodge",
+        "osm": "node/3517707308"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.796788,
+          28.378315
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Anjali and Binisha Home Stay",
+        "kind": "lodge",
+        "osm": "node/6957462176"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807306,
+          28.378275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Anjana Homestay",
+        "kind": "lodge",
+        "osm": "node/6031792985"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.806295,
+          28.37825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hill Top Lodge",
+        "kind": "lodge",
+        "osm": "way/219995205"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805142,
+          28.378069
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Esika Local Home Stay",
+        "kind": "lodge",
+        "osm": "node/6957331488"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.806225,
+          28.378068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Roshan & Roshani Home-Stay",
+        "kind": "lodge",
+        "osm": "node/6047752487"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807326,
+          28.378066
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mahendra Guest House",
+        "kind": "lodge",
+        "osm": "node/10286270709"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809514,
+          28.378012
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Kailash and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6957331599"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809104,
+          28.377921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Hungry Eye",
+        "kind": "lodge",
+        "osm": "node/6957331594"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808372,
+          28.377827
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Shikshya Homestay",
+        "kind": "lodge",
+        "osm": "node/10286283510"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809379,
+          28.37774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ghandruk Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995201"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805487,
+          28.37763
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel trekkers Sanctuary Ghandruk",
+        "kind": "lodge",
+        "osm": "node/13283180701"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.806905,
+          28.377595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ghandruk Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6957462179"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805611,
+          28.377542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sandesh hotel",
+        "kind": "lodge",
+        "osm": "node/10286245809"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809494,
+          28.377437
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Anisha Home Stay",
+        "kind": "lodge",
+        "osm": "node/6957331646"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.810526,
+          28.377371
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Ashish Aama",
+        "kind": "lodge",
+        "osm": "node/4255735231"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808664,
+          28.377366
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Rodhee & restaurant",
+        "kind": "lodge",
+        "osm": "node/5628383122"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807736,
+          28.377357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tamu Home Stay",
+        "kind": "lodge",
+        "osm": "node/6904863195"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.806246,
+          28.377335
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "blue poppy lodge & restaurant",
+        "kind": "lodge",
+        "osm": "node/10286288109"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809353,
+          28.37722
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Muna Guest House",
+        "kind": "lodge",
+        "osm": "node/4255735244"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.80892,
+          28.377177
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Heaven View Guest House",
+        "kind": "lodge",
+        "osm": "node/4255735220"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808697,
+          28.377165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Simon Guest House",
+        "kind": "lodge",
+        "osm": "node/4744479125"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.806992,
+          28.376959
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Panorama View Point Lodge",
+        "kind": "lodge",
+        "osm": "node/5885061190"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805031,
+          28.376947
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Annapurna Guesthouse",
+        "kind": "lodge",
+        "osm": "way/345072990"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807585,
+          28.376798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dil Kumari Home Stay",
+        "kind": "lodge",
+        "osm": "node/4793502624"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807137,
+          28.376796
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Robin and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6957331553"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808645,
+          28.376758
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Annapurna Guesthouse Restaurant And Bar",
+        "kind": "lodge",
+        "osm": "node/6957331505"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.80758,
+          28.376744
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Gurkhas Villa",
+        "kind": "lodge",
+        "osm": "node/14023573902"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807303,
+          28.376743
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gurung Cottage",
+        "kind": "lodge",
+        "osm": "node/4231245589"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807891,
+          28.376386
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Breeze Guesthouse&Restaurant",
+        "kind": "lodge",
+        "osm": "node/6957331507"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807745,
+          28.376376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ghandruk Eco Village",
+        "kind": "lodge",
+        "osm": "node/6957331504"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.80721,
+          28.376358
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Meshram Guest House",
+        "kind": "lodge",
+        "osm": "node/4255735209"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808649,
+          28.376352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ghandruk Village Eco Lodge",
+        "kind": "lodge",
+        "osm": "way/689050030"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807135,
+          28.376161
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kushal guest house",
+        "kind": "lodge",
+        "osm": "node/4261924704"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809859,
+          28.37593
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Milan hotel",
+        "kind": "lodge",
+        "osm": "node/4255733388"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.80823,
+          28.375841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Milan",
+        "kind": "lodge",
+        "osm": "way/426268310"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.80824,
+          28.375781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Old Village Inn",
+        "kind": "lodge",
+        "osm": "way/345073015"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807723,
+          28.375743
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Buddha",
+        "kind": "lodge",
+        "osm": "node/4261922589"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.80957,
+          28.375712
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sunrise Guesthouse",
+        "kind": "lodge",
+        "osm": "node/987557019"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.807876,
+          28.375708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel 260° Kyupche",
+        "kind": "lodge",
+        "osm": "node/11495663248"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.831902,
+          28.375664
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Mountain View and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6957331542"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808741,
+          28.37566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Peaceful Lodge",
+        "kind": "lodge",
+        "osm": "node/987557021"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808,
+          28.375519
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "kyupche",
+        "kind": "lodge",
+        "osm": "node/12669458101"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.832044,
+          28.375512
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Everest Homestay",
+        "kind": "lodge",
+        "osm": "node/1383001005"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808468,
+          28.375497
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pratikshya Home Stay",
+        "kind": "lodge",
+        "osm": "node/6957319772"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809396,
+          28.375471
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Manisha Hotel",
+        "kind": "lodge",
+        "osm": "node/987557041"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808295,
+          28.375287
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Trekkers Inn And Restaurant",
+        "kind": "lodge",
+        "osm": "node/6957331521"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.80793,
+          28.375215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sakura Hotel",
+        "kind": "lodge",
+        "osm": "way/426264863"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808336,
+          28.375044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Roshni Home Stay",
+        "kind": "lodge",
+        "osm": "node/6904831244"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808094,
+          28.374934
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Roshani Homestay & restaurant",
+        "kind": "lodge",
+        "osm": "way/426264866"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808094,
+          28.374932
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bee Hive Guesthouse",
+        "kind": "lodge",
+        "osm": "node/987557827"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.819358,
+          28.374115
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Sherpa",
+        "kind": "lodge",
+        "osm": "way/219995225"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.80987,
+          28.373331
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Moonlight Guest House",
+        "kind": "lodge",
+        "osm": "node/6947485253"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825316,
+          28.3733
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Lali Gurans Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995220"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809781,
+          28.37324
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Shakti Guest-House",
+        "kind": "lodge",
+        "osm": "way/219995259"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809436,
+          28.373226
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Unique Guest House",
+        "kind": "lodge",
+        "osm": "way/426939032"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809586,
+          28.373177
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Maya Guest House",
+        "kind": "lodge",
+        "osm": "node/6947485251"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82541,
+          28.373136
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bright Guesthouse",
+        "kind": "lodge",
+        "osm": "node/987557764"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.818553,
+          28.37311
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Maya Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995243"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825163,
+          28.37278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Namaste Guest House",
+        "kind": "lodge",
+        "osm": "node/4261926942"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.809185,
+          28.372609
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Mount Travel and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995223"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82524,
+          28.372166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sangrila Guest House",
+        "kind": "lodge",
+        "osm": "way/219995257"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825348,
+          28.371855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New peaceful guest house",
+        "kind": "lodge",
+        "osm": "node/1736450384"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825431,
+          28.371366
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Annapurna Home Stay and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6947485247"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825607,
+          28.371336
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Sherpa Restaurant",
+        "kind": "lodge",
+        "osm": "way/546790643"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825693,
+          28.370992
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Sherpa and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995226"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825747,
+          28.370842
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Hungry Eye and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995219"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825871,
+          28.370674
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Tibet Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995227"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82604,
+          28.370573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tibet Guest House & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6947502461"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825876,
+          28.370456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Captain Lali Gurans Guest House & Restuarant",
+        "kind": "lodge",
+        "osm": "node/6947502466"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825795,
+          28.370439
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ex Captain Lali Gurans Guest House",
+        "kind": "lodge",
+        "osm": "way/219995196"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825747,
+          28.370334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Super View Guesthouse",
+        "kind": "lodge",
+        "osm": "node/988616559"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.824597,
+          28.366368
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nice View Lodge",
+        "kind": "lodge",
+        "osm": "way/335900193"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.825137,
+          28.360823
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Siwai Guest House & Restaurant",
+        "kind": "lodge",
+        "osm": "way/426945838"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.811441,
+          28.360021
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Green Peace Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/4701702089"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.804548,
+          28.359716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Kasturi",
+        "kind": "lodge",
+        "osm": "node/4795961521"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.804766,
+          28.359453
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Popular Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/4795961224"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805047,
+          28.359013
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Binishka Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/4795961223"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.804976,
+          28.358963
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Macchapucchre View Top Guest House & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6957347243"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.805088,
+          28.358284
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lodge & restaurant Priya",
+        "kind": "lodge",
+        "osm": "node/5097423130"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.811314,
+          28.357573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bikash Guest House",
+        "kind": "lodge",
+        "osm": "node/1383015212"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.804817,
+          28.356488
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kimche Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/2291204205"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.804659,
+          28.355914
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Srijana Guest House",
+        "kind": "lodge",
+        "osm": "node/2291204217"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.804593,
+          28.352501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Paradise Guesthouse",
+        "kind": "lodge",
+        "osm": "node/988616558"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.829471,
+          28.352267
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "International Guesthouse",
+        "kind": "lodge",
+        "osm": "node/988616561"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.829363,
+          28.352132
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sunny Guesthouse",
+        "kind": "lodge",
+        "osm": "node/988616562"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.829196,
+          28.352021
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ram Lodge",
+        "kind": "lodge",
+        "osm": "node/988616565"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.824605,
+          28.351899
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tolka Guesthouse",
+        "kind": "lodge",
+        "osm": "node/988616564"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.826788,
+          28.351761
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hira Lodge",
+        "kind": "lodge",
+        "osm": "node/988616563"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.828725,
+          28.351681
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sapna Lodge",
+        "kind": "lodge",
+        "osm": "node/988616566"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.823399,
+          28.346515
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Namaste",
+        "kind": "lodge",
+        "osm": "way/335899986"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.823136,
+          28.345904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Excellent View Guesthouse & Restaurant",
+        "kind": "lodge",
+        "osm": "node/988616568"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.824148,
+          28.345213
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Annapurna View Lovely Hill & Restaurant",
+        "kind": "lodge",
+        "osm": "node/10574419510"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.837082,
+          28.344925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "hotel annapurna view",
+        "kind": "lodge",
+        "osm": "node/10248203109"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.836999,
+          28.344809
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Green View",
+        "kind": "lodge",
+        "osm": "node/10574419609"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.836445,
+          28.344494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Popular Tourist Guest House & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6256668275"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82416,
+          28.343158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sunlight Guesthouse & Restaurant",
+        "kind": "lodge",
+        "osm": "node/988616569"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.824242,
+          28.342969
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hita Guesthouse Restaurant",
+        "kind": "lodge",
+        "osm": "node/988616574"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.831777,
+          28.338671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sundar Guesthouse",
+        "kind": "lodge",
+        "osm": "node/988616576"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830315,
+          28.337549
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Archana Guesthouse & Restaurant",
+        "kind": "lodge",
+        "osm": "node/988616577"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830667,
+          28.334835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "on the way of mardi himal...providing facilities",
+        "kind": "lodge",
+        "osm": "node/11290322770"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.833265,
+          28.332763
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nature Lover Restaurant",
+        "kind": "lodge",
+        "osm": "node/10802194473"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.833529,
+          28.332617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "mardi station hotel &  restaurent",
+        "kind": "lodge",
+        "osm": "node/11290246670"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.833208,
+          28.332615
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New Lali Gurans guest house and restaurant",
+        "kind": "lodge",
+        "osm": "node/13687959206"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.831716,
+          28.331666
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Jag Gurung",
+        "kind": "lodge",
+        "osm": "node/6976415866"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.83017,
+          28.330167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Trekkers Inn Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "way/216653214"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830074,
+          28.330081
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nice View Lodge & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6947712178"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.829917,
+          28.329855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "360 Deurali",
+        "kind": "lodge",
+        "osm": "node/10126480942"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.827946,
+          28.327668
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New Pitam Deurali",
+        "kind": "lodge",
+        "osm": "node/10126486022"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.829081,
+          28.325509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Double Forest",
+        "kind": "lodge",
+        "osm": "node/10126460163"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830018,
+          28.320661
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "See You Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6991695610"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830552,
+          28.313617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Fishtail Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/216653783"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830368,
+          28.313468
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pothana Guest House",
+        "kind": "lodge",
+        "osm": "node/6991695611"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.83042,
+          28.313127
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gurung Guesthouse",
+        "kind": "lodge",
+        "osm": "node/6991695612"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830438,
+          28.313021
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Heaven's Gate - Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6976457711"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830191,
+          28.312899
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Heaven Gate & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6991695613"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.83017,
+          28.312871
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Shangri-la Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6010130087"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830231,
+          28.312828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Vacation Home & Restaurant",
+        "kind": "lodge",
+        "osm": "way/216653786"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830382,
+          28.312824
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Annapurna Guesthouse and Restaurant",
+        "kind": "lodge",
+        "osm": "way/216653787"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830178,
+          28.312703
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Green View Lodge",
+        "kind": "lodge",
+        "osm": "node/995932650"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.773129,
+          28.311079
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Evergreen Lodge",
+        "kind": "lodge",
+        "osm": "node/987397966"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.773604,
+          28.310443
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Lakshmi Lodge",
+        "kind": "lodge",
+        "osm": "node/2291204219"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.775378,
+          28.309724
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New River View Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/2291204213"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.77528,
+          28.309721
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Sunrise",
+        "kind": "lodge",
+        "osm": "node/987397965"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.775136,
+          28.309702
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Riverside Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/2291204214"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.77498,
+          28.309594
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Fistail Guest House & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6968338347"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.775528,
+          28.309096
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Everest Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/2291204203"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.775335,
+          28.309075
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Moonlight Hotel",
+        "kind": "lodge",
+        "osm": "node/2291204210"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.775199,
+          28.308813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Mountain Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/2291204204"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.775037,
+          28.308734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Everest Thakali Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/6968556482"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.774746,
+          28.308466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Gurans",
+        "kind": "lodge",
+        "osm": "node/6976488441"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.828159,
+          28.305166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Gurans & Devkota Camping Place",
+        "kind": "lodge",
+        "osm": "way/219995218"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.827966,
+          28.304946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Machhapuchree Lodge",
+        "kind": "lodge",
+        "osm": "node/6976488439"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.827941,
+          28.304715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Angel's Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995186"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.8283,
+          28.304695
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Machhapuchhre  Guest House",
+        "kind": "lodge",
+        "osm": "node/11328533269"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82803,
+          28.304345
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Australian Camp Guest House and Restaurant",
+        "kind": "lodge",
+        "osm": "way/219995189"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.828654,
+          28.304186
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Australian Camp Guest House",
+        "kind": "lodge",
+        "osm": "node/6976488434"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.8286,
+          28.304129
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Australian Camp House & Restaurant",
+        "kind": "lodge",
+        "osm": "node/7147749185"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.828618,
+          28.304125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Purna Home Stay",
+        "kind": "lodge",
+        "osm": "node/6976488433"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82833,
+          28.303826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Basanta Lodge",
+        "kind": "lodge",
+        "osm": "way/442021487"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.85405,
+          28.301401
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Basanta Lodge",
+        "kind": "lodge",
+        "osm": "way/694089801"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.853919,
+          28.301373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ukaab Holiday Home",
+        "kind": "lodge",
+        "osm": "node/10833109405"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.85503,
+          28.301087
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Laligurash guest house",
+        "kind": "lodge",
+        "osm": "node/10833099306"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.854852,
+          28.30104
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ganesh Lodge & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6971489984"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.769692,
+          28.300661
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Anu Guest House & Restaurant",
+        "kind": "lodge",
+        "osm": "node/4791600422"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.855964,
+          28.300452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hill Top Guest House",
+        "kind": "lodge",
+        "osm": "node/1366527306"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.858218,
+          28.300237
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel glamorous View",
+        "kind": "lodge",
+        "osm": "node/12595030802"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.858522,
+          28.300192
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Nana",
+        "kind": "lodge",
+        "osm": "node/6282155387"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.858853,
+          28.300173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Peace Karma View",
+        "kind": "lodge",
+        "osm": "node/12595026401"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.860444,
+          28.300118
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Fast Food Lodge and Restaurant",
+        "kind": "lodge",
+        "osm": "node/2291204199"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.769364,
+          28.299828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Amrti lodge & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6968726647"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.768768,
+          28.299411
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New Saksham Hotel & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6968726635"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.768412,
+          28.299136
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Riverside Lodge and restaurant",
+        "kind": "lodge",
+        "osm": "node/7000700448"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.766301,
+          28.299055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Annapurna Lodge & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6970851462"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.768332,
+          28.298895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sandesh Khaja Ghar & Lodge",
+        "kind": "lodge",
+        "osm": "node/6970851446"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.768047,
+          28.29842
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Goredaiko Guest House & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6970851428"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.76772,
+          28.298135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ambika Hotel",
+        "kind": "lodge",
+        "osm": "node/6970851421"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767659,
+          28.297981
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "View top lodge and restaurant",
+        "kind": "lodge",
+        "osm": "node/6690473085"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.862458,
+          28.297519
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Prisha Hotel & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6968340320"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767693,
+          28.296479
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Praniti Restaurant",
+        "kind": "lodge",
+        "osm": "node/6968340321"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767645,
+          28.29634
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Buddha Restaurant & Guest House",
+        "kind": "lodge",
+        "osm": "node/6968340322"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767599,
+          28.296297
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Krishna Hotel & Resturant",
+        "kind": "lodge",
+        "osm": "node/6968340323"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767549,
+          28.296209
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sirmor Hotel & Resturant",
+        "kind": "lodge",
+        "osm": "node/6968340324"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767506,
+          28.296136
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gurung Hotel & Lodge",
+        "kind": "lodge",
+        "osm": "node/6968340344"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.766314,
+          28.295702
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "K.C Hotel Lodge & Resturant",
+        "kind": "lodge",
+        "osm": "node/6968340343"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.76622,
+          28.295575
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kamana Hotel",
+        "kind": "lodge",
+        "osm": "node/6968340359"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.765609,
+          28.294872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Step Up Hotel & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6976158113"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.820051,
+          28.294616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Maili Hotel",
+        "kind": "lodge",
+        "osm": "node/6976158114"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.820453,
+          28.294588
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Green View Thakali Bhanchha & Lodge",
+        "kind": "lodge",
+        "osm": "node/6976158115"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.820652,
+          28.294535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Durga Puja",
+        "kind": "lodge",
+        "osm": "node/6976158087"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.818141,
+          28.294509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dipsha & Dipshika Hotel",
+        "kind": "lodge",
+        "osm": "node/6976158082"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.818084,
+          28.294501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Deepak Hotel",
+        "kind": "lodge",
+        "osm": "node/4856914921"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.816114,
+          28.294286
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sujit & Sonika Hotel",
+        "kind": "lodge",
+        "osm": "node/6972767148"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.814181,
+          28.29426
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sunita Hotel",
+        "kind": "lodge",
+        "osm": "node/6976158127"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.821212,
+          28.293828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mamta Hotel & Resturant",
+        "kind": "lodge",
+        "osm": "node/6968340364"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.76362,
+          28.293496
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Manisha Hotel & Restaurant",
+        "kind": "lodge",
+        "osm": "node/1366598694"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.823005,
+          28.292951
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kande Inn Guest House & Restaurent",
+        "kind": "lodge",
+        "osm": "node/6976059981"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.824271,
+          28.29287
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Annapurna Lodge & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6915265884"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.82391,
+          28.29261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Thakalu Hotel & Restaurant",
+        "kind": "lodge",
+        "osm": "node/6915265882"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.823538,
+          28.292582
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New Chitreli Supriya Staf Hotel",
+        "kind": "lodge",
+        "osm": "node/6915291035"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.828403,
+          28.290839
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Rukumeli Hotel and Lodge",
+        "kind": "lodge",
+        "osm": "node/13739479101"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.830627,
+          28.290421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dimax Pharmacy",
+        "kind": "pharmacy",
+        "osm": "node/4795961523"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.774594,
+          28.308168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pharmacy",
+        "kind": "pharmacy",
+        "osm": "node/5195632525"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.852071,
+          28.30032
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Royal Medical Hall",
+        "kind": "pharmacy",
+        "osm": "node/4795961226"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.768643,
+          28.299247
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Royal Medical Hall",
+        "kind": "pharmacy",
+        "osm": "node/6970851459"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.768182,
+          28.298875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Shristi Medical Hall",
+        "kind": "pharmacy",
+        "osm": "node/4795961228"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.768165,
+          28.298845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Milan Medical Hall",
+        "kind": "pharmacy",
+        "osm": "node/4795961229"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767752,
+          28.298217
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Temporary Tourist Police",
+        "kind": "police",
+        "osm": "way/487092638"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.808834,
+          28.375477
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Police Chauki, Nayapool",
+        "kind": "police",
+        "osm": "node/4795961230"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767317,
+          28.297456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Aasthai Police Station",
+        "kind": "police",
+        "osm": "node/7000700994"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.767866,
+          28.296472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Viewpoint ABC",
+        "kind": "viewpoint",
+        "osm": "node/5375601190"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.875389,
+          28.53134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Carlos Morais",
+        "kind": "viewpoint",
+        "osm": "node/388572039"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.906675,
+          28.526291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Rodolfo Viewpoint",
+        "kind": "viewpoint",
+        "osm": "node/12347743970"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.904818,
+          28.508602
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Meshram Barah Temple @ Kot Gaon",
+        "kind": "viewpoint",
+        "osm": "node/4406865095"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.800608,
+          28.374458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pothana View Point",
+        "kind": "viewpoint",
+        "osm": "node/5190671525"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.828715,
+          28.312379
+        ]
+      }
+    }
+  ]
+}

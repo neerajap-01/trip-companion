@@ -1,0 +1,60 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bengaluru",
+        "sources": [
+          {
+            "osm": "R7902476",
+            "name": "Bengaluru",
+            "boundingbox": [
+              "12.8334905",
+              "13.1426196",
+              "77.4598797",
+              "77.7840639"
+            ]
+          },
+          {
+            "osm": "W252746837",
+            "name": "Kempegowda International Airport",
+            "boundingbox": [
+              "13.1838244",
+              "13.2113221",
+              "77.6759371",
+              "77.7365915"
+            ]
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.4299,
+              12.8035
+            ],
+            [
+              77.8141,
+              12.8035
+            ],
+            [
+              77.8141,
+              13.2413
+            ],
+            [
+              77.4299,
+              13.2413
+            ],
+            [
+              77.4299,
+              12.8035
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+[
+  {
+    "id": "trek",
+    "name": "Annapurna trek (Kathmandu, Pokhara, ABC)",
+    "kind": "vector",
+    "description": "The main trek pack: Kathmandu valley, Pokhara and the Modi Khola valley up to ABC. Built by scripts/05-map-pack.mjs; lives at data/out/trek-z15.pmtiles (not copied here).",
+    "file": "trek-z15.pmtiles",
+    "path": "data/out/trek-z15.pmtiles",
+    "bytes": 39530026,
+    "minZoom": 0,
+    "maxZoom": 15,
+    "bounds": [
+      83.62,
+      27.57,
+      85.52,
+      28.62
+    ],
+    "centre": [
+      83.877845,
+      28.530748
+    ],
+    "build": "20261124.pmtiles",
+    "tiles": 3966
+  },
+  {
+    "id": "bengaluru",
+    "name": "Bengaluru",
+    "kind": "vector",
+    "description": "Bengaluru city (BBMP boundary) and Kempegowda International Airport, plus ~3 km margin.",
+    "file": "bengaluru.pmtiles",
+    "path": "data/packs/out/bengaluru.pmtiles",
+    "bytes": 37910007,
+    "minZoom": 0,
+    "maxZoom": 15,
+    "bounds": [
+      77.4299,
+      12.8035,
+      77.8141,
+      13.2413
+    ],
+    "centre": [
+      77.59008,
+      12.97679
+    ],
+    "build": "20261124.pmtiles",
+    "tiles": 2121
+  },
+  {
+    "id": "delhi",
+    "name": "Delhi NCR",
+    "kind": "vector",
+    "description": "NCT of Delhi incl. IGI Airport, with Gurugram, Noida, Ghaziabad and Faridabad tehsils, plus ~3 km margin.",
+    "file": "delhi.pmtiles",
+    "path": "data/packs/out/delhi.pmtiles",
+    "bytes": 45065274,
+    "minZoom": 0,
+    "maxZoom": 15,
+    "bounds": [
+      76.8088,
+      28.2663,
+      77.6465,
+      28.9134
+    ],
+    "centre": [
+      77.21977,
+      28.6328
+    ],
+    "build": "20261124.pmtiles",
+    "tiles": 7056
+  },
+  {
+    "id": "mumbai",
+    "name": "Mumbai",
+    "kind": "vector",
+    "description": "Mumbai City and Mumbai Suburban districts incl. CSMIA airport, with Thane and Navi Mumbai, plus ~3 km margin.",
+    "file": "mumbai.pmtiles",
+    "path": "data/packs/out/mumbai.pmtiles",
+    "bytes": 19092286,
+    "minZoom": 0,
+    "maxZoom": 15,
+    "bounds": [
+      72.7432,
+      18.8622,
+      73.1071,
+      19.3302
+    ],
+    "centre": [
+      72.8692,
+      19.055
+    ],
+    "build": "20261124.pmtiles",
+    "tiles": 2152
+  },
+  {
+    "id": "nepal",
+    "name": "Nepal",
+    "kind": "vector",
+    "description": "All of Nepal (OSM country boundary polygon); highest zoom that stays under ~150 MB.",
+    "file": "nepal.pmtiles",
+    "path": "data/packs/out/nepal.pmtiles",
+    "bytes": 136921530,
+    "minZoom": 0,
+    "maxZoom": 13,
+    "bounds": [
+      80.057081,
+      26.347758,
+      88.201526,
+      30.446945
+    ],
+    "centre": [
+      85.32058,
+      27.70832
+    ],
+    "build": "20261124.pmtiles",
+    "tiles": 11429
+  },
+  {
+    "id": "kathmandu-valley",
+    "name": "Kathmandu Valley",
+    "kind": "vector",
+    "description": "Kathmandu, Lalitpur, Bhaktapur, Thamel and Tribhuvan airport (same box as in the trek pack).",
+    "file": "kathmandu-valley.pmtiles",
+    "path": "data/packs/out/kathmandu-valley.pmtiles",
+    "bytes": 22050323,
+    "minZoom": 0,
+    "maxZoom": 15,
+    "bounds": [
+      85.18,
+      27.57,
+      85.52,
+      27.82
+    ],
+    "centre": [
+      85.32058,
+      27.70832
+    ],
+    "build": "20261124.pmtiles",
+    "tiles": 1206
+  },
+  {
+    "id": "pokhara",
+    "name": "Pokhara",
+    "kind": "vector",
+    "description": "Pokhara, Phewa and Begnas lakes, west to Kande, Nayapul and Kushma (same box as in the trek pack).",
+    "file": "pokhara.pmtiles",
+    "path": "data/packs/out/pokhara.pmtiles",
+    "bytes": 16359078,
+    "minZoom": 0,
+    "maxZoom": 15,
+    "bounds": [
+      83.62,
+      28.1,
+      84.12,
+      28.34
+    ],
+    "centre": [
+      83.9914,
+      28.20954
+    ],
+    "build": "20261124.pmtiles",
+    "tiles": 1659
+  },
+  {
+    "id": "trek-terrain",
+    "name": "Trek terrain (3D)",
+    "kind": "terrain",
+    "description": "Optional elevation add-on (raster-dem, Terrarium WebP) for Pokhara to Annapurna Base Camp. Source: Mapterhorn (Copernicus GLO-30).",
+    "file": "trek-terrain.pmtiles",
+    "path": "data/packs/out/trek-terrain.pmtiles",
+    "bytes": 15159809,
+    "minZoom": 0,
+    "maxZoom": 12,
+    "bounds": [
+      83.62,
+      28.1,
+      84.12,
+      28.62
+    ],
+    "centre": [
+      83.877845,
+      28.530748
+    ],
+    "build": "mapterhorn 0.0.13 planet.pmtiles",
+    "tiles": 99,
+    "encoding": "terrarium",
+    "tileSize": 512
+  }
+]

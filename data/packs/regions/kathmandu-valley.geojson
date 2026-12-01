@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kathmandu Valley",
+        "sources": [
+          {
+            "file": "config/map-region.geojson",
+            "part": "Kathmandu valley incl. Tribhuvan airport, Thamel, Bhaktapur: lon 85.18..85.52, lat 27.57..27.82"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              85.18,
+              27.57
+            ],
+            [
+              85.52,
+              27.57
+            ],
+            [
+              85.52,
+              27.82
+            ],
+            [
+              85.18,
+              27.82
+            ],
+            [
+              85.18,
+              27.57
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

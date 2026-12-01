@@ -1,0 +1,86 @@
+name: Report a bug
+description: Something does not work, or works in a way it should not.
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Please never paste an invite link, a trip key or a creator key here: they work like passwords.
+        For a security problem, do not use this form. See the security policy instead.
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Phone or computer, and its system version.
+      placeholder: e.g. Pixel 7, Android 15 / iPhone 13, iOS 18.2 / MacBook, macOS 15
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      description: Name and version if you know it.
+      placeholder: e.g. Chrome 131 / Safari / Firefox 133
+    validations:
+      required: true
+  - type: dropdown
+    id: installed
+    attributes:
+      label: Installed app or browser tab?
+      options:
+        - Installed app (added to the Home Screen)
+        - Browser tab
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection when it happened
+      options:
+        - Online
+        - Offline (no signal, or flight mode)
+        - Weak or patchy signal
+        - Linked to other phones with Nearby
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the app
+      placeholder: e.g. Money, Map, Walkie-talkie, Nearby, SOS
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      description: What you did, one step per line.
+      placeholder: |
+        1. Open Money
+        2. Add an expense split between three people
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or a screen recording
+      description: Drag files in here. Cover any names, messages or numbers you do not want to share.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: How often it happens, whether it started after an update, whether you pressed "Report a problem" under More.

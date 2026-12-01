@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Trip Companion: offline group trip planner, shared expenses and walkie-talkie</title>
+    <meta name="description" content="A free, open-source app for group trips and treks. The plan, an offline map, shared expenses, chat, walkie-talkie and SOS in one place, and it keeps working with no signal." />
+    <link rel="canonical" href="https://trip.neerajpal.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Trip Companion" />
+    <meta property="og:title" content="Trip Companion" />
+    <meta property="og:description" content="The plan, the money and each other. One place for the whole group, and it keeps working when the signal does not." />
+    <meta property="og:url" content="https://trip.neerajpal.dev/" />
+    <meta property="og:image" content="https://trip.neerajpal.dev/social-preview.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Trip Companion: offline first, shared expenses, walkie-talkie, open source" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Trip Companion","url":"https://trip.neerajpal.dev/","description":"A free, open-source app for group trips and treks: itinerary, offline map, shared expenses, chat, walkie-talkie and SOS. It keeps working with no signal.","applicationCategory":"TravelApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux (any modern browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"codeRepository":"https://github.com/neerajap-01/trip-companion","license":"https://opensource.org/licenses/MIT"}</script>
+    <meta name="theme-color" content="#f2f5f8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Trip Companion" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Pick day or night before first paint so the screen never flashes the wrong theme.
+      try {
+        var pref = localStorage.getItem('trek.theme');
+        var hour = new Date().getHours();
+        var night = pref === 'night' || (pref !== 'day' && (hour < 6 || hour >= 18));
+        if (night) {
+          document.documentElement.dataset.theme = 'night';
+          document.querySelector('meta[name=theme-color]').content = '#0d1a33';
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+// Review setup: every step of the Splitwise-style money flow.
+export default async function setup(page) {
+  const shot = async (name, wait = 450) => {
+    await page.waitForTimeout(wait);
+    await page.screenshot({ path: `${process.env.OUT}/${name}-${process.env.THEME}.png` });
+  };
+  const sheet = page.getByRole('dialog');
+  await page.getByRole('link', { name: 'Money' }).click();
+  await shot('a1-money');
+  await page.getByRole('button', { name: 'Add expense' }).click();
+  await sheet.getByLabel('Description').fill('Lodge at Chhomrong');
+  await sheet.getByLabel(/Amount in/).fill('3000');
+  await shot('a2-add');
+  await sheet.getByRole('button', { name: /Paid by you/ }).click();
+  await shot('a3-payer');
+  await sheet.getByRole('button', { name: 'Several people' }).click();
+  await sheet.getByLabel('You paid').fill('2000');
+  await shot('a4-paid-amounts');
+  await sheet.getByLabel('Aarav paid').fill('1000');
+  await sheet.getByRole('button', { name: 'Done' }).click();
+  await sheet.getByRole('button', { name: /Split equally/ }).click();
+  await shot('a5-split-equal');
+  await sheet.getByRole('tab', { name: 'Split by exact amounts' }).click();
+  await sheet.getByLabel('You: amount').fill('1200');
+  await shot('a6-split-exact');
+  await sheet.getByRole('tab', { name: 'Split by percentages' }).click();
+  await sheet.getByLabel('You: percentage').fill('50');
+  await sheet.getByLabel('Aarav: percentage').fill('30');
+  await shot('a7-split-percent');
+  await sheet.getByRole('tab', { name: 'Split by shares' }).click();
+  await sheet.getByLabel('You: shares').fill('2');
+  await shot('a8-split-shares');
+  await sheet.getByRole('tab', { name: 'Split by adjustment' }).click();
+  await sheet.getByLabel('Kabir: extra amount').fill('600');
+  await shot('a9-split-adjust');
+  await sheet.getByRole('button', { name: 'Done' }).click();
+  await shot('b1-add-filled');
+  await sheet.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.waitForTimeout(2600);
+  // A two-person expense.
+  await page.getByRole('button', { name: 'Add expense' }).click();
+  await sheet.getByRole('button', { name: /With you and/ }).click();
+  await shot('b2-with');
+  await sheet.getByRole('radio', { name: /Kabir/ }).click();
+  await sheet.getByRole('button', { name: 'Done' }).click();
+  await sheet.getByLabel('Description').fill('Taxi to the bus park');
+  await sheet.getByLabel(/Amount in/).fill('800');
+  await sheet.getByRole('button', { name: /Split equally/ }).click();
+  await shot('b3-quick');
+  await sheet.getByRole('radio', { name: /Kabir is owed the full amount/ }).click();
+  await sheet.getByRole('button', { name: /Category/ }).click();
+  await shot('b4-category');
+  await sheet.getByRole('radio', { name: 'Transport' }).click();
+  await sheet.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.waitForTimeout(2600);
+  await shot('b5-money-list');
+  await page.getByRole('button', { name: /Lodge at Chhomrong/ }).click();
+  await shot('b6-detail');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Settle up' }).click();
+  await shot('b7-settle');
+  await page.keyboard.press('Escape');
+  await page.getByRole('radio', { name: 'Activity' }).click();
+  await shot('b8-activity');
+  await page.getByRole('radio', { name: 'Budget' }).click();
+  await shot('b9-budget');
+  await page.getByRole('radio', { name: 'Expenses' }).click();
+}

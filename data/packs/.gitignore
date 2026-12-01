@@ -1,0 +1,3 @@
+# large binaries and HTTP cache are rebuilt by build-packs.mjs
+out/*.pmtiles
+.cache/

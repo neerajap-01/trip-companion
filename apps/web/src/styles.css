@@ -1,0 +1,834 @@
+@import 'tailwindcss';
+
+/*
+  Two colours carry the whole interface: snow and ink. By day, ink on snow (readable in glare);
+  at night they swap. Marigold marks the one thing to do next. Red means danger and nothing else.
+*/
+:root {
+  --snow: #f2f5f8;
+  --paper: #ffffff;
+  --wash: #e3e9f1;
+  --line: #c9d3e2;
+  --ink: #11224a;
+  --ink-soft: #46557c;
+  --marigold: #f5b700;
+  --marigold-press: #dea500;
+  --on-marigold: #11224a;
+  --danger: #c8102e;
+  --danger-wash: #fbe3e7;
+  --ok: #1b7a4b;
+  --ok-wash: #dff2e7;
+  --glacier: #2462c4;
+  --glacier-wash: #dfeafb;
+  --amber-wash: #fff1c9;
+  --day-band: #ffd966;
+  --night-band: #233a6e;
+  --scrim: rgb(17 34 74 / 0.45);
+
+  --m-ember: #d9482b;
+  --m-glacier: #2f6fd0;
+  --m-moss: #2e8b57;
+  --m-plum: #8e44ad;
+  --m-gold: #b97a00;
+  --m-slate: #5b6b8c;
+
+  --tabbar-h: 60px;
+  /* Wide screens: the navigation moves to a side column (--nav-w) and the page gets a wider column (--page-w). */
+  --nav-w: 0px;
+  /* --rail-w is the main navigation column; --sub-w a second column of sub-pages beside it (More). */
+  --rail-w: 0px;
+  --sub-w: 0px;
+  --page-w: 30rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+
+@media (min-width: 700px) {
+  :root {
+    --page-w: 44rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --rail-w: 15rem;
+    --nav-w: calc(var(--rail-w) + var(--sub-w));
+    --tabbar-h: 0px;
+    --page-w: 84rem;
+  }
+  :root.sub-nav {
+    --sub-w: 17rem;
+  }
+  /* A sheet on a phone has a tail below it for the pull gesture; a dialog in the middle of the page must not. */
+  [data-vaul-drawer]::after {
+    display: none;
+  }
+  :root.sub-nav .screen-back {
+    display: none;
+  }
+  /* Money: where you stand on the left, the actions on the right, then the tabs across the page. */
+  main.screen .money-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  main.screen .money-summary {
+    min-width: 0;
+    max-width: 36rem;
+    flex: 1;
+  }
+  main.screen .money-actions {
+    margin: 0.25rem 0 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    overflow: visible;
+    padding: 0;
+  }
+  /* Chat: the conversation keeps a readable width in the middle of its pane; the message box lines up under it. */
+  main.screen .talk-wrap,
+  .talk-composer > * {
+    margin-inline: auto;
+    max-width: 52rem;
+  }
+  .talk-composer {
+    padding-inline: 2rem;
+  }
+  /* Emergency: the SOS button and the altitude note side by side, then the tabs across the page. */
+  main.screen .sos-top {
+    display: grid;
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  main.screen .sos-altitude {
+    margin-top: 0.25rem;
+  }
+  /* More: one readable column beside its menu. */
+  main.screen .more-pane {
+    max-width: 44rem;
+  }
+  /*
+    Wide screens lay a page out side by side. These only apply inside a page (main.screen), so the
+    same content shown in a sheet stays a single column.
+  */
+  main.screen {
+    padding-inline: 2rem;
+  }
+  /* A step-by-step flow stays one comfortable column in the middle. */
+  main.screen .wide-narrow {
+    margin-inline: auto;
+    max-width: 36rem;
+  }
+  /* The plan: days side by side, read left to right, top to bottom. */
+  main.screen .plan-days {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3.5rem;
+    align-items: start;
+  }
+  main.screen .plan-days > section {
+    min-height: 0;
+    border-top-width: 1px;
+  }
+  main.screen .plan-days > section:nth-child(-n + 2) {
+    border-top-width: 0;
+  }
+}
+
+/*
+  Side-by-side layouts. The app adds "cols" to <html> when the page area (the screen minus the
+  navigation columns) is wide enough for two halves, so these follow the room there really is.
+*/
+/* Sections flow into columns, like a newspaper. */
+html.cols main.screen .wide-cols {
+  columns: 2;
+  column-gap: 3.5rem;
+}
+html.cols main.screen .wide-cols > * {
+  break-inside: avoid;
+  margin-top: 0;
+  padding-top: 1.75rem;
+}
+/* Two halves side by side; .wide-stick keeps the shorter one in view while the other scrolls. */
+html.cols main.screen .wide-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 3.5rem;
+  align-items: start;
+}
+html.cols main.screen .wide-split.narrow-first {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+/* Chat: who is here down the left, the conversation beside it, the message box under the conversation. */
+html.cols main.screen .wide-stick {
+  position: sticky;
+  top: 4.5rem;
+}
+
+@media (min-width: 1600px) {
+  main.screen .plan-days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  main.screen .plan-days > section:nth-child(-n + 3) {
+    border-top-width: 0;
+  }
+}
+
+:root[data-theme='night'] {
+  --snow: #0d1a33;
+  --paper: #152548;
+  --wash: #1c2f59;
+  --line: #2c3f6b;
+  --ink: #eef2f8;
+  --ink-soft: #a8b5d2;
+  --marigold: #f5b700;
+  --marigold-press: #ffc929;
+  --on-marigold: #11224a;
+  --danger: #ff6b7d;
+  --danger-wash: #47162a;
+  --ok: #5fd39a;
+  --ok-wash: #143a36;
+  --glacier: #86b4ff;
+  --glacier-wash: #1b3568;
+  --amber-wash: #3d3415;
+  --day-band: #f5b700;
+  --night-band: #23386a;
+  --scrim: rgb(3 8 20 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-snow: var(--snow);
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-marigold: var(--marigold);
+  --color-marigold-press: var(--marigold-press);
+  --color-on-marigold: var(--on-marigold);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+  --color-glacier: var(--glacier);
+  --color-glacier-wash: var(--glacier-wash);
+  --color-amber-wash: var(--amber-wash);
+
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+
+  /* Type scale: a perfect fourth from 16px, with tight leading on the condensed display sizes. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.875rem;
+  --text-2xl: 2.375rem;
+  --text-2xl--line-height: 2.375rem;
+  --text-3xl: 3.125rem;
+  --text-3xl--line-height: 3rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--snow);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  /* On narrow phones (360 px wide, like many budget Androids) the whole interface is drawn a little smaller. */
+  @media (max-width: 400px) {
+    html {
+      font-size: 14.5px;
+    }
+  }
+  /* Very large screens (a TV, a 4K monitor) are read from further away: everything is drawn larger. */
+  @media (min-width: 1920px) {
+    html {
+      font-size: 18px;
+    }
+  }
+  @media (min-width: 2560px) {
+    html {
+      font-size: 22px;
+    }
+  }
+  @media (min-width: 3800px) {
+    html {
+      font-size: 32px;
+    }
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* 16px minimum stops iOS zooming the page when a field is focused. */
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(16px, 1em);
+    color: inherit;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--glacier);
+    outline-offset: 2px;
+  }
+  /* Headings break into even lines; paragraphs avoid leaving one word alone on the last line. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--marigold);
+    color: var(--on-marigold);
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+/* The page column: centred in the space beside the navigation. */
+@utility page-col {
+  margin-inline: auto;
+  max-width: var(--page-w);
+}
+/* Something pinned to the screen that lines up with the page column. */
+@utility page-fixed {
+  position: fixed;
+  left: var(--nav-w);
+  right: 0;
+  margin-inline: auto;
+  max-width: var(--page-w);
+}
+/* A sheet, bar or pop-up: centred over the page, never over the navigation. */
+@utility over-page {
+  position: fixed;
+  left: var(--nav-w);
+  right: 0;
+  margin-inline: auto;
+}
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+@utility pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+@utility pt-safe {
+  padding-top: var(--safe-top);
+}
+/* Minimum comfortable target for cold or gloved fingers. */
+@utility tap {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+/* Lite mode (slow phones, low battery) and the system setting both switch motion off. Repeating
+   animations play once and stop: at this duration a loop would flicker. */
+:root[data-lite='true'] *,
+:root[data-lite='true'] *::before,
+:root[data-lite='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes band-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Map pins: a small tag showing one number (altitude), with a tail pointing at the place. */
+.map-pin {
+  /* No `position` here: the map library positions markers absolutely, and overriding that makes pins drift. */
+  min-width: 44px;
+  height: 28px;
+  padding: 0 8px;
+  margin-bottom: 7px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The visible tag is small; the tap area is a full 48px so gloves still hit it. */
+.map-pin::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+}
+.map-pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 2px;
+  height: 7px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+.map-pin--tonight {
+  background: var(--ink);
+  color: var(--snow);
+  box-shadow: 0 3px 0 0 var(--marigold);
+}
+.map-pin--selected {
+  background: var(--marigold);
+  color: var(--on-marigold);
+  border-color: var(--on-marigold);
+}
+/* "You are here": a solid dot with a soft ring that breathes, so it is found at a glance. */
+.map-me {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--glacier);
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.map-me::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: var(--glacier);
+  opacity: 0.25;
+  animation: me-breathe 2.4s ease-in-out infinite;
+}
+@keyframes me-breathe {
+  50% {
+    transform: scale(0.6);
+    opacity: 0.1;
+  }
+}
+.maplibregl-ctrl-attrib {
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------------- motion
+   Rules followed throughout: only transform and opacity move; nothing lasts longer than 300 ms except
+   the one daylight-bar draw; things leave faster than they arrive; lite mode and the system's
+   "reduce motion" setting switch all of it off (see the rules near the top of this file). */
+
+/* Moving between tabs: the old screen fades out quickly, the new one fades in and settles. */
+::view-transition-old(root) {
+  animation: 110ms ease-out both vt-out;
+}
+::view-transition-new(root) {
+  animation: 220ms var(--ease-out-quint) both vt-in;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* The tab bar and floating button stay still while the screen behind them changes. */
+.vt-tabbar {
+  view-transition-name: tabbar;
+}
+.vt-fab {
+  view-transition-name: fab;
+}
+::view-transition-group(tabbar),
+::view-transition-group(fab) {
+  animation: none;
+}
+:root[data-lite='true']::view-transition-old(root),
+:root[data-lite='true']::view-transition-new(root) {
+  animation: none;
+}
+
+/* "Saved": the pill rises in, the check pops once, a ring spreads and fades. */
+.toast {
+  animation: toast-in 260ms var(--ease-out-quint) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+.check-pop {
+  animation: check-pop 420ms var(--ease-out-quint) 80ms both;
+}
+.check-pop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ok);
+  animation: check-ring 520ms ease-out 120ms both;
+}
+@keyframes check-pop {
+  0% {
+    transform: scale(0.5);
+  }
+  55% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes check-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* The Today screen arrives in order, top to bottom, once. */
+.stagger > * {
+  animation: rise-in 300ms var(--ease-out-quint) both;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 120ms;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 160ms;
+}
+.stagger > *:nth-child(n + 6) {
+  animation-delay: 200ms;
+}
+
+/* A selected map pin steps forward slightly. */
+.map-pin {
+  transition: transform 140ms var(--ease-out-quint);
+  transform-origin: 50% 100%;
+}
+.map-pin--selected {
+  transform: scale(1.12);
+}
+
+/* The sun's rays turn slowly; the stars at night breathe. Both stop in lite mode. */
+.sun-arc-rays {
+  animation: sun-turn 40s linear infinite;
+}
+@keyframes sun-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sun-arc-star {
+  animation: star-breathe 3.6s ease-in-out infinite;
+}
+@keyframes star-breathe {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Weather over the sun arc. Everything moves by transform or opacity only, and stops in lite mode. */
+.wx-cloud {
+  animation: wx-drift 9s ease-in-out infinite alternate;
+}
+@keyframes wx-drift {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(5px);
+  }
+}
+.wx-rain {
+  animation: wx-fall 0.9s linear infinite;
+}
+@keyframes wx-fall {
+  from {
+    transform: translate(2px, -8px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(-3px, 10px);
+    opacity: 0;
+  }
+}
+.wx-snow {
+  animation: wx-snow 3.2s linear infinite;
+}
+@keyframes wx-snow {
+  from {
+    transform: translate(0, -10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    transform: translate(4px, 6px);
+  }
+  to {
+    transform: translate(-1px, 16px);
+    opacity: 0;
+  }
+}
+.wx-fog {
+  opacity: 0.7;
+  animation: wx-drift 7s ease-in-out infinite alternate;
+}
+.wx-bolt {
+  animation: wx-flash 4.5s steps(1) infinite;
+}
+@keyframes wx-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  10% {
+    opacity: 1;
+  }
+  8% {
+    opacity: 0.2;
+  }
+  14% {
+    opacity: 0;
+  }
+}
+.wx-wind {
+  stroke-dasharray: 18 90;
+  animation: wx-gust 2.6s linear infinite;
+}
+@keyframes wx-gust {
+  from {
+    stroke-dashoffset: 108;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Someone is talking: rings spread out from their picture. */
+.speak-ring {
+  animation: speak-ring 1.8s ease-out infinite;
+}
+@keyframes speak-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+/* A person on the map: their picture, with their name on a tag beneath. */
+.map-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: none;
+  border: 0;
+}
+.map-person-name {
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--snow);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.map-meet {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--marigold);
+  color: var(--on-marigold);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink);
+}
+.map-person-pic {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink);
+}
+
+/* "This is running": one slow, soft ring. Its pace is fixed and has nothing to do with the sound's rhythm. */
+.slow-ring {
+  animation: slow-ring 2.4s ease-out infinite;
+}
+@keyframes slow-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  70%,
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Chat bubbles: softly rounded, with one tighter corner on the sender's side instead of a pointed tail. */
+.bubble {
+  max-width: 80%;
+  padding: 0.4rem 0.75rem 0.3rem;
+  border-radius: 1.15rem;
+  border: 1.5px solid transparent;
+  animation: bubble-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.bubble-mine {
+  background: var(--ink);
+  color: var(--snow);
+  border-bottom-right-radius: 0.45rem;
+  transform-origin: bottom right;
+}
+.bubble-theirs {
+  background: var(--paper);
+  border-color: var(--line);
+  border-bottom-left-radius: 0.45rem;
+  transform-origin: bottom left;
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+:root[data-lite='true'] .bubble {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+  }
+}
+/* The read tick sits on the dark-in-daylight, light-at-night "mine" bubble, so it needs a blue for each. */
+.tick-read {
+  color: #6cc7ff;
+  opacity: 1;
+}
+/* A clip that is playing: three bars moving at different heights. */
+.level > span {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: level 0.9s ease-in-out infinite;
+}
+.level > span:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.level > span:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes level {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+:root[data-theme='night'] .tick-read {
+  color: #0b6fd6;
+}
+
+/* Long lists: the browser skips laying out and painting rows that are off screen, and reserves
+   roughly their height so the scrollbar does not jump. */
+.chat-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4rem;
+}
+.long-list > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3.5rem;
+}

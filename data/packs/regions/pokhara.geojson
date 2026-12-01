@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pokhara",
+        "sources": [
+          {
+            "file": "config/map-region.geojson",
+            "part": "Pokhara city + Phewa/Begnas lakes west through Kande, Nayapul, Australian Camp, Dhampus and Kushma/The Cliff: lon 83.62..84.12, lat 28.10..28.34"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              83.62,
+              28.1
+            ],
+            [
+              84.12,
+              28.1
+            ],
+            [
+              84.12,
+              28.34
+            ],
+            [
+              83.62,
+              28.34
+            ],
+            [
+              83.62,
+              28.1
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

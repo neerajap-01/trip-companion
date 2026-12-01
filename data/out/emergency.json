@@ -1,0 +1,439 @@
+{
+  "generated": "2026-11-25",
+  "how_verified": "Researched by web search on the checked date; then scripts/06-emergency.mjs re-fetched every source page and kept only numbers whose digits appear on at least one source. sources_agreeing = how many listed pages show the number.",
+  "warning": "Numbers change (Kathmandu and Pokhara landlines were renumbered). Re-check before departure. On the trail, phone signal is patchy; lodge owners and ACAP checkposts can relay. Helicopter evacuation is arranged through your travel insurer's assistance line, which is per-person and entered in the app, not stored here.",
+  "entries": [
+    {
+      "name": "Nepal Police emergency",
+      "phone": "100",
+      "phone_e164": [
+        "100"
+      ],
+      "what_for": "Police emergency, nationwide, free",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/nepal/getting-help",
+      "other_sources": [
+        "https://nepalpolice.gov.np/tourist-police"
+      ],
+      "sources_agreeing": 2,
+      "checked": "2026-11-25",
+      "note": "Nepal Police site shows it in Devanagari (\"प्रहरी कन्ट्रोल : १००\")."
+    },
+    {
+      "name": "Tourist Police hotline",
+      "phone": "1144",
+      "phone_e164": [
+        "1144"
+      ],
+      "what_for": "English-speaking tourist police, toll-free from Nepali SIMs",
+      "source_url": "https://nepalpolice.gov.np/tourist-police",
+      "other_sources": [
+        "https://www.gov.uk/foreign-travel-advice/nepal/getting-help"
+      ],
+      "sources_agreeing": 2,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Ambulance (Nepal Ambulance Service)",
+      "phone": "102",
+      "phone_e164": [
+        "102"
+      ],
+      "what_for": "Road ambulance in cities (Kathmandu, Pokhara). Not available on the trail: evacuation above the road head is by helicopter via insurer/agency",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/nepal/getting-help",
+      "other_sources": [
+        "https://www.ncell.com.np/en/individual/emergency-services-information"
+      ],
+      "sources_agreeing": 2,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Fire brigade",
+      "phone": "101",
+      "phone_e164": [
+        "101"
+      ],
+      "what_for": "Fire",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/nepal/getting-help",
+      "other_sources": [
+        "https://www.ncell.com.np/en/individual/emergency-services-information"
+      ],
+      "sources_agreeing": 2,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Nepal Army Search & Rescue",
+      "phone": "1191",
+      "phone_e164": [
+        "1191"
+      ],
+      "what_for": "Army search and rescue relief",
+      "source_url": "https://www.ncell.com.np/en/individual/emergency-services-information",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25",
+      "note": "Source is a mobile operator (Ncell), not a government page."
+    },
+    {
+      "name": "Tourist Police central office, Bhrikutimandap, Kathmandu",
+      "phone": "01-5347041 / 9851289445",
+      "phone_e164": [
+        "+97715347041",
+        "+9779851289445"
+      ],
+      "what_for": "Tourist Police head office (Nepal Tourism Board premises)",
+      "source_url": "https://nepalpolice.gov.np/tourist-police",
+      "other_sources": [
+        "https://www.gov.uk/foreign-travel-advice/nepal/getting-help"
+      ],
+      "sources_agreeing": 2,
+      "checked": "2026-11-25",
+      "note": "Old number 01-4247041 still appears on some pages; it is outdated."
+    },
+    {
+      "name": "Tourist Police Thamel",
+      "phone": "9851289453",
+      "phone_e164": [
+        "+9779851289453"
+      ],
+      "what_for": "Tourist police in Thamel, Kathmandu",
+      "source_url": "https://nepalpolice.gov.np/tourist-police",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Tourist Police Pokhara (Kaski)",
+      "phone": "061-462761 / 9856082761",
+      "phone_e164": [
+        "+97761462761",
+        "+9779856082761"
+      ],
+      "what_for": "Tourist police in Pokhara (Lakeside area)",
+      "source_url": "https://nepalpolice.gov.np/tourist-police",
+      "other_sources": [
+        "https://tourismdepartment.gov.np/pages/tourist-police/"
+      ],
+      "sources_agreeing": 2,
+      "checked": "2026-11-25",
+      "note": "gandaki.nepalpolice.gov.np prints the landline as 061-452761 (conflict). Prefer the mobile."
+    },
+    {
+      "name": "Gandaki Province Police Office, Pokhara",
+      "phone": "9856028433 / 061-452500",
+      "phone_e164": [
+        "+9779856028433",
+        "+97761452500"
+      ],
+      "what_for": "Provincial police for Kaski / Annapurna area",
+      "source_url": "https://gandaki.nepalpolice.gov.np/about-us/tourist-police/",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Embassy of India, Kathmandu: 24x7 emergency",
+      "phone": "9851316807",
+      "phone_e164": [
+        "+9779851316807"
+      ],
+      "what_for": "Indian nationals: accident, hospitalisation, evacuation, lost passport, round the clock (also WhatsApp)",
+      "source_url": "https://www.indembkathmandu.gov.in/contacts",
+      "other_sources": [
+        "https://mea.gov.in/indian-mission.htm?162/Nepal"
+      ],
+      "sources_agreeing": 2,
+      "checked": "2026-11-25",
+      "note": "A different number (9851107021) circulates in search snippets; it is not on the current contacts page. Do not use it."
+    },
+    {
+      "name": "Embassy of India, Kathmandu: consular (office hours)",
+      "phone": "01-4411466 / 01-4440563 / 01-4411751",
+      "phone_e164": [
+        "+97714411466",
+        "+97714440563",
+        "+97714411751"
+      ],
+      "what_for": "Consular/passport help, 09:00-17:30 NPT",
+      "source_url": "https://www.indembkathmandu.gov.in/contacts",
+      "other_sources": [
+        "https://mea.gov.in/indian-mission.htm?162/Nepal"
+      ],
+      "sources_agreeing": 2,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Embassy of India, Kathmandu: main lines",
+      "phone": "01-4423702 / 01-4428279",
+      "phone_e164": [
+        "+97714423702",
+        "+97714428279"
+      ],
+      "what_for": "General lines. Address: 336 Kapurdhara Marg, Kathmandu 44600",
+      "source_url": "https://www.indembkathmandu.gov.in/contacts",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Himalayan Rescue Association (HRA), Kathmandu",
+      "phone": "01-4540292 / 01-4540293",
+      "phone_e164": [
+        "+97714540292",
+        "+97714540293"
+      ],
+      "what_for": "Altitude-sickness advice; HRA office Dhobichaur, Lazimpat",
+      "source_url": "https://himalayanrescue.org/about-us",
+      "other_sources": [
+        "https://ntb.gov.np/plan-your-trip/before-you-come/safety-in-the-mountains"
+      ],
+      "sources_agreeing": 2,
+      "checked": "2026-11-25",
+      "note": "NTB also lists 01-4440292/4440293 (likely the pre-renumbering pair). HRA runs aid posts at Manang and Pheriche, NOT on the ABC route."
+    },
+    {
+      "name": "ACAP headquarters, Hariyokharka, Pokhara",
+      "phone": "061-431102",
+      "phone_e164": [
+        "+97761431102"
+      ],
+      "what_for": "Annapurna Conservation Area Project main office (10:00-17:00)",
+      "source_url": "https://epermit.ntnc.org.np/support",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "ACAP entry permit counter, Pokhara",
+      "phone": "061-453376",
+      "phone_e164": [
+        "+97761453376"
+      ],
+      "what_for": "ACAP permits in Pokhara",
+      "source_url": "https://epermit.ntnc.org.np/support",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "ACAP Ghandruk office",
+      "phone": "9846816272",
+      "phone_e164": [
+        "+9779846816272"
+      ],
+      "what_for": "ACAP unit conservation office, Ghandruk",
+      "source_url": "https://epermit.ntnc.org.np/support",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "ACAP Chhomrong checkpost",
+      "phone": "9769494108 / 9846226084",
+      "phone_e164": [
+        "+9779769494108",
+        "+9779846226084"
+      ],
+      "what_for": "Last staffed ACAP post before the Sanctuary; register in/out here",
+      "source_url": "https://epermit.ntnc.org.np/support",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "ACAP Birethanti checkpost",
+      "phone": "9769494107 / 061-502045 / 9856030069",
+      "phone_e164": [
+        "+9779769494107",
+        "+97761502045",
+        "+9779856030069"
+      ],
+      "what_for": "ACAP checkpost on the Nayapul/Birethanti side",
+      "source_url": "https://epermit.ntnc.org.np/support",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "ACAP Pothana checkpost",
+      "phone": "9769494109 / 9846101469",
+      "phone_e164": [
+        "+9779769494109",
+        "+9779846101469"
+      ],
+      "what_for": "ACAP checkpost on the Landruk-Pothana-Australian Camp exit",
+      "source_url": "https://epermit.ntnc.org.np/support",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Pokhara Academy of Health Sciences (Western Regional / Gandaki Hospital), Ramghat",
+      "phone": "061-570066 / 061-570067",
+      "phone_e164": [
+        "+97761570066",
+        "+97761570067"
+      ],
+      "what_for": "Main government hospital in Pokhara (lines labelled hotline)",
+      "source_url": "https://poahs.edu.np/",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25",
+      "note": "Site prints the numbers in Devanagari digits."
+    },
+    {
+      "name": "Fishtail Hospital, Gairapatan, Pokhara",
+      "phone": "061-578999 / 061-577553 / 9766610044",
+      "phone_e164": [
+        "+97761578999",
+        "+97761577553",
+        "+9779766610044"
+      ],
+      "what_for": "Private hospital: emergency (061 lines) and ambulance (mobile)",
+      "source_url": "https://fishtailhospital.com.np/",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "CIWEC Hospital Pokhara, 14th Street, Lakeside",
+      "phone": "061-453082",
+      "phone_e164": [
+        "+97761453082"
+      ],
+      "what_for": "Travel-medicine hospital for foreigners; handles evacuation patients",
+      "source_url": "https://ciwechospital.com/",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Gandaki Province Police Hospital, Mustang Chowk, Pokhara",
+      "phone": "9856090234 / 061467908",
+      "phone_e164": [
+        "+9779856090234",
+        "+97761467908"
+      ],
+      "what_for": "Police hospital with ambulance",
+      "source_url": "https://gandaki.nepalpolice.gov.np/about-us/gandaki-province-police-hospital",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "CIWEC Hospital Kathmandu, Lainchaur",
+      "phone": "01-4524111",
+      "phone_e164": [
+        "+97714524111"
+      ],
+      "what_for": "Travel-medicine hospital, 24/7",
+      "source_url": "https://ciwechospital.com/",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25",
+      "note": "Australian and Norwegian embassy lists give 01-4535232 instead; save both."
+    },
+    {
+      "name": "Grande International Hospital, Dhapasi, Kathmandu",
+      "phone": "01-5159266",
+      "phone_e164": [
+        "+97715159266"
+      ],
+      "what_for": "Major private hospital",
+      "source_url": "https://www.grandehospital.com/",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Grande International Hospital ambulance",
+      "phone": "9801202545 / 01-5159077",
+      "phone_e164": [
+        "+9779801202545",
+        "+97715159077"
+      ],
+      "what_for": "Hospital ambulance, Kathmandu",
+      "source_url": "https://www.grandehospital.com/",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Nepal Tourism Board, Bhrikutimandap, Kathmandu",
+      "phone": "01-5356909",
+      "phone_e164": [
+        "+97715356909"
+      ],
+      "what_for": "NTB office (no separate helpline; use 1144)",
+      "source_url": "https://ntb.gov.np/contact-us",
+      "other_sources": [],
+      "sources_agreeing": 1,
+      "checked": "2026-11-25"
+    }
+  ],
+  "unconfirmed": [
+    {
+      "name": "Nepal Mediciti Hospital, Lalitpur",
+      "phone": "01-4217766",
+      "what_for": "Major private hospital, Kathmandu valley",
+      "source_url": "https://www.norway.no/contentassets/e21b3163014e4048b4ac14aee4931fd5/medical-providers---nepal.pdf",
+      "checked": "2026-11-25",
+      "note": "Not found by the re-check on: https://www.norway.no/contentassets/e21b3163014e4048b4ac14aee4931fd5/medical-providers---nepal.pdf (PDF (pdftotext not available, not machine-checkable)). Emergency short code 1134 per the same list (Nepali networks)."
+    },
+    {
+      "name": "Manipal Teaching Hospital, Phulbari, Pokhara",
+      "phone": "061-526416 (maybe now 061-576416)",
+      "what_for": "Large teaching hospital in Pokhara",
+      "note": "Official site did not resolve; only a 2022 blog lists 526416, likely pre-renumbering. Confirm locally.",
+      "source_url": "https://nepalidoctors.blogspot.com/2022/01/manipal-teaching-hospital-university.html",
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Gandaki Medical College Teaching Hospital, Pokhara",
+      "phone": null,
+      "what_for": "Teaching hospital, east Pokhara",
+      "note": "Official site unreadable (expired TLS certificate); only a principal's number (061-550254) found on a journal page.",
+      "source_url": "https://www.nepjol.info/index.php/JGMCN/about/contact",
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Health posts on the ABC route (Ghandruk, Chhomrong)",
+      "phone": null,
+      "what_for": "First aid on the trail",
+      "note": "No published phone numbers found for any health post on the route.",
+      "source_url": null,
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "First-aid centre at Machhapuchhre Base Camp",
+      "phone": null,
+      "what_for": "First aid at MBC",
+      "note": "The Himalayan Times (5 Oct 2026) says the rural municipality \"recently started a first-aid centre at Machhapuchhre Base Camp\". No phone, hours or staffing; December operation unknown.",
+      "source_url": "https://thehimalayantimes.com/ampArticle/1040525",
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Tourist Police posts at Ghandruk and Birethanti",
+      "phone": null,
+      "what_for": "Tourist police on the trail",
+      "note": "Posts are listed but no numbers are published.",
+      "source_url": "https://nepalpolice.gov.np/tourist-police",
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Tourism Crisis Unit (NTB)",
+      "phone": "9751044088",
+      "what_for": "NTB crisis unit",
+      "note": "Only on an old NTB trade page that also carries outdated numbers; may be stale. Use 1144.",
+      "source_url": "https://trade.ntb.gov.np/for-emergency",
+      "checked": "2026-11-25"
+    },
+    {
+      "name": "Nepal Mediciti emergency short code",
+      "phone": "1134",
+      "what_for": "Mediciti emergency",
+      "note": "Single source (Norwegian Embassy provider list, PDF); hospital site gave no content.",
+      "source_url": "https://www.norway.no/contentassets/e21b3163014e4048b4ac14aee4931fd5/medical-providers---nepal.pdf",
+      "checked": "2026-11-25"
+    }
+  ]
+}

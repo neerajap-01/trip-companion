@@ -1,0 +1,36 @@
+// Review shot of the 3D terrain add-on, in real Chrome with the computer's graphics card:
+//   INVITE=<link> node e2e/terrain-shot.mjs <outDir>
+import { chromium } from '@playwright/test';
+const out = process.argv[2];
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-gpu', '--use-angle=metal', '--ignore-gpu-blocklist'] });
+const context = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2 });
+const page = await context.newPage();
+page.on('console', (m) => m.type() === 'error' && console.log('console error:', m.text().slice(0, 200)));
+page.on('pageerror', (e) => console.log('page error:', e.message.slice(0, 200)));
+await page.addInitScript(() => localStorage.setItem('trek.theme', 'day'));
+await page.goto(process.env.INVITE);
+await page.getByLabel('Your name').fill('Asha');
+await page.getByRole('button', { name: 'Continue' }).click();
+await page.getByRole('button', { name: 'Skip' }).click();
+await page.getByRole('navigation', { name: 'Main' }).waitFor();
+await page.goto(new URL('/map', page.url()).href);
+await page.getByRole('button', { name: /Download the map/ }).click();
+await page.locator('canvas').waitFor({ timeout: 120_000 });
+await page.getByRole('button', { name: 'Map tools' }).click();
+await page.getByRole('button', { name: 'More maps and 3D terrain' }).click();
+await page.getByRole('button', { name: 'Download 3D terrain: Annapurna trek' }).click();
+await page.getByRole('button', { name: 'Remove 3D terrain: Annapurna trek from this phone' }).waitFor({ timeout: 120_000 });
+await page.keyboard.press('Escape');
+await page.waitForTimeout(2500);
+await page.getByRole('button', { name: 'Map tools' }).click();
+await page.getByRole('button', { name: 'Find a place' }).click();
+await page.getByLabel('Place name').fill('Deurali');
+await page.getByRole('dialog').getByRole('button').filter({ hasText: /Deurali/ }).first().click();
+await page.waitForTimeout(1500);
+await page.getByRole('button', { name: 'Close' }).click().catch(() => undefined);
+await page.getByRole('button', { name: 'Map tools' }).click();
+await page.getByRole('button', { name: '3D terrain view' }).click();
+await page.waitForTimeout(7000);
+await page.screenshot({ path: `${out}/terrain-3d.png` });
+console.log('gpu:', await page.evaluate(() => { const c = document.createElement('canvas').getContext('webgl2'); const e = c?.getExtension('WEBGL_debug_renderer_info'); return e ? c.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown'; }));
+await browser.close();

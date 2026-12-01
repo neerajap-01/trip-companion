@@ -1,0 +1,109 @@
+[
+ {
+  "id": "nepal",
+  "name": "nepal-z12-20261124",
+  "title": "All of Nepal",
+  "detail": "Towns, roads and rivers across the whole country. Less detail than the trek map",
+  "kind": "vector",
+  "role": "overview",
+  "source": "nepal-z12.pmtiles",
+  "bytes": 68635905,
+  "bounds": [
+   80.057081,
+   26.347758,
+   88.201526,
+   30.446945
+  ],
+  "centre": [
+   85.324,
+   27.7172
+  ],
+  "maxZoom": 12,
+  "group": "Nepal"
+ },
+ {
+  "id": "bengaluru",
+  "name": "bengaluru-20261124",
+  "title": "Bengaluru",
+  "detail": "The city and the airport",
+  "kind": "vector",
+  "source": "bengaluru.pmtiles",
+  "bytes": 37910007,
+  "bounds": [
+   77.4299,
+   12.8035,
+   77.8141,
+   13.2413
+  ],
+  "centre": [
+   77.59008,
+   12.97679
+  ],
+  "maxZoom": 15,
+  "group": "India"
+ },
+ {
+  "id": "delhi",
+  "name": "delhi-20261124",
+  "title": "Delhi",
+  "detail": "Delhi with the airport, Gurugram and Noida",
+  "kind": "vector",
+  "source": "delhi.pmtiles",
+  "bytes": 45065274,
+  "bounds": [
+   76.8088,
+   28.2663,
+   77.6465,
+   28.9134
+  ],
+  "centre": [
+   77.21977,
+   28.6328
+  ],
+  "maxZoom": 15,
+  "group": "India"
+ },
+ {
+  "id": "mumbai",
+  "name": "mumbai-20261124",
+  "title": "Mumbai",
+  "detail": "The city and the airport",
+  "kind": "vector",
+  "source": "mumbai.pmtiles",
+  "bytes": 19092286,
+  "bounds": [
+   72.7432,
+   18.8622,
+   73.1071,
+   19.3302
+  ],
+  "centre": [
+   72.8692,
+   19.055
+  ],
+  "maxZoom": 15,
+  "group": "India"
+ },
+ {
+  "id": "trek-terrain",
+  "name": "trek-terrain-mapterhorn 0",
+  "title": "3D terrain: Annapurna trek",
+  "detail": "Real mountain shapes from Pokhara to Base Camp, for the tilted view",
+  "kind": "terrain",
+  "source": "trek-terrain.pmtiles",
+  "bytes": 15159809,
+  "bounds": [
+   83.62,
+   28.1,
+   84.12,
+   28.62
+  ],
+  "centre": [
+   83.877845,
+   28.530748
+  ],
+  "maxZoom": 12,
+  "needs": "trek",
+  "group": "Nepal"
+ }
+]

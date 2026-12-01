@@ -1,0 +1,19 @@
+{
+  "name": "trek-companion",
+  "private": true,
+  "description": "An installable, offline-first web app for a group trip: plan, offline map, shared money, chat, walkie-talkie, SOS and phone-to-phone sync with no internet.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/neerajap-01/trip-companion.git" },
+  "homepage": "https://trip.neerajpal.dev",
+  "engines": { "node": ">=22" },
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w @trek/web",
+    "dev:worker": "npm run dev -w @trek/worker",
+    "build": "npm run build -w @trek/web",
+    "deploy": "npm run build -w @trek/web && npm run deploy -w @trek/worker",
+    "test": "npm run test -w @trek/core",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

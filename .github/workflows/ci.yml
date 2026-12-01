@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Local-only settings for the worker: the creator key the server tests use, and permission for the
+      # notification tests to talk to a stand-in push service on this machine. Never set in production.
+      - name: Write apps/worker/.dev.vars
+        run: printf 'CREATOR_KEY=dev-creator-key\nALLOW_LOCAL_PUSH=1\n' > apps/worker/.dev.vars
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Core tests (sync, money, history)
+        run: npm test
+
+      # The worker serves the built app from apps/web/dist, so it must exist before the worker starts.
+      - name: Build the web app
+        run: npm run build
+
+      - name: Start the local worker
+        working-directory: apps/worker
+        run: |
+          nohup npx wrangler dev --port 8787 > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8787/api/health > /dev/null && exit 0
+            sleep 1
+          done
+          echo 'The local worker did not start'
+          cat "$RUNNER_TEMP/wrangler.log"
+          exit 1
+
+      - name: Server tests
+        run: npm run test -w @trek/worker
+
+      - name: Show the worker log
+        if: failure()
+        run: cat "$RUNNER_TEMP/wrangler.log" || true

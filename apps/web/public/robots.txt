@@ -1,0 +1,15 @@
+# Only the home page and /about are for search engines. The rest of the app is private to each trip,
+# and invite links keep their key after the #, which is never sent to the server.
+User-agent: *
+Disallow: /
+Allow: /$
+Allow: /about$
+Allow: /screens/
+Allow: /assets/
+Allow: /icon.svg
+Allow: /icon-192.png
+Allow: /icon-512.png
+Allow: /social-preview.png
+Allow: /manifest.webmanifest
+
+Sitemap: https://trip.neerajpal.dev/sitemap.xml

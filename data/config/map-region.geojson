@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "trek-companion offline map pack",
+        "parts": [
+          "Kathmandu valley incl. Tribhuvan airport, Thamel, Bhaktapur: lon 85.18..85.52, lat 27.57..27.82",
+          "Pokhara city + Phewa/Begnas lakes west through Kande, Nayapul, Australian Camp, Dhampus and Kushma/The Cliff: lon 83.62..84.12, lat 28.10..28.34",
+          "Trek area, Ghandruk/Landruk up the Modi Khola to ABC/MBC and the Annapurna Sanctuary peaks: lon 83.70..84.00, lat 28.34..28.62"
+        ]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [[[85.18, 27.57], [85.52, 27.57], [85.52, 27.82], [85.18, 27.82], [85.18, 27.57]]],
+          [[[83.62, 28.10], [84.12, 28.10], [84.12, 28.34], [83.62, 28.34], [83.62, 28.10]]],
+          [[[83.70, 28.34], [84.00, 28.34], [84.00, 28.62], [83.70, 28.62], [83.70, 28.34]]]
+        ]
+      }
+    }
+  ]
+}
