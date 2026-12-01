@@ -12,11 +12,11 @@
   },
   "dependencies": {
     "@trek/core": "*",
-    "hono": "^4.13.22"
+    "hono": "^4.13.23"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1",
-    "wrangler": "^4.168.0"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.0"
   }
 }

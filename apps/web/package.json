@@ -19,8 +19,8 @@
     "dexie-react-hooks": "^4.4.0",
     "gifenc": "^1.0.3",
     "jsqr": "^1.4.0",
-    "lucide-react": "^1.80.0",
-    "maplibre-gl": "^6.19.0",
+    "lucide-react": "^1.83.0",
+    "maplibre-gl": "^6.20.0",
     "motion": "^14.14.0",
     "pmtiles": "^4.5.0",
     "qrcode-generator": "^2.0.4",
@@ -31,12 +31,12 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/react": "^19.2.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",
     "workbox-window": "^7.4.1"
   }
