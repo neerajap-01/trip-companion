@@ -84,8 +84,18 @@
         --marigold-press: #dea500;
         --on-marigold: #11224a;
         --danger: #c8102e;
+        --ok: #1b7a4b;
+        --amber-wash: #fff1c9;
+        /* The hero's sky and ridges, far to near. The nearest ridge is the page colour, so the hero runs into the page. */
+        --sky: #e1e8f1;
+        --r1: #d6deea;
+        --r2: #bcc8db;
+        --r3: #97a8c6;
         --sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         --display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        --ridge-h: 150px;
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
@@ -98,6 +108,12 @@
           --ink-soft: #a8b5d2;
           --marigold-press: #ffc929;
           --danger: #ff6b7d;
+          --ok: #5fd39a;
+          --amber-wash: #3d3415;
+          --sky: #142a58;
+          --r1: #1e3569;
+          --r2: #27427f;
+          --r3: #314f93;
           color-scheme: dark;
         }
       }
@@ -107,9 +123,13 @@
       *::after {
         box-sizing: border-box;
       }
+      [hidden] {
+        display: none !important;
+      }
       html {
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
+        scroll-padding-top: 72px;
       }
       body {
         margin: 0;
@@ -131,7 +151,8 @@
       a:hover {
         text-decoration-color: currentColor;
       }
-      a:focus-visible {
+      a:focus-visible,
+      button:focus-visible {
         outline: 3px solid var(--marigold);
         outline-offset: 3px;
         border-radius: 4px;
@@ -174,13 +195,40 @@
         }
       }
 
-      /* Top bar */
+      /*
+        Top bar. It sticks with its top 10px tucked above the screen, so it gets a little shorter once
+        you scroll; the script adds the hairline and re-centres the row.
+      */
+      .bar {
+        position: sticky;
+        top: -10px;
+        z-index: 30;
+        background: var(--snow);
+      }
+      .bar::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: var(--line);
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+      .bar.stuck::after {
+        opacity: 1;
+      }
       .top {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
         padding-block: calc(env(safe-area-inset-top, 0px) + 16px) 16px;
+        transition: transform 300ms var(--ease-out);
+      }
+      .bar.stuck .top {
+        transform: translateY(5px);
       }
       .brand {
         display: inline-flex;
@@ -193,6 +241,10 @@
       }
       .brand img {
         border-radius: 8px;
+        transition: transform 300ms var(--ease-out);
+      }
+      .bar.stuck .brand img {
+        transform: scale(0.875);
       }
       .top a.small {
         font-size: 0.9375rem;
@@ -213,24 +265,35 @@
         padding: 0 1.4rem;
         border-radius: 8px;
         border: 2px solid transparent;
+        font-family: inherit;
         font-weight: 700;
         font-size: 1.0625rem;
         text-decoration: none;
+        cursor: pointer;
+        transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+      }
+      .btn:active {
+        transform: scale(0.97);
       }
       .btn-primary {
         background: var(--marigold);
         color: var(--on-marigold);
-      }
-      .btn-primary:hover {
-        background: var(--marigold-press);
       }
       .btn-quiet {
         border-color: var(--line);
         background: var(--paper);
         color: var(--ink);
       }
-      .btn-quiet:hover {
-        border-color: var(--ink);
+      @media (hover: hover) {
+        .btn-primary:hover {
+          background: var(--marigold-press);
+        }
+        .btn-quiet:hover {
+          border-color: var(--ink);
+        }
+      }
+      .btn-primary:active {
+        background: var(--marigold-press);
       }
       @media (max-width: 420px) {
         .btn {
@@ -238,9 +301,16 @@
         }
       }
 
-      /* Opening */
+      /* Opening: the words in front, ridges behind them that drift at different speeds as you scroll. */
+      .hero-band {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(180deg, var(--snow) 10%, var(--sky) 100%);
+      }
       .hero {
-        padding-block: 2.5rem 3rem;
+        position: relative;
+        z-index: 1;
+        padding-block: 2.5rem calc(var(--ridge-h) + 0.5rem);
         max-width: 44rem;
       }
       .eyebrow {
@@ -260,6 +330,73 @@
       .hero .actions {
         margin-top: 1.75rem;
       }
+      .ridges {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .ridge {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: var(--ridge-h);
+      }
+      .ridge svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .ridge.r1 path {
+        fill: var(--r1);
+      }
+      .ridge.r2 path {
+        fill: var(--r2);
+      }
+      .ridge.r3 path {
+        fill: var(--r3);
+      }
+      .ridge.r4 path {
+        fill: var(--snow);
+      }
+      .ridge .trail {
+        fill: none;
+        stroke: var(--marigold);
+        stroke-width: 2.5;
+        stroke-dasharray: 5 6;
+        stroke-linecap: round;
+      }
+      .ridge .summit {
+        fill: var(--marigold);
+      }
+      @media (min-width: 760px) {
+        :root {
+          --ridge-h: 250px;
+        }
+        .hero {
+          padding-block: 3.5rem calc(var(--ridge-h) * 0.62);
+        }
+      }
+      @media (min-width: 1100px) {
+        :root {
+          --ridge-h: 300px;
+        }
+      }
+      html.motion .ridge {
+        will-change: transform;
+      }
+      html.motion .ridge svg {
+        animation: rise 1300ms var(--ease-out) both;
+        animation-delay: calc(var(--n) * 90ms);
+      }
+      html.motion .ridge.r4 svg {
+        animation: none;
+      }
+      @keyframes rise {
+        from {
+          transform: translate3d(0, var(--rise), 0);
+        }
+      }
 
       /* Sections */
       section {
@@ -271,7 +408,32 @@
         max-width: 42rem;
       }
 
-      /* One feature: words and a screenshot, side by side on wide screens. */
+      /*
+        What it does. Three layouts from one piece of markup:
+        - by default (no script, reduced motion, short screens): words and a screenshot side by side, one under another;
+        - phones and touch screens: a row you swipe, one feature at a time;
+        - wide screens with a mouse: the row is pinned and scrolling down moves it sideways (the script adds html.pin).
+      */
+      .showcase {
+        border-top: 0;
+        padding-top: 2rem;
+      }
+      .show-head .intro {
+        margin-top: 0.75rem;
+        max-width: 42rem;
+      }
+      .track {
+        width: 100%;
+        max-width: 68rem;
+        margin-inline: auto;
+        padding-inline: 16px;
+        position: relative;
+      }
+      @media (min-width: 700px) {
+        .track {
+          padding-inline: 32px;
+        }
+      }
       .feature {
         display: grid;
         gap: 1.5rem;
@@ -319,6 +481,166 @@
         }
       }
 
+      /* The row of feature names that shows where you are, and jumps to one. Made by the script. */
+      .feat-nav {
+        display: none;
+        margin-top: 1.25rem;
+        max-width: 34rem;
+      }
+      .feat-nav-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.25rem;
+      }
+      .feat-nav button {
+        appearance: none;
+        background: none;
+        border: 0;
+        padding: 0.5rem 0.125rem;
+        min-height: 44px;
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 1.1875rem;
+        line-height: 1;
+        color: var(--ink-soft);
+        cursor: pointer;
+        transition: color 150ms ease, transform 160ms var(--ease-out);
+      }
+      .feat-nav button:hover,
+      .feat-nav button[aria-current] {
+        color: var(--ink);
+      }
+      .feat-nav button:active {
+        transform: scale(0.95);
+      }
+      .feat-nav-bar {
+        height: 3px;
+        border-radius: 2px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .feat-nav-bar span {
+        display: block;
+        height: 100%;
+        background: var(--marigold);
+        transform-origin: 0 50%;
+        transform: scaleX(0.02);
+      }
+
+      /* Phones and touch screens: a row you swipe yourself. No scroll-jacking. */
+      @media (max-width: 899px), (hover: none) and (pointer: coarse) {
+        html.js .feat-nav {
+          display: block;
+        }
+        .track {
+          display: flex;
+          gap: 12px;
+          max-width: none;
+          margin-top: 1.25rem;
+          padding: 2px 16px 8px;
+          overflow-x: auto;
+          overscroll-behavior-x: contain;
+          scroll-snap-type: x mandatory;
+          scroll-padding-inline: 16px;
+          scrollbar-width: none;
+        }
+        .track::-webkit-scrollbar {
+          display: none;
+        }
+        .track > .feature {
+          flex: 0 0 min(calc(100% - 28px), 26rem);
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          margin: 0;
+          scroll-snap-align: start;
+          background: var(--paper);
+          border: 2px solid var(--line);
+          border-radius: 16px;
+          overflow: hidden;
+        }
+        .track > .feature > div {
+          padding: 1.1rem 1.1rem 1.35rem;
+          font-size: 1rem;
+        }
+        .track > .feature h3 {
+          font-size: 1.5rem;
+        }
+        .track .shot {
+          order: -1;
+          max-width: none;
+          height: 14.5rem;
+          padding-top: 1.25rem;
+          display: flex;
+          justify-content: center;
+          align-items: flex-start;
+          overflow: hidden;
+          background: var(--wash);
+          border-bottom: 2px solid var(--line);
+        }
+        .track .shot img {
+          flex: none;
+          width: 9.75rem;
+          border-radius: 16px;
+        }
+      }
+
+      /* Wide screens with a mouse: the section is pinned while the row slides sideways. */
+      html.pin .showcase {
+        padding-block: 0;
+      }
+      html.pin .feat-nav {
+        display: block;
+      }
+      html.pin .stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        padding-block: 5rem 1.5rem;
+      }
+      html.pin .track {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        flex: 1;
+        align-self: flex-start;
+        width: max-content;
+        max-width: none;
+        margin: 0;
+        padding-inline: max(32px, calc(50% - 34rem + 32px));
+        will-change: transform;
+      }
+      html.pin .track > .feature {
+        flex: 0 0 auto;
+        width: min(56rem, 100vw - 13rem);
+        margin: 0;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 3rem;
+        padding: 2.25rem 2.5rem;
+        background: var(--paper);
+        border: 2px solid var(--line);
+        border-radius: 20px;
+      }
+      html.pin .track > .feature .shot {
+        order: 0;
+        width: auto;
+        max-width: none;
+        will-change: transform;
+      }
+      html.pin .shot img {
+        width: auto;
+        height: clamp(16rem, calc(100vh - 23rem), 34rem);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        html.motion .shot img {
+          transform-origin: 50% 50%;
+        }
+      }
+
       /* Short facts in cards */
       .cards {
         display: grid;
@@ -356,6 +678,299 @@
         margin-top: 0.6rem;
       }
 
+      /* The no-signal demonstration: two drawn phones, a signal switch and one button. */
+      .demo {
+        margin-top: 2rem;
+        padding: 1.25rem 1rem 1.5rem;
+        background: var(--paper);
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        display: grid;
+        gap: 1.5rem;
+      }
+      .demo h3 {
+        font-size: 1.625rem;
+      }
+      .demo-note {
+        margin-top: 0.5rem;
+      }
+      .demo-static {
+        margin-top: 0.75rem;
+      }
+      .demo-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 1.25rem;
+      }
+      .demo-controls .btn {
+        flex: 1 1 auto;
+      }
+      .switch {
+        gap: 0.75rem;
+        padding-inline: 1rem 1.2rem;
+      }
+      .switch-track {
+        position: relative;
+        width: 44px;
+        height: 26px;
+        border-radius: 13px;
+        background: var(--line);
+        transition: background-color 200ms ease;
+        flex: none;
+      }
+      .switch-knob {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--paper);
+        box-shadow: 0 1px 2px rgba(17, 34, 74, 0.3);
+        transition: transform 220ms var(--ease-out);
+      }
+      .switch[aria-pressed='true'] .switch-track {
+        background: var(--ok);
+      }
+      .switch[aria-pressed='true'] .switch-knob {
+        transform: translateX(18px);
+      }
+      .switch-state {
+        min-width: 1.6em;
+        text-align: left;
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+      .demo-status {
+        margin-top: 1rem;
+        min-height: 3.1em;
+        font-size: 0.9375rem;
+        line-height: 1.55;
+      }
+      .demo-reset {
+        margin-top: 0.5rem;
+        padding: 0.5rem 0;
+        min-height: 44px;
+        background: none;
+        border: 0;
+        color: var(--ink-soft);
+        font: inherit;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--line);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      .demo-reset:hover {
+        color: var(--ink);
+        text-decoration-color: currentColor;
+      }
+      .phones {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        align-self: center;
+        max-width: 24rem;
+        width: 100%;
+        margin-inline: auto;
+      }
+      .phone {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 20.5rem;
+        padding: 0.75rem 0.55rem;
+        border: 2px solid var(--ink);
+        border-radius: 24px;
+        background: var(--snow);
+        overflow: hidden;
+      }
+      .phone::before {
+        content: '';
+        position: absolute;
+        top: 7px;
+        left: 50%;
+        width: 34px;
+        height: 5px;
+        margin-left: -17px;
+        border-radius: 3px;
+        background: var(--line);
+      }
+      .phone-top {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+        padding: 0.5rem 0.25rem 0.4rem;
+        font-size: 0.75rem;
+        line-height: 1.2;
+        color: var(--ink-soft);
+      }
+      .phone-name {
+        margin-top: 0.5rem;
+        text-align: center;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .phone-sig {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      .bars {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 12px;
+      }
+      .bars i {
+        width: 3px;
+        border-radius: 1px;
+        background: currentColor;
+        transition: opacity 200ms ease;
+      }
+      .bars i:nth-child(1) {
+        height: 4px;
+      }
+      .bars i:nth-child(2) {
+        height: 7px;
+      }
+      .bars i:nth-child(3) {
+        height: 10px;
+      }
+      .bars i:nth-child(4) {
+        height: 12px;
+      }
+      .phone.off .bars i {
+        opacity: 0.25;
+      }
+      .phone-title {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 1.25rem;
+        padding: 0.15rem 0.25rem 0.5rem;
+      }
+      .phone-list {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 6px;
+      }
+      .phone-list li {
+        padding: 0.45rem 0.55rem 0.5rem;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper);
+        font-size: 0.8125rem;
+        line-height: 1.3;
+      }
+      .phone-list li.wait,
+      .phone-list li.sending {
+        background: var(--amber-wash);
+        border-color: var(--marigold);
+      }
+      .ex-title {
+        display: block;
+        font-weight: 700;
+      }
+      .ex-amt {
+        display: block;
+        font-variant-numeric: tabular-nums;
+      }
+      .ex-state {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        margin-top: 0.2rem;
+        font-size: 0.75rem;
+        color: var(--ink-soft);
+      }
+      .ex-state::before {
+        content: '';
+        flex: none;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        border: 2px solid var(--marigold-press);
+      }
+      li.sending .ex-state::before {
+        background: var(--marigold-press);
+      }
+      li.synced .ex-state {
+        color: var(--ok);
+        font-weight: 600;
+      }
+      li.synced .ex-state::before {
+        width: 8px;
+        height: 4px;
+        border: 0;
+        border-left: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        border-radius: 0;
+        transform: translateY(-2px) rotate(-45deg);
+      }
+      .phone-empty {
+        padding: 0.5rem 0.25rem;
+        font-size: 0.8125rem;
+        color: var(--ink-soft);
+      }
+      .packet {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 2;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--marigold);
+        color: var(--on-marigold);
+        font-size: 0.75rem;
+        font-weight: 700;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      html.motion .phone-list li.enter {
+        animation: drop-in 320ms var(--ease-out);
+      }
+      @keyframes drop-in {
+        from {
+          opacity: 0;
+          transform: translateY(-6px) scale(0.97);
+        }
+      }
+      @media (min-width: 760px) {
+        .phone {
+          height: 18rem;
+        }
+        .demo {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
+          gap: 2.5rem;
+          align-items: center;
+          padding: 2rem 2rem 2rem 2.25rem;
+        }
+      }
+
+      /* Sections and list items rise into place as they come into view. Only with the script, never with reduced motion. */
+      html.reveal .rv {
+        transition: opacity 500ms var(--ease-out), transform 700ms var(--ease-out);
+        transition-delay: var(--d, 0ms);
+      }
+      html.reveal .rv:not(.in) {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+      }
+      @media print {
+        html.reveal .rv:not(.in) {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
       footer {
         border-top: 2px solid var(--line);
         padding-block: 2rem calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
@@ -364,128 +979,170 @@
       footer p + p {
         margin-top: 0.5rem;
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .top,
+        .brand img,
+        .btn,
+        .switch-knob,
+        .feat-nav button {
+          transition: none;
+        }
+        .btn:active,
+        .feat-nav button:active {
+          transform: none;
+        }
+      }
     </style>
   </head>
   <body>
-    <header class="wrap top">
-      <a class="brand" href="/">
-        <img src="/icon.svg" alt="" width="32" height="32" />
-        Trip Companion
-      </a>
-      <a class="small" href="/">Open the app</a>
+    <header class="bar">
+      <div class="wrap top">
+        <a class="brand" href="/">
+          <img src="/icon.svg" alt="" width="32" height="32" />
+          Trip Companion
+        </a>
+        <a class="small" href="/">Open the app</a>
+      </div>
     </header>
 
     <main>
-      <div class="wrap">
-        <div class="hero">
-          <p class="eyebrow">Free and open source</p>
-          <h1>The group trip app that keeps working with no signal</h1>
-          <p class="lead">The plan, the money and each other. One place for the whole group, and it keeps working when the signal does not.</p>
-          <p class="note soft">Built for a trek to Annapurna Base Camp, where there is no signal for days. It runs in the browser on phones, tablets and computers, and installs like an app.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="/">Open the app</a>
-            <a class="btn btn-quiet" href="https://github.com/neerajap-01/trip-companion">View the code on GitHub</a>
+      <div class="hero-band">
+        <div class="ridges" aria-hidden="true">
+          <div class="ridge r1" data-depth="0.3" style="--n: 0; --rise: 70px">
+            <svg viewBox="0 0 1600 320" preserveAspectRatio="xMaxYMax slice" focusable="false"><path d="M0 320V214l80-24 70 14 90-44 60 22 80-46 70 32 70-22 80 34 80-30 80 28 90-48 70 22 80-52 60 26 70-56 50 30 70-70 50 42 40-16 70 56 60-22 70 44 60-16v202Z" /></svg>
+          </div>
+          <div class="ridge r2" data-depth="0.19" style="--n: 1; --rise: 50px">
+            <svg viewBox="0 0 1600 320" preserveAspectRatio="xMaxYMax slice" focusable="false"><path d="M0 320V250l120-28 110 22 120-40 110 32 120-26 120 36 120-32 120-24 100 32 110-54 110 42 110-24 110 40 120-26v120Z" /><path class="trail" vector-effect="non-scaling-stroke" d="M1004 318c56-18 118-32 96-62s14-54 50-86" /><circle class="summit" cx="1150" cy="168" r="6" /></svg>
+          </div>
+          <div class="ridge r3" data-depth="0.1" style="--n: 2; --rise: 30px">
+            <svg viewBox="0 0 1600 320" preserveAspectRatio="xMaxYMax slice" focusable="false"><path d="M0 320V282c80-14 150-26 230-20s150 24 230 18 140-30 230-26 160 30 250 24 160-32 250-28 160 30 250 22 120-16 160-12v60Z" /></svg>
+          </div>
+          <div class="ridge r4" data-depth="0" style="--n: 3">
+            <svg viewBox="0 0 1600 320" preserveAspectRatio="xMaxYMax slice" focusable="false"><path d="M0 320V298c170-16 350-20 530-8s370 16 560 2 340-22 510-6v34Z" /></svg>
           </div>
         </div>
-
-        <section aria-labelledby="what">
-          <h2 id="what">What it does</h2>
-          <p class="intro soft">Everything the group needs on the way, in one app that everyone shares.</p>
-
-          <article class="feature">
-            <div>
-              <h3>A day-by-day plan for the whole group</h3>
-              <p>Each day's stops, times, bookings and notes, the same on every phone. Anyone in the group can add or change things.</p>
-              <ul>
-                <li>When a day could go two ways, keep a Plan A and a Plan B and choose later. Only the chosen one counts.</li>
-                <li>The history shows who changed what, and when.</li>
-                <li>Packing lists, to-dos, and copies of tickets and permits sit beside the plan.</li>
-              </ul>
+        <div class="wrap">
+          <div class="hero">
+            <p class="eyebrow">Free and open source</p>
+            <h1>The group trip app that keeps working with no signal</h1>
+            <p class="lead">The plan, the money and each other. One place for the whole group, and it keeps working when the signal does not.</p>
+            <p class="note soft">Built for a trek to Annapurna Base Camp, where there is no signal for days. It runs in the browser on phones, tablets and computers, and installs like an app.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="/">Open the app</a>
+              <a class="btn btn-quiet" href="https://github.com/neerajap-01/trip-companion">View the code on GitHub</a>
             </div>
-            <figure class="shot">
-              <img src="/screens/plan.jpg" width="443" height="960" alt="The Plan screen: a row of days with today picked, each day's walk with start and end times, and a choice between Plan A and Plan B for one day." />
-            </figure>
-          </article>
+          </div>
+        </div>
+      </div>
 
-          <article class="feature">
-            <div>
-              <h3>Maps and routes that work offline</h3>
-              <p>Download the map once while you still have a connection. After that it works anywhere.</p>
-              <ul>
-                <li>See where you are. GPS works without signal.</li>
-                <li>Pick the group's route, so every phone shows the same one. Import a route from a GPX or KML file or a Google Maps directions link.</li>
-                <li>Record your walk, and turn on 3D terrain if you like.</li>
-              </ul>
-              <p class="soft">The map that comes with the app covers the Annapurna area in Nepal. If you host your own copy, you can build a map for your own trip.</p>
+      <section class="showcase" aria-labelledby="what">
+        <div class="pin-area">
+          <div class="stage">
+            <div class="wrap show-head">
+              <h2 id="what">What it does</h2>
+              <p class="intro soft">Everything the group needs on the way, in one app that everyone shares.</p>
             </div>
-            <figure class="shot">
-              <img src="/screens/map.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Map screen: an offline map of Phewa Lake with a dashed route between two stops, and a preview of an imported route called Lake loop." />
-            </figure>
-          </article>
 
-          <article class="feature">
-            <div>
-              <h3>Shared expenses, in two currencies</h3>
-              <p>Add what was spent and who paid. The app works out who owes whom.</p>
-              <ul>
-                <li>Pay in Indian rupees, Nepali rupees or US dollars, and see the totals in the currency you choose. The exchange rate is saved with each expense, so every phone gets the same numbers.</li>
-                <li>A kitty for the money the group puts in together.</li>
-                <li>A budget, to see how much of it is left.</li>
-                <li>Settle up: record a payment between two people and the balances update.</li>
-              </ul>
+            <div class="track">
+              <article class="feature" data-label="Plan">
+                <div>
+                  <h3>A day-by-day plan for the whole group</h3>
+                  <p>Each day's stops, times, bookings and notes, the same on every phone. Anyone in the group can add or change things.</p>
+                  <ul>
+                    <li>When a day could go two ways, keep a Plan A and a Plan B and choose later. Only the chosen one counts.</li>
+                    <li>The history shows who changed what, and when.</li>
+                    <li>Packing lists, to-dos, and copies of tickets and permits sit beside the plan.</li>
+                  </ul>
+                </div>
+                <figure class="shot">
+                  <img src="/screens/plan.jpg" width="443" height="960" alt="The Plan screen: a row of days with today picked, each day's walk with start and end times, and a choice between Plan A and Plan B for one day." />
+                </figure>
+              </article>
+
+              <article class="feature" data-label="Map">
+                <div>
+                  <h3>Maps and routes that work offline</h3>
+                  <p>Download the map once while you still have a connection. After that it works anywhere.</p>
+                  <ul>
+                    <li>See where you are. GPS works without signal.</li>
+                    <li>Pick the group's route, so every phone shows the same one. Import a route from a GPX or KML file or a Google Maps directions link.</li>
+                    <li>Record your walk, and turn on 3D terrain if you like.</li>
+                  </ul>
+                  <p class="soft">The map that comes with the app covers the Annapurna area in Nepal. If you host your own copy, you can build a map for your own trip.</p>
+                </div>
+                <figure class="shot">
+                  <img src="/screens/map.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Map screen: an offline map of Phewa Lake with a dashed route between two stops, and a preview of an imported route called Lake loop." />
+                </figure>
+              </article>
+
+              <article class="feature" data-label="Money">
+                <div>
+                  <h3>Shared expenses, in two currencies</h3>
+                  <p>Add what was spent and who paid. The app works out who owes whom.</p>
+                  <ul>
+                    <li>Pay in Indian rupees, Nepali rupees or US dollars, and see the totals in the currency you choose. The exchange rate is saved with each expense, so every phone gets the same numbers.</li>
+                    <li>A kitty for the money the group puts in together.</li>
+                    <li>A budget, to see how much of it is left.</li>
+                    <li>Settle up: record a payment between two people and the balances update.</li>
+                  </ul>
+                </div>
+                <figure class="shot">
+                  <img src="/screens/money.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Money screen: buttons to add an expense, settle up, use the kitty and set rates, a switch between INR and NPR, and a list showing money put in the kitty and a lunch that is settled." />
+                </figure>
+              </article>
+
+              <article class="feature" data-label="Chat">
+                <div>
+                  <h3>Chat and a walkie-talkie</h3>
+                  <p>A group chat with voice messages and shared locations.</p>
+                  <ul>
+                    <li>The walkie-talkie: hold the button and talk, let go when you finish. Everyone connected hears you live.</li>
+                    <li>It works over the internet, or between phones linked with Nearby when there is no internet at all.</li>
+                    <li>It is live only. Nothing said on it is recorded.</li>
+                  </ul>
+                </div>
+                <figure class="shot">
+                  <img src="/screens/walkie.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The walkie-talkie screen at night: two people connected, a large red talk button, and the words You are on air." />
+                </figure>
+              </article>
+
+              <article class="feature" data-label="SOS">
+                <div>
+                  <h3>SOS and emergency help</h3>
+                  <p>One press of SOS warns the group, with your position. It waits one minute first, so you can cancel a false alarm.</p>
+                  <ul>
+                    <li>Whistle and light signals the phone can sound or flash.</li>
+                    <li>Numbers for police, rescue, medical help, embassies and insurance, and your position to read out to a rescuer.</li>
+                    <li>Health check-ins, and advice on when to go down at altitude.</li>
+                    <li>An emergency card with your blood group and who to call, as a QR code. You can show it on the lock screen, so a rescuer can read it without unlocking the phone.</li>
+                  </ul>
+                </div>
+                <figure class="shot">
+                  <img src="/screens/sos.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Emergency screen: a red Send SOS button that tells the group after one minute unless cancelled, tabs for signals, calls, location and the group, and a button to get your position." />
+                </figure>
+              </article>
+
+              <article class="feature" data-label="Nearby">
+                <div>
+                  <h3>Nearby: phones that talk to each other</h3>
+                  <p>When there is no internet, phones on the same Wi-Fi or hotspot can link directly. They keep sharing trip changes and carry the walkie-talkie between them.</p>
+                  <ul>
+                    <li>Link by scanning a QR code on the other phone, or by typing a short code.</li>
+                    <li>One phone can link to several others and pass things along between them.</li>
+                    <li>A hotel's Wi-Fi works even when the hotel has no internet. So does one phone's hotspot.</li>
+                  </ul>
+                </div>
+                <figure class="shot">
+                  <img src="/screens/nearby.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Nearby screen: linked with one other person, a button to open the walkie-talkie, and buttons to show or scan a code to link another phone." />
+                </figure>
+              </article>
             </div>
-            <figure class="shot">
-              <img src="/screens/money.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Money screen: buttons to add an expense, settle up, use the kitty and set rates, a switch between INR and NPR, and a list showing money put in the kitty and a lunch that is settled." />
-            </figure>
-          </article>
+          </div>
+        </div>
+      </section>
 
-          <article class="feature">
-            <div>
-              <h3>Chat and a walkie-talkie</h3>
-              <p>A group chat with voice messages and shared locations.</p>
-              <ul>
-                <li>The walkie-talkie: hold the button and talk, let go when you finish. Everyone connected hears you live.</li>
-                <li>It works over the internet, or between phones linked with Nearby when there is no internet at all.</li>
-                <li>It is live only. Nothing said on it is recorded.</li>
-              </ul>
-            </div>
-            <figure class="shot">
-              <img src="/screens/walkie.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The walkie-talkie screen at night: two people connected, a large red talk button, and the words You are on air." />
-            </figure>
-          </article>
-
-          <article class="feature">
-            <div>
-              <h3>SOS and emergency help</h3>
-              <p>One press of SOS warns the group, with your position. It waits one minute first, so you can cancel a false alarm.</p>
-              <ul>
-                <li>Whistle and light signals the phone can sound or flash.</li>
-                <li>Numbers for police, rescue, medical help, embassies and insurance, and your position to read out to a rescuer.</li>
-                <li>Health check-ins, and advice on when to go down at altitude.</li>
-                <li>An emergency card with your blood group and who to call, as a QR code. You can show it on the lock screen, so a rescuer can read it without unlocking the phone.</li>
-              </ul>
-            </div>
-            <figure class="shot">
-              <img src="/screens/sos.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Emergency screen: a red Send SOS button that tells the group after one minute unless cancelled, tabs for signals, calls, location and the group, and a button to get your position." />
-            </figure>
-          </article>
-
-          <article class="feature">
-            <div>
-              <h3>Nearby: phones that talk to each other</h3>
-              <p>When there is no internet, phones on the same Wi-Fi or hotspot can link directly. They keep sharing trip changes and carry the walkie-talkie between them.</p>
-              <ul>
-                <li>Link by scanning a QR code on the other phone, or by typing a short code.</li>
-                <li>One phone can link to several others and pass things along between them.</li>
-                <li>A hotel's Wi-Fi works even when the hotel has no internet. So does one phone's hotspot.</li>
-              </ul>
-            </div>
-            <figure class="shot">
-              <img src="/screens/nearby.jpg" width="443" height="960" loading="lazy" decoding="async" alt="The Nearby screen: linked with one other person, a button to open the walkie-talkie, and buttons to show or scan a code to link another phone." />
-            </figure>
-          </article>
-        </section>
-
+      <div class="wrap later">
         <section aria-labelledby="offline">
           <h2 id="offline">How it works with no signal</h2>
           <ul class="cards">
@@ -503,6 +1160,38 @@
             </li>
           </ul>
           <p class="intro soft">Joining a trip needs a connection once, to download it. After that it works offline.</p>
+
+          <div class="demo" aria-labelledby="demo-title">
+            <div class="demo-text">
+              <h3 id="demo-title">Try it: turn the signal off</h3>
+              <p class="demo-note soft">A demonstration with two pretend phones on this page. Nothing is sent anywhere.</p>
+              <p class="demo-static" data-nojs>With no signal, an expense you add is saved on your phone straight away and marked as waiting to send. A friend's phone does not have it yet. When any connection appears, it is sent by itself, and both phones show the same list.</p>
+              <div class="demo-controls" data-js hidden>
+                <button type="button" class="btn btn-quiet switch" aria-pressed="true"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>Signal<span class="switch-state" aria-hidden="true">On</span></button>
+                <button type="button" class="btn btn-primary demo-add">Add an expense</button>
+              </div>
+              <p class="demo-status" role="status" data-js hidden>Signal is on. Turn it off, then add an expense.</p>
+              <button type="button" class="demo-reset" data-js hidden>Start again</button>
+            </div>
+            <div class="phones" data-js hidden>
+              <div class="phone-wrap" role="group" aria-label="Your phone">
+                <div class="phone" data-phone="a">
+                  <div class="phone-top"><span class="phone-sig"><span class="sig-word">Signal</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div>
+                  <p class="phone-title">Money</p>
+                  <ul class="phone-list"></ul>
+                </div>
+                <p class="phone-name" aria-hidden="true">Your phone</p>
+              </div>
+              <div class="phone-wrap" role="group" aria-label="A friend's phone">
+                <div class="phone" data-phone="b">
+                  <div class="phone-top"><span class="phone-sig"><span class="sig-word">Signal</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div>
+                  <p class="phone-title">Money</p>
+                  <ul class="phone-list"></ul>
+                </div>
+                <p class="phone-name" aria-hidden="true">A friend's phone</p>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section aria-labelledby="install">
@@ -561,5 +1250,367 @@
       <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Map tiles from <a href="https://protomaps.com">Protomaps</a>.</p>
       <p>Trip Companion is open source under the <a href="https://github.com/neerajap-01/trip-companion/blob/main/LICENSE">MIT licence</a>. Code on <a href="https://github.com/neerajap-01/trip-companion">GitHub</a>.</p>
     </footer>
+
+    <script>
+      /*
+        Progressive enhancement only: with no script the page is a plain, complete document.
+        Scroll work runs once per frame from one passive listener, and only moves things with transform.
+      */
+      (function () {
+        var d = document, w = window, html = d.documentElement;
+        if (!w.requestAnimationFrame || !d.querySelector) return;
+        html.classList.add('js');
+
+        function mq(q) { return w.matchMedia ? w.matchMedia(q) : { matches: false }; }
+        function onChange(m, fn) { if (m.addEventListener) m.addEventListener('change', fn); else if (m.addListener) m.addListener(fn); }
+        function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+        function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+        var reduceMQ = mq('(prefers-reduced-motion: reduce)');
+        var pinMQ = mq('(min-width: 900px) and (min-height: 620px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+        var swipeMQ = mq('(max-width: 899px), (hover: none) and (pointer: coarse)');
+        var fineMQ = mq('(hover: hover) and (pointer: fine)');
+        var reduce = reduceMQ.matches;
+        if (!reduce) html.classList.add('motion');
+
+        var bar = d.querySelector('.bar');
+        var band = d.querySelector('.hero-band');
+        var layers = Array.prototype.slice.call(d.querySelectorAll('.ridge[data-depth]'));
+        var depths = layers.map(function (l) { return parseFloat(l.getAttribute('data-depth')) || 0; });
+        var pin = d.querySelector('.pin-area'), stage = d.querySelector('.stage'), track = d.querySelector('.track');
+        var cards = Array.prototype.slice.call(track.querySelectorAll('.feature'));
+        var figs = cards.map(function (c) { return c.querySelector('.shot'); });
+        var imgs = cards.map(function (c) { return c.querySelector('.shot img'); });
+
+        var heroH = 0, heroY = -1, stuck = false, depthScale = 1;
+        var pinOn = false, swipeOn = false, dist = 0, maxScroll = 0;
+        var cardLeft = [], padLeft = 0, step = 1, lastX = -1, activeIdx = -1;
+
+        /* The row of feature names, with a bar that fills as you move along. */
+        var head = d.querySelector('.show-head');
+        var nav = d.createElement('div');
+        nav.className = 'feat-nav';
+        nav.setAttribute('role', 'group');
+        nav.setAttribute('aria-label', 'Go to a feature');
+        var navRow = d.createElement('div');
+        navRow.className = 'feat-nav-row';
+        var navBar = d.createElement('div');
+        navBar.className = 'feat-nav-bar';
+        var navFill = d.createElement('span');
+        navBar.appendChild(navFill);
+        var btns = cards.map(function (c, i) {
+          var b = d.createElement('button');
+          b.type = 'button';
+          b.textContent = c.getAttribute('data-label');
+          b.addEventListener('click', function () { go(i); });
+          navRow.appendChild(b);
+          return b;
+        });
+        nav.appendChild(navRow);
+        nav.appendChild(navBar);
+        head.appendChild(nav);
+
+        function setProgress(p, a) {
+          navFill.style.transform = 'scaleX(' + Math.max(0.02, p).toFixed(4) + ')';
+          if (a !== activeIdx) {
+            if (btns[activeIdx]) btns[activeIdx].removeAttribute('aria-current');
+            if (btns[a]) btns[a].setAttribute('aria-current', 'true');
+            activeIdx = a;
+          }
+        }
+
+        function go(i) {
+          var behavior = reduce ? 'auto' : 'smooth';
+          if (pinOn) {
+            var top = pin.getBoundingClientRect().top + w.pageYOffset;
+            var t = dist ? clamp((cardLeft[i] - padLeft) / dist, 0, 1) : 0;
+            w.scrollTo({ top: Math.round(top + t * dist) + (i === cards.length - 1 ? 2 : 0), behavior: behavior });
+          } else if (swipeOn) {
+            track.scrollTo({ left: Math.min(maxScroll, cardLeft[i] - padLeft), behavior: behavior });
+          }
+        }
+
+        function measure() {
+          heroH = band ? band.offsetHeight : 0;
+          depthScale = layers[0] ? clamp(layers[0].offsetHeight / 300, 0.5, 1) : 1;
+          cardLeft = cards.map(function (c) { return c.offsetLeft; });
+          padLeft = cardLeft[0] || 0;
+          step = cards.length > 1 ? (cardLeft[1] - cardLeft[0]) || 1 : 1;
+          if (pinOn) {
+            dist = Math.max(0, track.offsetWidth - stage.clientWidth);
+            pin.style.height = (dist + w.innerHeight) + 'px';
+          } else if (swipeOn) {
+            maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+          }
+          lastX = -1;
+        }
+
+        function setMode() {
+          pinOn = pinMQ.matches;
+          swipeOn = !pinOn && swipeMQ.matches;
+          html.classList.toggle('pin', pinOn);
+          pin.style.height = '';
+          track.style.transform = '';
+          figs.forEach(function (f) { f.style.transform = ''; });
+          imgs.forEach(function (im) { im.style.transform = ''; });
+          measure();
+          btns.forEach(function (b) { b.removeAttribute('aria-current'); });
+          activeIdx = -1;
+          if (pinOn) updatePin(); else if (swipeOn) updateSwipe();
+        }
+
+        /* Pinned: the section's vertical scroll distance becomes the row's sideways travel. */
+        function updatePin() {
+          var top = pin.getBoundingClientRect().top;
+          var p = dist ? clamp(-top / dist, 0, 1) : 0;
+          var x = Math.round(p * dist * 10) / 10;
+          if (x === lastX) return;
+          lastX = x;
+          track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+          var a = 0, best = 1e9;
+          for (var i = 0; i < cards.length; i++) {
+            var o = (cardLeft[i] - padLeft - x) / step;
+            if (Math.abs(o) < best) { best = Math.abs(o); a = i; }
+            if (Math.abs(o) < 2) figs[i].style.transform = 'translate3d(' + (clamp(o, -1.5, 1.5) * -44).toFixed(1) + 'px,0,0)';
+          }
+          if (p > 0.995) a = cards.length - 1;
+          setProgress(p, a);
+        }
+
+        /* Swipe row: the screenshot inside each card moves a little slower than the card. */
+        function updateSwipe() {
+          var sl = track.scrollLeft;
+          var a = sl >= maxScroll - 4 ? cards.length - 1 : clamp(Math.round(sl / step), 0, cards.length - 1);
+          setProgress(maxScroll ? sl / maxScroll : 0, a);
+          if (reduce) return;
+          for (var i = 0; i < cards.length; i++) {
+            var o = (cardLeft[i] - padLeft - sl) / step;
+            if (Math.abs(o) < 2) imgs[i].style.transform = 'translate3d(' + (clamp(o, -1.5, 1.5) * -38).toFixed(1) + 'px,0,0)';
+          }
+        }
+
+        var swipeTicking = false;
+        track.addEventListener('scroll', function () {
+          if (!swipeOn || swipeTicking) return;
+          swipeTicking = true;
+          w.requestAnimationFrame(function () { swipeTicking = false; updateSwipe(); });
+        }, { passive: true });
+
+        /* Hero: far ridges lag behind as the page moves, near ones keep up. */
+        function updateHero(y) {
+          var yy = Math.min(y, heroH);
+          if (yy === heroY) return;
+          heroY = yy;
+          for (var i = 0; i < layers.length; i++) {
+            if (depths[i]) layers[i].style.transform = 'translate3d(0,' + (yy * depths[i] * depthScale).toFixed(1) + 'px,0)';
+          }
+        }
+
+        var ticking = false;
+        function frame() {
+          ticking = false;
+          var y = w.pageYOffset;
+          var s = y > 4;
+          if (s !== stuck) { stuck = s; bar.classList.toggle('stuck', s); }
+          if (!reduce) updateHero(y);
+          if (pinOn) updatePin();
+        }
+        function onScroll() {
+          if (!ticking) { ticking = true; w.requestAnimationFrame(frame); }
+        }
+        w.addEventListener('scroll', onScroll, { passive: true });
+
+        var resizeTick = false;
+        w.addEventListener('resize', function () {
+          if (resizeTick) return;
+          resizeTick = true;
+          w.requestAnimationFrame(function () { resizeTick = false; measure(); heroY = -1; frame(); if (swipeOn) updateSwipe(); });
+        });
+        w.addEventListener('load', function () { measure(); frame(); if (swipeOn) updateSwipe(); });
+        onChange(pinMQ, setMode);
+        onChange(swipeMQ, setMode);
+        onChange(reduceMQ, function () {
+          reduce = reduceMQ.matches;
+          html.classList.toggle('motion', !reduce);
+          layers.forEach(function (l) { l.style.transform = ''; });
+          heroY = -1;
+          setMode();
+          frame();
+        });
+
+        setMode();
+        frame();
+
+        /* Desktop: the screenshot leans a few degrees toward the pointer, easing after it. */
+        if (fineMQ.matches) {
+          imgs.forEach(function (img, i) {
+            var fig = figs[i], st = { x: 0, y: 0, tx: 0, ty: 0, raf: 0, r: null };
+            function tick() {
+              st.x += (st.tx - st.x) * 0.12;
+              st.y += (st.ty - st.y) * 0.12;
+              if (Math.abs(st.tx - st.x) + Math.abs(st.ty - st.y) > 0.02) {
+                img.style.transform = 'perspective(900px) rotateX(' + st.x.toFixed(2) + 'deg) rotateY(' + st.y.toFixed(2) + 'deg)';
+                st.raf = w.requestAnimationFrame(tick);
+              } else {
+                st.raf = 0;
+                img.style.transform = st.tx || st.ty ? 'perspective(900px) rotateX(' + st.tx + 'deg) rotateY(' + st.ty + 'deg)' : '';
+              }
+            }
+            function kick() { if (!st.raf) st.raf = w.requestAnimationFrame(tick); }
+            fig.addEventListener('pointerenter', function () { st.r = fig.getBoundingClientRect(); });
+            fig.addEventListener('pointermove', function (e) {
+              if (reduce || swipeOn || e.pointerType !== 'mouse') return;
+              if (!st.r) st.r = fig.getBoundingClientRect();
+              st.tx = ((e.clientY - st.r.top) / st.r.height - 0.5) * -7;
+              st.ty = ((e.clientX - st.r.left) / st.r.width - 0.5) * 9;
+              kick();
+            });
+            fig.addEventListener('pointerleave', function () {
+              st.r = null;
+              if (swipeOn) return;
+              st.tx = 0;
+              st.ty = 0;
+              kick();
+            });
+          });
+        }
+
+        /* Reveals: sections and list items rise into place once, as they come into view. */
+        if (!reduce && 'IntersectionObserver' in w) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+          }, { rootMargin: '0px 0px -8% 0px' });
+          var sel = '.later section > h2, .later section > .intro, .later section > .actions, .cards > li, .plain > li, .demo, footer';
+          html.classList.add('reveal');
+          each(d.querySelectorAll(sel), function (el) {
+            var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+            if (el.parentNode.classList.contains('cards') || el.parentNode.classList.contains('plain')) el.style.setProperty('--d', Math.min(i, 4) * 70 + 'ms');
+            el.classList.add('rv');
+            io.observe(el);
+          });
+        }
+
+        /* The demonstration: two drawn phones, one signal. Saved on the phone first, sent when there is a connection. */
+        var demo = d.querySelector('.demo');
+        if (!demo) return;
+        each(demo.querySelectorAll('[data-js]'), function (el) { el.hidden = false; });
+        each(demo.querySelectorAll('[data-nojs]'), function (el) { el.hidden = true; });
+        var sigBtn = demo.querySelector('.switch'), sigState = demo.querySelector('.switch-state');
+        var addBtn = demo.querySelector('.demo-add'), resetBtn = demo.querySelector('.demo-reset');
+        var status = demo.querySelector('.demo-status'), phones = demo.querySelector('.phones');
+        var phoneA = demo.querySelector('[data-phone=a]'), phoneB = demo.querySelector('[data-phone=b]');
+        var listA = phoneA.querySelector('.phone-list'), listB = phoneB.querySelector('.phone-list');
+        var spent = [['Tea in Ghorepani', 'NPR 300'], ['Dal bhat for four', 'NPR 2,400'], ['Bus to Pokhara', 'NPR 1,800'], ['Hot shower', 'NPR 200'], ['Porter for the day', 'NPR 2,500'], ['Snacks for the trail', 'NPR 650']];
+        var words = { wait: 'Saved on this phone. Waiting to send.', sending: 'Saved on this phone. Sending…', synced: 'Synced' };
+        var online = true, count = 0, items = [];
+
+        function say(t) { status.textContent = t; }
+        function plural(n) { return n === 1 ? '1 expense' : n + ' expenses'; }
+        function setState(li, s) { li.className = s; li.querySelector('.ex-state').textContent = words[s]; }
+        function makeLi(e, s, animate) {
+          var li = d.createElement('li');
+          li.innerHTML = '<span class="ex-title"></span><span class="ex-amt"></span><span class="ex-state"></span>';
+          li.querySelector('.ex-title').textContent = e[0];
+          li.querySelector('.ex-amt').textContent = e[1];
+          setState(li, s);
+          if (animate && !reduce) {
+            li.classList.add('enter');
+            li.addEventListener('animationend', function () { li.classList.remove('enter'); }, { once: true });
+          }
+          return li;
+        }
+        function put(list, li) {
+          list.insertBefore(li, list.firstChild);
+          while (list.children.length > 2) list.removeChild(list.lastChild);
+        }
+        function waiting() { return items.filter(function (it) { return !it.b && !it.flying; }); }
+
+        function fly(it, done) {
+          if (reduce || !phones.animate) { done(); return; }
+          var pr = phones.getBoundingClientRect();
+          var src = (it.a.isConnected ? it.a : listA).getBoundingClientRect();
+          var dst = listB.getBoundingClientRect();
+          var chip = d.createElement('span');
+          chip.className = 'packet';
+          chip.setAttribute('aria-hidden', 'true');
+          chip.textContent = it.e[1];
+          phones.appendChild(chip);
+          var x0 = src.left - pr.left + 6, y0 = src.top - pr.top + 6, x1 = dst.left - pr.left + 6, y1 = dst.top - pr.top + 6;
+          var anim = chip.animate([
+            { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(0.85)', opacity: 0 },
+            { opacity: 1, offset: 0.15 },
+            { transform: 'translate(' + (x0 + x1) / 2 + 'px,' + (Math.min(y0, y1) - 34) + 'px) scale(1)', offset: 0.5 },
+            { opacity: 1, offset: 0.85 },
+            { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(0.85)', opacity: 0 }
+          ], { duration: 820, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+          anim.onfinish = function () { chip.remove(); done(); };
+        }
+
+        /* Send what is waiting, oldest first. If the signal drops on the way, it goes back to waiting. */
+        function send(list, after) {
+          var left = list.length, sent = 0;
+          list.forEach(function (it, k) {
+            it.flying = true;
+            setState(it.a, 'sending');
+            w.setTimeout(function () {
+              fly(it, function () {
+                it.flying = false;
+                if (!online) { setState(it.a, 'wait'); } else { it.b = makeLi(it.e, 'synced', true); put(listB, it.b); setState(it.a, 'synced'); sent++; }
+                if (--left === 0 && after) after(sent);
+              });
+            }, reduce ? 0 : k * 180);
+          });
+        }
+
+        function add() {
+          var e = spent[count % spent.length];
+          count++;
+          var it = { e: e, a: makeLi(e, online ? 'sending' : 'wait', true), b: null, flying: false };
+          put(listA, it.a);
+          items.push(it);
+          if (online) {
+            say(e[0] + ' is saved on your phone and being sent.');
+            send([it], function (n) { if (n) say(e[0] + ' was saved on your phone first, then sent. Both phones show it as synced.'); else say('The signal went off on the way. ' + e[0] + ' is saved on your phone and waiting to send.'); });
+          } else {
+            say(e[0] + ' is saved on your phone. Your friend’s phone does not have it yet. ' + plural(waiting().length) + ' waiting to send.');
+          }
+        }
+
+        function setSignal(on, quiet) {
+          online = on;
+          sigBtn.setAttribute('aria-pressed', String(on));
+          sigState.textContent = on ? 'On' : 'Off';
+          [phoneA, phoneB].forEach(function (p) {
+            p.classList.toggle('off', !on);
+            p.querySelector('.sig-word').textContent = on ? 'Signal' : 'No signal';
+          });
+          if (quiet) return;
+          if (!on) { say('No signal. Anything you add now is saved on your phone and waits to be sent.'); return; }
+          var list = waiting();
+          if (!list.length) { say('Signal is on. Anything you add is sent straight away.'); return; }
+          say('Signal is back. Sending ' + plural(list.length) + '…');
+          send(list, function (n) { if (n) say('Sent. ' + (n === 1 ? 'The expense is' : 'All ' + n + ' expenses are') + ' on both phones now, marked as synced.'); });
+        }
+
+        function reset() {
+          listA.innerHTML = '';
+          listB.innerHTML = '';
+          items = [];
+          count = 1;
+          var first = { e: spent[0], a: makeLi(spent[0], 'synced'), b: makeLi(spent[0], 'synced'), flying: false };
+          put(listA, first.a);
+          put(listB, first.b);
+          items.push(first);
+          setSignal(true, true);
+        }
+
+        sigBtn.addEventListener('click', function () { setSignal(!online); });
+        addBtn.addEventListener('click', add);
+        resetBtn.addEventListener('click', function () { reset(); say('Started again. Signal is on. Turn it off, then add an expense.'); });
+        reset();
+      })();
+    </script>
   </body>
 </html>
