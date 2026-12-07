@@ -974,35 +974,36 @@ test('a walk is recorded from Start to Stop and reaches the others', async ({ br
     await phoneA.setGeolocation({ latitude: 28.4162 + step * 0.0004, longitude: 83.8196 + step * 0.0004, accuracy: 8 });
     await a.waitForTimeout(700);
   }
-  // Six steps of about 59 m each.
-  await expect(panel).toContainText(/0\.[34] km/, { timeout: 10_000 });
+  // Six steps of about 59 m each, on top of the 10 km from Ghandruk that the plan says came before: Chhomrong is
+  // the end of today's walk, so the way there is filled in along the trail.
+  await expect(panel).toContainText(/10 km/, { timeout: 10_000 });
   await a.waitForTimeout(1500);
   await a.screenshot({ path: 'test-results/walk-recording.png' });
   // The panel can be made small, and the recording stays in view on every other screen.
   await panel.getByRole('button', { name: 'Make this smaller' }).click();
-  const small = a.getByRole('button', { name: /Recording your walk: 0\.[34] km/ });
+  const small = a.getByRole('button', { name: /Recording your walk: 10 km/ });
   await expect(small).toBeVisible();
   await a.screenshot({ path: 'test-results/walk-small.png' });
   await a.getByRole('link', { name: 'Plan' }).click();
-  await expect(a.getByRole('link', { name: /Recording your walk: 0\.[34] km.*Open the map/ })).toBeVisible();
+  await expect(a.getByRole('link', { name: /Recording your walk: 10 km.*Open the map/ })).toBeVisible();
   await a.screenshot({ path: 'test-results/walk-pill.png' });
   await a.getByRole('link', { name: /Recording your walk/ }).click();
   await a.locator('canvas').waitFor();
   await a.getByRole('button', { name: /Recording your walk: .*Show details/ }).click();
   await panel.getByRole('button', { name: 'Stop recording' }).click();
-  await expect(a.getByText(/Walk saved: 0\.[34] km/)).toBeVisible();
+  await expect(a.getByText(/Walk saved: 10 km/)).toBeVisible();
   await expect(a.getByRole('button', { name: 'Start recording my walk' })).toBeVisible();
 
   // It is in the list on A, and on B once synced.
   await a.getByRole('button', { name: 'Map tools' }).click();
   await a.getByRole('button', { name: 'Recorded walks' }).click();
-  await expect(a.getByRole('dialog')).toContainText(/You, .*0\.[34] km/);
+  await expect(a.getByRole('dialog')).toContainText(/You, .*10 km/);
   await b.goto('/map');
   await b.getByRole('button', { name: /Download the map/ }).click();
   await b.locator('canvas').waitFor({ timeout: 120_000 });
   await b.getByRole('button', { name: 'Map tools' }).click();
   await b.getByRole('button', { name: 'Recorded walks' }).click();
-  await expect(b.getByRole('dialog')).toContainText(/Asha, .*0\.[34] km/, { timeout: 20_000 });
+  await expect(b.getByRole('dialog')).toContainText(/Asha, .*10 km/, { timeout: 20_000 });
   await phoneA.close();
   await phoneB.close();
 });

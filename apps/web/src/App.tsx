@@ -36,6 +36,7 @@ import { NudgeInbox } from '@/features/group/NudgeInbox.tsx';
 import { OffRouteBar } from '@/features/map/OffRouteBar.tsx';
 import { useOffRouteWatch } from '@/features/map/offroute.ts';
 import { useDirections } from '@/features/map/directions.ts';
+import { useTrackContinuity } from '@/features/map/tracking.ts';
 import { DownloadPill } from '@/features/map/DownloadPill.tsx';
 import { resumeDownloadsFor } from '@/lib/downloads.ts';
 import { useDocCopies } from '@/lib/docCopies.ts';
@@ -153,6 +154,7 @@ function GroupServices() {
   // A wrong turn is noticed on any screen, not only the map.
   useOffRouteWatch();
   useDirections();
+  useTrackContinuity();
   return (
     <>
       <VoiceInbox />

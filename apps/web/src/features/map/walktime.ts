@@ -134,21 +134,42 @@ function endsOf(p: Snap): ('from' | 'to')[] {
 const atPlace = (p: Snap) => endsOf(p).length === 1;
 const flip = (s: Stretch): Stretch => ({ distance: s.distance, ascent: s.descent, descent: s.ascent });
 
-/**
- * The walk between any two points, along the mapped trails. Null when either of them is not on a mapped
- * trail (give or take `reachM` for the first, which is usually a phone's position).
- */
-export function trailBetween(from: { lat: number; lon: number }, to: { lat: number; lon: number }, reachM = SNAP_M): Walk | null {
+/** The part of a leg's line between two distances along it (as measured on the line), walked from the first to the second. */
+function cut(leg: Leg, d0: number, d1: number): [number, number, number][] {
+  const s = sumsOf(leg);
+  const lo = Math.min(d0, d1);
+  const hi = Math.max(d0, d1);
+  const at = (d: number): [number, number, number] => {
+    for (let i = 1; i < leg.line.length; i++) {
+      if (s.dist[i]! < d) continue;
+      const span = s.dist[i]! - s.dist[i - 1]!;
+      const t = span === 0 ? 0 : Math.max(0, d - s.dist[i - 1]!) / span;
+      const p = leg.line[i - 1]!;
+      const q = leg.line[i]!;
+      return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+    }
+    return leg.line[leg.line.length - 1]!;
+  };
+  const out = [at(lo), ...leg.line.filter((_, i) => s.dist[i]! > lo && s.dist[i]! < hi), at(hi)];
+  return d0 <= d1 ? out : out.reverse();
+}
+
+/** A walk with the line it follows: longitude, latitude and height at each point. */
+export interface TrailLine extends Walk {
+  points: [number, number, number][];
+}
+
+function bestWay(from: { lat: number; lon: number }, to: { lat: number; lon: number }, reachM: number, reachToM = SNAP_M): { walk: Walk; line: () => [number, number, number][] } | null {
   const a = snap(from, reachM);
-  const b = snap(to);
+  const b = snap(to, reachToM);
   if (!a || !b) return null;
-  const ways: Walk[] = [];
-  const offer = (stretches: Stretch[]) => ways.push(total(stretches));
+  const ways: { walk: Walk; line: () => [number, number, number][] }[] = [];
   if (a.leg === b.leg && !(atPlace(a) && atPlace(b))) {
     const s = sumsOf(a.leg);
     const along: Stretch = { distance: Math.abs(b.dist - a.dist) * s.fDist, ascent: Math.abs(b.up - a.up) * s.fUp, descent: Math.abs(b.down - a.down) * s.fDown };
-    offer([b.dist >= a.dist ? along : flip(along)]);
+    ways.push({ walk: total([b.dist >= a.dist ? along : flip(along)]), line: () => cut(a.leg, a.dist, b.dist) });
   }
+  const far = (leg: Leg, end: 'from' | 'to') => (end === 'to' ? sumsOf(leg).dist[leg.line.length - 1]! : 0);
   for (const endA of endsOf(a)) {
     for (const endB of endsOf(b)) {
       const placeA = a.leg[endA];
@@ -158,10 +179,41 @@ export function trailBetween(from: { lat: number; lon: number }, to: { lat: numb
       if (!between) continue;
       // Leaving a leg by one end only to come straight back along it is never the way.
       if (between.some((leg) => (!atPlace(a) && leg.from === a.leg.from && leg.to === a.leg.to) || (!atPlace(b) && leg.from === b.leg.from && leg.to === b.leg.to))) continue;
-      offer([toEnd(a, endA), ...between.map(asWalked), flip(toEnd(b, endB))]);
+      ways.push({
+        walk: total([toEnd(a, endA), ...between.map(asWalked), flip(toEnd(b, endB))]),
+        line: () => [...cut(a.leg, a.dist, far(a.leg, endA)), ...between.flatMap((leg) => (leg.reversed ? [...leg.line].reverse() : leg.line)), ...cut(b.leg, far(b.leg, endB), b.dist)],
+      });
     }
   }
-  return ways.reduce<Walk | null>((best, way) => (!best || way.minutes < best.minutes ? way : best), null);
+  return ways.reduce<(typeof ways)[number] | null>((best, way) => (!best || way.walk.minutes < best.walk.minutes ? way : best), null);
+}
+
+/**
+ * The walk between any two points, along the mapped trails. Null when either of them is not on a mapped
+ * trail (give or take `reachM` for the first, which is usually a phone's position).
+ */
+export function trailBetween(from: { lat: number; lon: number }, to: { lat: number; lon: number }, reachM = SNAP_M): Walk | null {
+  return bestWay(from, to, reachM)?.walk ?? null;
+}
+
+/**
+ * The same walk with its line, through a list of points in order. Null unless the first and the last are on
+ * mapped trails; a point in between that is not on one is passed over.
+ */
+export function trailLineThrough(through: { lat: number; lon: number }[], reachM = SNAP_M): TrailLine | null {
+  const on = through.filter((p, i) => i === 0 || i === through.length - 1 || snap(p) !== null);
+  if (on.length < 2) return null;
+  const out: TrailLine = { distance: 0, minutes: 0, ascent: 0, descent: 0, points: [] };
+  for (let i = 1; i < on.length; i++) {
+    const way = bestWay(on[i - 1]!, on[i]!, i === 1 ? reachM : SNAP_M, i === on.length - 1 ? reachM : SNAP_M);
+    if (!way) return null;
+    out.distance += way.walk.distance;
+    out.minutes += way.walk.minutes;
+    out.ascent += way.walk.ascent;
+    out.descent += way.walk.descent;
+    out.points.push(...way.line());
+  }
+  return out;
 }
 
 // ------------------------------------------------------------------ the phone's position, for any screen
