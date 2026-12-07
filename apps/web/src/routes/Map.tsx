@@ -31,6 +31,7 @@ import { nameOf } from '@/lib/position.ts';
 import { OtherApps } from '@/ui/OtherApps.tsx';
 import { metres, stopTitle, useItinerary } from '@/features/itinerary/data.ts';
 import { StopTitle } from '@/features/itinerary/StopCard.tsx';
+import { WalkProgress } from '@/features/itinerary/WalkProgress.tsx';
 import { arrivalFor, clockIn, trailBetween, walkOf, walkTime } from '@/features/map/walktime.ts';
 import { directionsOn, directionsVoice, guidance, primeVoice, sayAgain, setDirectionsOn, setDirectionsVoice } from '@/features/map/directions.ts';
 import { db } from '@/lib/db.ts';
@@ -847,6 +848,7 @@ export function MapScreen() {
                       {guide.toGo.name}: {km(guide.toGo.distanceM)} to go{guide.toGo.minutes !== null && `, about ${walkTime(guide.toGo.minutes)}`}
                     </p>
                   )}
+                  <WalkProgress now={clock} compact />
                 </>
               ) : (
                 <>
@@ -1117,6 +1119,7 @@ export function MapScreen() {
                     {left.arrival && <>. There by about {clockIn(left.arrival.at, trek.zone)}; {left.arrival.spare < 0 ? `the valley is dark from about ${clockIn(left.arrival.dusk, trek.zone)}` : `light until about ${clockIn(left.arrival.dusk, trek.zone)}`}</>}.
                   </p>
                 )}
+                {day === today && <WalkProgress now={clock} compact />}
                 {me && (
                   <p className="tnum text-sm text-ink-soft">
                     You are {me.altitude != null ? `at about ${metres(me.altitude)}` : 'on the map'}, give or take {Math.round(me.accuracy)} m.

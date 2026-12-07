@@ -1589,6 +1589,12 @@ test('how long the walk takes: on the home screen against the daylight, from whe
   await expect(walk).toContainText('10 km on the trail, about 6 h of walking');
   await expect(walk).toContainText(/Leaving now, you are there by about 3:0[05] PM\./);
   await expect(walk).toContainText(/The valley keeps its light until about 4:2\d PM: 1 h \d+ min to spare\./);
+  // Progress: with no position there is no bar for today yet, but the whole trek is counted by its days.
+  const progress = b.getByRole('group', { name: 'Progress' });
+  await expect(progress).toContainText("Today's progress shows once this phone has been located on the trail.");
+  await expect(progress.getByRole('progressbar', { name: 'The whole trek' })).toHaveAttribute('aria-valuenow', '0');
+  await expect(progress).toContainText(/0\.0 km done, \d+ km to go, about \d+ h( \d+ min)? of walking/);
+  await expect(progress).toContainText(/Walking day 1 of \d+ in the plan\./);
   await b.screenshot({ path: 'test-results/walk-time-home.png', fullPage: true });
 
   // Setting off after lunch would end in the dark, and the screen says so.
@@ -1608,6 +1614,12 @@ test('how long the walk takes: on the home screen against the daylight, from whe
   const a = await join_(phone, invite, 'Asha');
   const mine = a.getByRole('group', { name: 'Walking time' });
   await expect(mine).toContainText(/From where you are: 1\.4 km to go, about 1 h 10 min\. There by about 10:1[05] AM\./, { timeout: 20_000 });
+  // And its progress along today's walk: 1.4 km of the 10 km are left.
+  const mineSoFar = a.getByRole('group', { name: 'Progress' });
+  await expect(mineSoFar.getByRole('progressbar', { name: "Today's walk" })).toHaveAttribute('aria-valuenow', '86');
+  await expect(mineSoFar).toContainText('8.6 km done, 1.4 km to go, about 1 h 10 min of walking');
+  await expect(mineSoFar).toContainText(/[\d,]+ m climbed, [\d,]+ m still to climb/);
+  await expect(mineSoFar.getByRole('progressbar', { name: 'The whole trek' })).not.toHaveAttribute('aria-valuenow', '0');
   await a.screenshot({ path: 'test-results/walk-time-on-trail.png', fullPage: true });
 
   await a.goto('/map');
@@ -1617,6 +1629,7 @@ test('how long the walk takes: on the home screen against the daylight, from whe
   if (await locate.isVisible()) await locate.click();
   await expect(a.getByText(/10 km on the trail, about .* up and .* down: about 6 h of walking/)).toBeVisible();
   await expect(a.getByText(/From you: 1\.4 km to go, about 1 h 10 min\. There by about 10:[12]\d AM; light until about 4:2\d PM\./)).toBeVisible({ timeout: 20_000 });
+  await expect(a.getByRole('group', { name: 'Progress' })).toContainText(/Today.*86%, 1\.4 km left.*Trek.*\d+%, \d+ km left/);
   await a.screenshot({ path: 'test-results/walk-time-map.png' });
 
   // Any place on the trails: how far on foot, and how long.
