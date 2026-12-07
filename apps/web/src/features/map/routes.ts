@@ -55,9 +55,11 @@ function trailThrough(ids: string[]): { line: [number, number][]; distanceM: num
 }
 
 const BUILT_IN: { id: string; name: string; detail: string; via: string[] }[] = [
+  { id: 'up-jhinu', name: 'Jhinu Danda to Base Camp', detail: 'The usual way up: Chhomrong, Bamboo, Deurali', via: ['jhinu-danda', 'chhomrong', 'bamboo', 'deurali', 'mbc', 'abc'] },
   { id: 'up-ghandruk', name: 'Ghandruk to Base Camp', detail: 'Up through Chhomrong, Bamboo and Deurali', via: ['ghandruk', 'chhomrong', 'abc'] },
   { id: 'up-siwai', name: 'Siwai to Base Camp', detail: 'Up past Jhinu Danda and its hot springs', via: ['siwai', 'jhinu-danda', 'chhomrong', 'abc'] },
   { id: 'up-kande', name: 'Kande to Base Camp', detail: 'The longer way, by Pothana and Landruk', via: ['kande', 'landruk', 'jhinu-danda', 'chhomrong', 'abc'] },
+  { id: 'down-jhinu', name: 'Base Camp down to Jhinu Danda', detail: 'The same trail back, to the hot springs', via: ['abc', 'mbc', 'deurali', 'bamboo', 'chhomrong', 'jhinu-danda'] },
   { id: 'down-siwai', name: 'Base Camp down to Siwai', detail: 'By Jhinu Danda, to the jeep road', via: ['abc', 'chhomrong', 'jhinu-danda', 'siwai'] },
   { id: 'down-ghandruk', name: 'Base Camp down to Ghandruk', detail: 'By Jhinu Danda, to the jeeps at Ghandruk', via: ['abc', 'chhomrong', 'jhinu-danda', 'ghandruk'] },
   { id: 'down-kande', name: 'Base Camp down to Kande', detail: 'By Landruk, Tolka and Australian Camp', via: ['abc', 'chhomrong', 'jhinu-danda', 'landruk', 'kande'] },

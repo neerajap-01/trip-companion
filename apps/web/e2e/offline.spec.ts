@@ -1033,6 +1033,14 @@ test('routes: nothing is chosen at first; anyone picks one for the group; files 
   await expect(sheet.getByText("The group's route")).toHaveCount(0);
   await expect(sheet.getByRole('button', { name: 'Use Ghandruk to Base Camp for the group' })).toBeVisible();
   await expect(sheet.getByRole('button', { name: 'Use Base Camp down to Siwai for the group' })).toBeVisible();
+  // Jhinu Danda, where the jeeps now stop, has its own way up and the same trail back.
+  await expect(sheet.getByRole('listitem').filter({ hasText: 'Jhinu Danda to Base Camp' })).toContainText('24 km');
+  await expect(sheet.getByRole('button', { name: 'Use Base Camp down to Jhinu Danda for the group' })).toBeVisible();
+  await sheet.getByRole('button', { name: /^Jhinu Danda to Base Camp/ }).click();
+  await expect(a.getByRole('region', { name: 'Route on show' })).toContainText('Jhinu Danda to Base Camp');
+  await a.waitForTimeout(1500);
+  await a.screenshot({ path: 'test-results/route-jhinu.png' });
+  sheet = await openRoutes(a);
 
   // Looking at one first, then choosing it from the map.
   await sheet.getByRole('button', { name: /^Siwai to Base Camp/ }).click();
