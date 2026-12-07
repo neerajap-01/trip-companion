@@ -3,7 +3,7 @@ import { PersonButton } from '@/features/group/PersonButton.tsx';
 import { describeDate } from '@trek/core';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Flag, Moon, Check, ChevronDown, ChevronUp, Download, Ellipsis, FileUp, Footprints, Link2, Play, Radio, Square, Trash2, Layers, LocateFixed, Volume2, VolumeX, MapPinPlus, Maximize2, MessageSquare, Minimize2, Minus, Mountain, Plus, Route, Search, UserRound, Users, X } from 'lucide-react';
+import { Flag, Moon, Check, ChevronDown, ChevronUp, Download, Ellipsis, FileUp, Footprints, Link2, Play, Radio, Square, Trash2, Layers, LocateFixed, Volume2, VolumeX, MapPinPlus, Maximize2, MessageSquare, Milestone, Minimize2, Minus, Mountain, Plus, Route, Search, UserRound, Users, X } from 'lucide-react';
 import { pocketMode } from '@/features/Pocket.tsx';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { km, pathBetween, pathStats, PLACE_BY_ID, haversine, type PathLeg } from '@/features/map/geo.ts';
@@ -32,6 +32,7 @@ import { OtherApps } from '@/ui/OtherApps.tsx';
 import { metres, stopTitle, useItinerary } from '@/features/itinerary/data.ts';
 import { StopTitle } from '@/features/itinerary/StopCard.tsx';
 import { arrivalFor, clockIn, trailBetween, walkOf, walkTime } from '@/features/map/walktime.ts';
+import { directionsOn, directionsVoice, guidance, primeVoice, sayAgain, setDirectionsOn, setDirectionsVoice } from '@/features/map/directions.ts';
 import { db } from '@/lib/db.ts';
 import { deletePack, downloadPack, EXTRA_PACKS, MAP_PACK, openPack, type PackProgress } from '@/lib/mapPack.ts';
 import { setPref } from '@/lib/prefs.ts';
@@ -426,6 +427,10 @@ export function MapScreen() {
   const off = useSyncExternalStore(offRoute.subscribe, offRoute.get);
   const muted = useSyncExternalStore(soundMuted.subscribe, soundMuted.get);
   const wantWayBack = useSyncExternalStore(showWayBack.subscribe, showWayBack.get);
+  // Directions along the route: switched on and off from the menu, shown as a card, spoken if wanted.
+  const dirOn = useSyncExternalStore(directionsOn.subscribe, directionsOn.get);
+  const dirVoice = useSyncExternalStore(directionsVoice.subscribe, directionsVoice.get);
+  const guide = useSyncExternalStore(guidance.subscribe, guidance.get);
   const isOff = !!off;
   useEffect(() => {
     if (!wantWayBack || !pack) return;
@@ -506,9 +511,14 @@ export function MapScreen() {
       },
       (err) => {
         setLocating(false);
-        if (watch.current !== null) navigator.geolocation.clearWatch(watch.current);
-        watch.current = null;
-        setLocError(insecureAddress() ? `Your location is unavailable here. ${INSECURE_REASON}` : err.code === err.PERMISSION_DENIED ? `Location is switched off for this app. Allow it in the ${DEVICE} settings, then tap the target button again.` : 'No GPS fix yet. It can take a minute outdoors, longer between walls. Tap the target button to try again.');
+        // Only a refusal ends it. A fix that is slow or lost for a moment (a gorge, thick forest) is waited for:
+        // the phone keeps looking, and the dot moves again as soon as it has one.
+        const refused = insecureAddress() || err.code === err.PERMISSION_DENIED;
+        if (refused) {
+          if (watch.current !== null) navigator.geolocation.clearWatch(watch.current);
+          watch.current = null;
+        }
+        setLocError(insecureAddress() ? `Your location is unavailable here. ${INSECURE_REASON}` : err.code === err.PERMISSION_DENIED ? `Location is switched off for this app. Allow it in the ${DEVICE} settings, then tap the target button again.` : 'No GPS fix yet. It can take a minute outdoors, longer between walls. Still looking.');
       },
       { enableHighAccuracy: true, maximumAge: 10_000, timeout: 60_000 },
     );
@@ -546,6 +556,8 @@ export function MapScreen() {
     setLocError('');
     if (!navigator.geolocation) return setLocError(`This ${DEVICE} does not share its location with the browser.`);
     if (watch.current !== null && me) return send('me');
+    // Already looking, with nothing found yet: keep looking, and go to the position when it comes.
+    if (watch.current !== null) return void ((centredOnce.current = false), setLocating(true));
     startWatching(true);
   }
 
@@ -606,7 +618,10 @@ export function MapScreen() {
   const main = itinerary?.byDate.get(day)?.find((s) => s.kind === 'trek') ?? itinerary?.byDate.get(day)?.[0];
   const { weekday, day: dayNo, month } = describeDate(day);
   const away = pin && me ? haversine(me, pin) : null;
-  const showCard = !!pin || (cardShown && !fullscreen);
+  // The directions take the place of the day's card: one card about the walk is enough.
+  const dirCard = dirOn && !!guide && !off && !picking && !preview && !toolsOpen;
+  // The day's card also steps aside while the menu is open, so that the menu fits a short phone.
+  const showCard = !!pin || (cardShown && !fullscreen && !dirCard && !toolsOpen);
   const poiAway = poi && me ? haversine(me, poi) : null;
   // By the trail when both ends are on a mapped one, else as the crow flies.
   const fromYou = (straightM: number) => (onFoot && onFoot.distance >= 100 ? `${km(onFoot.distance)} from you on the trail, about ${walkTime(onFoot.minutes)} of walking` : `${km(straightM)} from you in a straight line`);
@@ -685,7 +700,7 @@ export function MapScreen() {
 
       <div className={cx('pointer-events-none absolute inset-x-0 bottom-0 z-10 px-3', fullscreen ? 'pb-[max(12px,var(--safe-bottom))]' : 'pb-3')}>
         {!picking && (
-          <div className={cx('flex items-end justify-end gap-2', (!noCard || (off && !toolsOpen)) && 'mb-2')}>
+          <div className={cx('flex items-end justify-end gap-2', (!noCard || (off && !toolsOpen) || dirCard) && 'mb-2')}>
             {/* Left of the buttons, on the same bottom line, so nothing sits underneath pushing them up. */}
             {!toolsOpen && (
               <div className="mr-auto flex flex-col items-start gap-2">
@@ -707,7 +722,7 @@ export function MapScreen() {
             )}
             {toolsOpen && (
               // Rows sit close together so that the whole list fits a phone screen above the day's card.
-              <ul className="pointer-events-auto flex flex-col gap-0.5 rounded-lg border-2 border-ink bg-paper p-1">
+              <ul className="pointer-events-auto flex max-h-[calc(100dvh-13rem)] flex-col gap-0.5 overflow-y-auto overscroll-contain rounded-lg border-2 border-ink bg-paper p-1">
                 {[
                   { icon: Users, label: 'People', run: () => setPeopleOpen(true) },
                   { icon: Search, label: 'Find a place', run: () => setSearchOpen(true) },
@@ -725,6 +740,22 @@ export function MapScreen() {
                   { icon: Mountain, label: tilted ? 'Flat view' : extraMaps.terrain ? '3D terrain view' : 'Tilted 3D view', run: () => send(tilted ? 'flat' : 'tilt') },
                   { icon: fullscreen ? Minimize2 : Maximize2, label: fullscreen ? 'Leave full screen' : 'Full screen', run: () => mapFullscreen.set(!fullscreen) },
                   // The same switch as in Settings, within reach while walking.
+                  // A saved copy has no walk to follow.
+                  ...(readOnly
+                    ? []
+                    : [
+                        {
+                          icon: Milestone,
+                          label: dirOn ? 'Turn directions off' : 'Turn directions on',
+                          run: () => {
+                            setDirectionsOn(!dirOn);
+                            if (dirOn) return toast('Directions off');
+                            // Said from this tap, because a phone only lets a page speak once a tap has started it.
+                            primeVoice('Directions on.');
+                            if (watch.current === null && navigator.geolocation) startWatching(false);
+                          },
+                        },
+                      ]),
                   { icon: muted ? Volume2 : VolumeX, label: muted ? 'Turn sounds on' : 'Mute sounds', run: () => (setSoundMuted(!muted), toast(muted ? 'Sounds are on' : 'Sounds muted. A call for help is still heard.')) },
                 ].map(({ icon: Icon, label, run }) => (
                   <li key={label}>
@@ -774,6 +805,48 @@ export function MapScreen() {
               <Button onClick={() => (setSteering(false), fitLine(off.wayBack))}>Show the way back</Button>
               {!off.quiet && <Button onClick={() => (quietOffRoute(), toast('No more warnings until you are back on the route'))}>Stop warning me</Button>}
             </div>
+          </div>
+        )}
+        {dirCard && guide && (
+          <div className="pointer-events-auto mb-2 flex items-start gap-1 rounded-lg border-2 border-ink bg-paper py-2 pl-3" role="region" aria-label="Directions">
+            <div className="min-w-0 flex-1 py-1">
+              <p className="truncate text-sm text-ink-soft">Directions{guide.name && `: ${guide.name}`}</p>
+              {guide.state === 'on' ? (
+                <>
+                  <p className="display text-lg leading-tight">{guide.next ? `${guide.next.inM > 30 ? `In ${roughly(guide.next.inM)}: ` : ''}${guide.next.title}` : 'Nothing more on this route'}</p>
+                  {guide.next?.detail && <p className="tnum text-sm">{guide.next.detail}</p>}
+                  {guide.now && <p className="tnum mt-0.5 text-sm font-semibold">{guide.now}</p>}
+                  {guide.then && (
+                    <p className="tnum mt-0.5 text-sm text-ink-soft">
+                      Then, in {roughly(guide.then.inM)}: {guide.then.title}
+                    </p>
+                  )}
+                </>
+              ) : (
+                <>
+                  <p className="display text-lg leading-tight">{guide.state === 'waiting' ? 'Finding your position…' : guide.state === 'away' ? 'You are not on the route' : 'No route to follow yet'}</p>
+                  <p className="text-sm">{guide.state === 'waiting' ? 'Directions start as soon as the GPS knows where you are.' : guide.state === 'away' ? 'Directions start once you are on it.' : "Choose the group's route (three dots, then Routes), or add today's walk to the plan."}</p>
+                </>
+              )}
+            </div>
+            <button
+              type="button"
+              aria-pressed={dirVoice && !muted}
+              aria-label={dirVoice && !muted ? 'Turn the voice off' : 'Turn the voice on'}
+              className="inline-flex size-12 shrink-0 items-center justify-center text-ink active:text-ink-soft"
+              onClick={() => {
+                if (muted) return toast("The app's sounds are muted. Turn sounds on in the three-dots menu first.");
+                setDirectionsVoice(!dirVoice);
+                if (dirVoice) return toast('Directions are shown, not spoken');
+                toast('Directions are spoken');
+                sayAgain();
+              }}
+            >
+              {dirVoice && !muted ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
+            </button>
+            <button type="button" onClick={() => (setDirectionsOn(false), toast('Directions off'))} className="inline-flex size-12 shrink-0 items-center justify-center text-ink-soft active:text-ink" aria-label="Turn directions off">
+              <X className="size-5" aria-hidden />
+            </button>
           </div>
         )}
         {picking ? (

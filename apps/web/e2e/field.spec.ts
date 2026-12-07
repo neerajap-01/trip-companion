@@ -4,7 +4,7 @@
  */
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import gifenc from 'gifenc';
@@ -1626,5 +1626,95 @@ test('how long the walk takes: on the home screen against the daylight, from whe
   await a.getByRole('dialog').getByRole('button', { name: /^Bamboo/ }).first().click();
   await expect(a.getByText(/6\.3 km from you on the trail, about 3 h 30 min of walking/)).toBeVisible();
   await a.screenshot({ path: 'test-results/walk-time-place.png' });
+  await phone.close();
+});
+
+test('directions on the trail: switched on from the map menu, they show what comes next, say it shortly before, turn round with the walker, and can be silenced or switched off', async ({ browser }) => {
+  const invite = freshTrip();
+  // The trail from Chhomrong to Lower Sinuwa, as the app has it.
+  const legs = JSON.parse(readFileSync(join(ROOT, 'apps/web/src/data/route.json'), 'utf8')) as { from: string; to: string; line: [number, number, number][] }[];
+  const trail = legs.find((l) => l.from === 'chhomrong' && l.to === 'lower-sinuwa')!.line;
+  /** The point of that trail about `m` metres before Lower Sinuwa. */
+  const before = (m: number) => {
+    let walked = 0;
+    for (let i = trail.length - 1; i > 0; i--) {
+      walked += Math.hypot((trail[i]![0] - trail[i - 1]![0]) * 97_900, (trail[i]![1] - trail[i - 1]![1]) * 110_540);
+      if (walked >= m) return { latitude: trail[i - 1]![1], longitude: trail[i - 1]![0], accuracy: 8 };
+    }
+    return { latitude: trail[0]![1], longitude: trail[0]![0], accuracy: 8 };
+  };
+  // 1.4 km past Chhomrong, near the bottom of the way down to the river.
+  const phone = await browser.newContext({ permissions: ['geolocation'], geolocation: { latitude: 28.42618, longitude: 83.82264, accuracy: 8 } });
+  // A test cannot listen, so what the app asks the phone's voice to say is written down instead.
+  await phone.addInitScript(() => {
+    const w = window as unknown as { __said: string[] };
+    w.__said = [];
+    SpeechSynthesis.prototype.speak = function (words: SpeechSynthesisUtterance) {
+      w.__said.push(words.text);
+    };
+  });
+  const a = await join_(phone, invite, 'Asha');
+  const said = () => a.evaluate(() => (window as unknown as { __said: string[] }).__said);
+
+  await a.goto('/map');
+  await a.getByRole('button', { name: /Download the map/ }).click();
+  await a.locator('canvas').waitFor({ timeout: 120_000 });
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.getByRole('button', { name: 'Routes', exact: true }).click();
+  await a.getByRole('dialog').getByRole('button', { name: 'Use Jhinu Danda to Base Camp for the group' }).click();
+  await a.keyboard.press('Escape');
+
+  // Off until asked for. Switched on from the three dots, where the whole menu still fits the screen.
+  const card = a.getByRole('region', { name: 'Directions' });
+  await expect(card).toHaveCount(0);
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.screenshot({ path: 'test-results/directions-menu.png' });
+  await a.getByRole('button', { name: 'Turn directions on' }).click();
+  await expect(card).toContainText('Jhinu Danda to Base Camp');
+  // The climb out of the river is about 100 m ahead, so it is said straight away, after the hello.
+  await expect(card).toContainText(/In \d+ m: Climb of 630 m/, { timeout: 20_000 });
+  await expect(card).toContainText('Over 4.8 km, about 2 h 45 min');
+  await expect(card).toContainText(/Then, in 1\.\d km: Lower Sinuwa/);
+  await expect.poll(said).toEqual(['Directions on.', expect.stringMatching(/^Following Jhinu Danda to Base Camp\. In about 100 metres: The trail climbs 630 metres over 4\.8 kilometres\. About 2 hours 45 minutes\.$/)]);
+  await a.screenshot({ path: 'test-results/directions-card.png' });
+
+  // Coming up to the village: it is named once, and the card says how much of the climb is left.
+  await phone.setGeolocation(before(80));
+  await expect.poll(said, { timeout: 20_000 }).toHaveLength(3);
+  expect((await said())[2]).toMatch(/^In about 100 metres: Lower Sinuwa\.$/);
+  await expect(card).toContainText(/Lower Sinuwa/);
+  await expect(card).toContainText(/Climbing: [\d,]+ m more up, over \d\.\d km/);
+  await phone.setGeolocation(before(60));
+  await a.waitForTimeout(1500);
+  expect(await said()).toHaveLength(3);
+  await a.screenshot({ path: 'test-results/directions-climbing.png' });
+
+  // The voice has its own switch on the card. Turning back, the directions turn round too, in silence.
+  await card.getByRole('button', { name: 'Turn the voice off' }).click();
+  await phone.setGeolocation(before(500));
+  await expect(card).toContainText('Jhinu Danda to Base Camp, the other way', { timeout: 20_000 });
+  await expect(card).toContainText(/Descent of|Climb of|Chhomrong/);
+  expect(await said()).toHaveLength(3);
+  // Switched back on, it says where things stand.
+  await card.getByRole('button', { name: 'Turn the voice on' }).click();
+  await expect.poll(said).toHaveLength(4);
+
+  // The app's Mute silences the voice as well, and the card says why its button does nothing.
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.getByRole('button', { name: 'Mute sounds' }).click();
+  await expect(card.getByRole('button', { name: 'Turn the voice on' })).toBeVisible();
+  await card.getByRole('button', { name: 'Turn the voice on' }).click();
+  await expect(a.getByText("The app's sounds are muted. Turn sounds on in the three-dots menu first.")).toBeVisible();
+
+  // Off again from the card; the same switch is in Settings.
+  await card.getByRole('button', { name: 'Turn directions off' }).click();
+  await expect(card).toHaveCount(0);
+  await a.goto('/settings');
+  const inSettings = a.getByRole('switch', { name: /Directions on the trail/ });
+  await expect(inSettings).not.toBeChecked();
+  await expect(a.getByRole('switch', { name: /Speak the directions/ })).toHaveCount(0);
+  await inSettings.click();
+  await expect(a.getByRole('switch', { name: /Speak the directions/ })).toBeChecked();
+  await a.screenshot({ path: 'test-results/directions-settings.png', fullPage: true });
   await phone.close();
 });
