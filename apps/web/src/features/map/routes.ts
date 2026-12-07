@@ -11,7 +11,7 @@ import { useMemo } from 'react';
 import { createStore } from '@/lib/prefs.ts';
 import { commit } from '@/lib/store.ts';
 import { useEntities, useTrip } from '@/lib/trip.tsx';
-import { haversine, pathBetween, PLACE_BY_ID } from './geo.ts';
+import { haversine, pathBetween, PLACE_BY_ID, type PathLeg } from './geo.ts';
 import { PLACES } from './places.ts';
 
 export interface RouteOption {
@@ -22,6 +22,8 @@ export interface RouteOption {
   line: [number, number][];
   stops: RouteStop[];
   distanceM: number;
+  /** For a built-in route: the mapped trails it is made of, which carry heights and junctions. */
+  legs?: PathLeg[];
 }
 
 /** A route read from a file or link, shown on the map for a yes or no before it is added. */
@@ -39,19 +41,21 @@ export const routePreview = createStore<RouteDraft | null>(null);
 export const lineLength = (line: [number, number][]) => line.reduce((sum, p, i) => (i === 0 ? 0 : sum + haversine({ lat: line[i - 1]![1], lon: line[i - 1]![0] }, { lat: p[1], lon: p[0] })), 0);
 
 /** The mapped trail through a list of places, in order. Null if two of them are not joined by a mapped trail. */
-function trailThrough(ids: string[]): { line: [number, number][]; distanceM: number } | null {
+function trailThrough(ids: string[]): { line: [number, number][]; distanceM: number; legs: PathLeg[] } | null {
   const line: [number, number][] = [];
+  const legs: PathLeg[] = [];
   let distanceM = 0;
   for (let i = 1; i < ids.length; i++) {
     const path = pathBetween(ids[i - 1]!, ids[i]!);
     if (!path) return null;
     for (const leg of path) {
+      legs.push(leg);
       const points = leg.reversed ? [...leg.line].reverse() : leg.line;
       for (const [lon, lat] of points) line.push([lon, lat]);
       distanceM += leg.distance;
     }
   }
-  return { line, distanceM };
+  return { line, distanceM, legs };
 }
 
 const BUILT_IN: { id: string; name: string; detail: string; via: string[] }[] = [
@@ -68,7 +72,7 @@ export const BUILT_IN_ROUTES: RouteOption[] = BUILT_IN.flatMap((r) => {
   const trail = trailThrough(r.via);
   if (!trail) return [];
   const stops = r.via.map((id) => PLACE_BY_ID.get(id)!).map((p) => ({ name: p.name, lat: p.lat, lon: p.lon }));
-  return [{ id: `builtin:${r.id}`, name: r.name, detail: r.detail, kind: 'builtin' as const, line: trail.line, stops, distanceM: trail.distanceM }];
+  return [{ id: `builtin:${r.id}`, name: r.name, detail: r.detail, kind: 'builtin' as const, line: trail.line, stops, distanceM: trail.distanceM, legs: trail.legs }];
 });
 
 /** Every route on offer, and which one the group has chosen. */
