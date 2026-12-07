@@ -31,6 +31,7 @@ import { nameOf } from '@/lib/position.ts';
 import { OtherApps } from '@/ui/OtherApps.tsx';
 import { metres, stopTitle, useItinerary } from '@/features/itinerary/data.ts';
 import { StopTitle } from '@/features/itinerary/StopCard.tsx';
+import { arrivalFor, clockIn, trailBetween, walkOf, walkTime } from '@/features/map/walktime.ts';
 import { db } from '@/lib/db.ts';
 import { deletePack, downloadPack, EXTRA_PACKS, MAP_PACK, openPack, type PackProgress } from '@/lib/mapPack.ts';
 import { setPref } from '@/lib/prefs.ts';
@@ -549,7 +550,7 @@ export function MapScreen() {
   }
 
   // One pin per place the plan stops at. Tonight's is filled.
-  const { pins, pinStops, walk } = useMemo(() => {
+  const { pins, pinStops, walk, trek } = useMemo(() => {
     const byPlace = new Map<string, Pin>();
     const pinStops = new Map<string, string[]>();
     const tonight = itinerary?.byDate.get(day)?.findLast((s) => s.overnight);
@@ -567,8 +568,15 @@ export function MapScreen() {
     }
     const trek = itinerary?.byDate.get(day)?.find((s) => s.kind === 'trek' && s.fromPlace && s.toPlace);
     const walk: PathLeg[] = (trek && pathBetween(trek.fromPlace, trek.toPlace)) || [];
-    return { pins: [...byPlace.values()], pinStops, walk };
+    return { pins: [...byPlace.values()], pinStops, walk, trek: walk.length ? trek : undefined };
   }, [itinerary, day]);
+
+  // Walking times: what is left of today's walk from where the phone is, and the way on foot to whatever is tapped.
+  const meKey = me ? `${me.lat.toFixed(4)},${me.lon.toFixed(4)}` : '';
+  const walkEnd = trek && day === today ? PLACE_BY_ID.get(trek.toPlace) : undefined;
+  const toGo = useMemo(() => (me && walkEnd ? trailBetween(me, walkEnd, 120 + me.accuracy) : null), [meKey, walkEnd]); // eslint-disable-line react-hooks/exhaustive-deps
+  const tapped = pins.find((p) => p.id === selected) ?? poi;
+  const onFoot = useMemo(() => (me && tapped ? trailBetween(me, tapped, 120 + me.accuracy) : null), [meKey, tapped?.lat, tapped?.lon]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const wantMeet = useSyncExternalStore(showMeet.subscribe, showMeet.get);
   useEffect(() => {
@@ -600,6 +608,10 @@ export function MapScreen() {
   const away = pin && me ? haversine(me, pin) : null;
   const showCard = !!pin || (cardShown && !fullscreen);
   const poiAway = poi && me ? haversine(me, poi) : null;
+  // By the trail when both ends are on a mapped one, else as the crow flies.
+  const fromYou = (straightM: number) => (onFoot && onFoot.distance >= 100 ? `${km(onFoot.distance)} from you on the trail, about ${walkTime(onFoot.minutes)} of walking` : `${km(straightM)} from you in a straight line`);
+  const wholeWalk = walk.length ? walkOf(walk) : null;
+  const left = toGo && toGo.distance >= 150 && trek && walkEnd ? { ...toGo, arrival: arrivalFor(clock, toGo.minutes, trek.date, trek.zone, walkEnd.lat, walkEnd.lon) } : null;
   const selectedPerson = person ? members.find((m) => m.id === person) : undefined;
   const personAt = person ? group?.presence.get(person) : undefined;
   // True when no card is shown along the bottom, so the buttons can sit right down at the bottom edge.
@@ -974,7 +986,7 @@ export function MapScreen() {
               <p className="display truncate text-lg">{poi.name || POI_LABEL[poi.kind] || 'Place'}</p>
               <p className="text-sm">
                 {poi.name && <span>{POI_LABEL[poi.kind] ?? 'Place'}</span>}
-                {poiAway !== null && <span className="text-ink-soft">{poi.name ? ', ' : ''}{km(poiAway)} from you in a straight line</span>}
+                {poiAway !== null && <span className="text-ink-soft">{poi.name ? ', ' : ''}{fromYou(poiAway)}</span>}
               </p>
               {!readOnly && (
                 <Button className="mt-2" onClick={() => addStopAt({ lat: poi.lat, lon: poi.lon, name: poi.name || POI_LABEL[poi.kind], kind: poi.kind })}>
@@ -993,7 +1005,7 @@ export function MapScreen() {
                 <p className="display truncate text-lg">{pin.title}</p>
                 <p className="tnum text-sm">
                   {isNumberLabel(pin.label) && <span className="font-semibold">{pin.label} m</span>}
-                  {away !== null && <span className="text-ink-soft">{isNumberLabel(pin.label) && ', '}{km(away)} from you in a straight line</span>}
+                  {away !== null && <span className="text-ink-soft">{isNumberLabel(pin.label) && ', '}{fromYou(away)}</span>}
                 </p>
                 <ul className="mt-1 text-sm text-ink-soft">
                   {stops.slice(0, 3).map((s) => {
@@ -1015,6 +1027,13 @@ export function MapScreen() {
                 {stats && (
                   <p className="tnum text-sm">
                     <span className="font-semibold">{km(stats.distance)}</span> on the trail, about <span className="font-semibold">{metres(Math.round(stats.ascent / 10) * 10)}</span> up and {metres(Math.round(stats.descent / 10) * 10)} down
+                    {wholeWalk && <>: about <span className="font-semibold">{walkTime(wholeWalk.minutes)}</span> of walking</>}
+                  </p>
+                )}
+                {left && trek && (
+                  <p className={cx('tnum text-sm', left.arrival && left.arrival.spare < 0 && 'font-semibold text-danger')}>
+                    From you: <span className="font-semibold">{km(left.distance)}</span> to go, about <span className="font-semibold">{walkTime(left.minutes)}</span>
+                    {left.arrival && <>. There by about {clockIn(left.arrival.at, trek.zone)}; {left.arrival.spare < 0 ? `the valley is dark from about ${clockIn(left.arrival.dusk, trek.zone)}` : `light until about ${clockIn(left.arrival.dusk, trek.zone)}`}</>}.
                   </p>
                 )}
                 {me && (

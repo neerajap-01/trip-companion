@@ -8,6 +8,7 @@ import { openEditor } from '@/features/editors.ts';
 import { assess, LEVEL_LABEL, LEVEL_TONE, useHealth } from '@/features/health/data.ts';
 import { metres, useItinerary } from '@/features/itinerary/data.ts';
 import { SunArc } from '@/features/itinerary/SunArc.tsx';
+import { WalkEstimate } from '@/features/itinerary/WalkEstimate.tsx';
 import { useWeather } from '@/lib/weather.ts';
 import { StopCard, StopTitle, stopWarnings, TaskCheck, timeRange } from '@/features/itinerary/StopCard.tsx';
 import { useMoney } from '@/features/money/data.ts';
@@ -177,6 +178,7 @@ export function Today() {
               {metres(previousNight.ele)} <span aria-label={main.ele >= previousNight.ele ? 'up to' : 'down to'}>{main.ele >= previousNight.ele ? '↗' : '↘'}</span> {metres(main.ele)}
             </p>
           )}
+          {walking && main.fromPlace && main.toPlace && <WalkEstimate stop={main} now={now} live={phase === 'during' && main.date === today} />}
           {main.notes && <p className="mt-3 whitespace-pre-line text-sm text-ink-soft">{main.notes}</p>}
           <div className="mt-3 space-y-2">
             {groups.map((g) => (

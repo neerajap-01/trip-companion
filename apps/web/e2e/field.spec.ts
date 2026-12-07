@@ -1579,3 +1579,52 @@ test('a wrong turn: leaving the route is said once on any screen, the map shows 
   await a.screenshot({ path: 'test-results/off-route-settings.png', fullPage: true });
   await phone.close();
 });
+
+test('how long the walk takes: on the home screen against the daylight, from where the phone is once it is on the trail, and on the map to any place', async ({ browser }) => {
+  const invite = freshTrip();
+  // A phone that shares no position: the estimate is for the whole of the planned walk.
+  const plain = await browser.newContext({ timezoneId: 'Asia/Kathmandu' });
+  const b = await join_(plain, invite, 'Bina');
+  const walk = b.getByRole('group', { name: 'Walking time' });
+  await expect(walk).toContainText('10 km on the trail, about 6 h of walking');
+  await expect(walk).toContainText(/Leaving now, you are there by about 3:0[05] PM\./);
+  await expect(walk).toContainText(/The valley keeps its light until about 4:2\d PM: 1 h \d+ min to spare\./);
+  await b.screenshot({ path: 'test-results/walk-time-home.png', fullPage: true });
+
+  // Setting off after lunch would end in the dark, and the screen says so.
+  await b.goto(`/?now=2026-12-07T13:00`);
+  await expect(walk.getByRole('alert')).toContainText('You would arrive after dark');
+  await expect(walk.getByRole('alert')).toContainText(/Stop at a lodge sooner, or have headlamps ready\./);
+  await b.screenshot({ path: 'test-results/walk-time-late.png', fullPage: true });
+
+  // The evening before, the plan's own start time is what counts.
+  await b.goto(`/?now=2026-12-07T05:00`);
+  await expect(walk).toContainText(/Leaving at 5:30 AM as planned, you are there by about 11:30 AM\./);
+  await expect(walk).toContainText(/The latest start that still arrives in the light is 10:2\d AM\./);
+  await plain.close();
+
+  // A phone on the trail, 1.4 km short of Chhomrong on the Sinuwa side: it counts from there.
+  const phone = await browser.newContext({ timezoneId: 'Asia/Kathmandu', permissions: ['geolocation'], geolocation: { latitude: 28.42618, longitude: 83.82264, accuracy: 8 } });
+  const a = await join_(phone, invite, 'Asha');
+  const mine = a.getByRole('group', { name: 'Walking time' });
+  await expect(mine).toContainText(/From where you are: 1\.4 km to go, about 1 h 10 min\. There by about 10:1[05] AM\./, { timeout: 20_000 });
+  await a.screenshot({ path: 'test-results/walk-time-on-trail.png', fullPage: true });
+
+  await a.goto('/map');
+  await a.getByRole('button', { name: /Download the map/ }).click();
+  await a.locator('canvas').waitFor({ timeout: 120_000 });
+  const locate = a.getByRole('button', { name: 'Show my position' });
+  if (await locate.isVisible()) await locate.click();
+  await expect(a.getByText(/10 km on the trail, about .* up and .* down: about 6 h of walking/)).toBeVisible();
+  await expect(a.getByText(/From you: 1\.4 km to go, about 1 h 10 min\. There by about 10:[12]\d AM; light until about 4:2\d PM\./)).toBeVisible({ timeout: 20_000 });
+  await a.screenshot({ path: 'test-results/walk-time-map.png' });
+
+  // Any place on the trails: how far on foot, and how long.
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.getByRole('button', { name: 'Find a place', exact: true }).click();
+  await a.getByLabel('Place name').fill('Bamboo');
+  await a.getByRole('dialog').getByRole('button', { name: /^Bamboo/ }).first().click();
+  await expect(a.getByText(/6\.3 km from you on the trail, about 3 h 30 min of walking/)).toBeVisible();
+  await a.screenshot({ path: 'test-results/walk-time-place.png' });
+  await phone.close();
+});

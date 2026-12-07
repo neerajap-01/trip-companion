@@ -22,6 +22,7 @@ import { nowLocal, useNow } from '@/lib/time.ts';
 import { useTrip } from '@/lib/trip.tsx';
 import { pathBetween } from './geo.ts';
 import { useRoutes } from './routes.ts';
+import { noteFix } from './walktime.ts';
 
 type Line = [number, number][];
 
@@ -186,6 +187,7 @@ function say(kind: 'left' | 'farther' | 'back', distanceM: number): void {
  * is running the GPS only for this can let it rest.
  */
 export function reportFix(lat: number, lon: number, accuracy: number): 'far' | undefined {
+  noteFix(lat, lon, accuracy);
   if (lines.length === 0 || !offRouteOn.get()) return;
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || !(accuracy <= MAX_ACCURACY_M)) return;
   const now = Date.now();
