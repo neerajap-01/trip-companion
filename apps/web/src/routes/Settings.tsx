@@ -1,7 +1,7 @@
 import { Download, Upload } from 'lucide-react';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { InstallRow } from '@/features/Install.tsx';
-import { directionsOn, directionsVoice, setDirectionsOn, setDirectionsVoice } from '@/features/map/directions.ts';
+import { directionsOn, directionsVoice, primeVoice, setDirectionsOn, setDirectionsVoice } from '@/features/map/directions.ts';
 import { offRouteOn, setOffRouteOn } from '@/features/map/offroute.ts';
 import { DEVICE } from '@/lib/device.ts';
 import { setSoundMuted, soundMuted } from '@/lib/prefs.ts';
@@ -77,8 +77,8 @@ export function Settings() {
           <Toggle label="Mute sounds" detail="No walkie-talkie, alert or off-route sounds from the app. A call for help is still heard." on={muted} onChange={setSoundMuted} />
           {/* A saved copy has no walk to follow. */}
           {!readOnly && <Toggle label="Warn me when I leave the route" detail="A short soft sound when you walk away from the group's route or today's walk, with the way back on the map. Works while the app is open; pocket mode keeps it open." on={offRouteWarning} onChange={setOffRouteOn} />}
-          {!readOnly && <Toggle label="Directions on the trail" detail="On the map: the next climb, descent, fork or village on your route, and how far it is. Works while the app is open, and keeps the GPS running." on={directions} onChange={setDirectionsOn} />}
-          {!readOnly && directions && <Toggle label="Speak the directions" detail="A voice says each one shortly before you reach it. Mute silences it too." on={directionsSpoken} onChange={setDirectionsVoice} />}
+          {!readOnly && <Toggle label="Directions on the trail" detail="On the map: the next climb, descent, fork or village on your route, and how far it is. Works while the app is open, and keeps the GPS running." on={directions} onChange={(on) => (setDirectionsOn(on), on && primeVoice('Directions on.'))} />}
+          {!readOnly && directions && <Toggle label="Speak the directions" detail="A voice says each one shortly before you reach it, and every half hour how far is left to go. Mute silences it too." on={directionsSpoken} onChange={setDirectionsVoice} />}
           {/* A saved copy is never sent anything, so there is nothing to be notified of. */}
           {!readOnly && <Toggle
             label="Notifications"

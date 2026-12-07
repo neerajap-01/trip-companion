@@ -1674,7 +1674,8 @@ test('directions on the trail: switched on from the map menu, they show what com
   // The climb out of the river is about 100 m ahead, so it is said straight away, after the hello.
   await expect(card).toContainText(/In \d+ m: Climb of 630 m/, { timeout: 20_000 });
   await expect(card).toContainText('Over 4.8 km, about 2 h 45 min');
-  await expect(card).toContainText(/Then, in 1\.\d km: Lower Sinuwa/);
+  // The day's stop is not ahead on this route, so what is left is counted to the next village.
+  await expect(card).toContainText(/Lower Sinuwa: 1\.\d km to go, about 1 h/);
   await expect.poll(said).toEqual(['Directions on.', expect.stringMatching(/^Following Jhinu Danda to Base Camp\. In about 100 metres: The trail climbs 630 metres over 4\.8 kilometres\. About 2 hours 45 minutes\.$/)]);
   await a.screenshot({ path: 'test-results/directions-card.png' });
 
@@ -1717,4 +1718,33 @@ test('directions on the trail: switched on from the map menu, they show what com
   await expect(a.getByRole('switch', { name: /Speak the directions/ })).toBeChecked();
   await a.screenshot({ path: 'test-results/directions-settings.png', fullPage: true });
   await phone.close();
+
+  // Every so often (half an hour; a few seconds here) it also says how far is left to the day's stop.
+  // This phone is on today's walk from the plan, part of the way up from Kimrong Khola to Chhomrong.
+  const climb = legs.find((l) => l.from === 'kimrong-khola' && l.to === 'chhomrong')!.line;
+  const on = (i: number) => ({ latitude: climb[i]![1], longitude: climb[i]![0], accuracy: 8 });
+  const half = Math.floor(climb.length / 2);
+  const second = await browser.newContext({ permissions: ['geolocation'], geolocation: on(half) });
+  await second.addInitScript(() => {
+    const w = window as unknown as { __said: string[] };
+    w.__said = [];
+    SpeechSynthesis.prototype.speak = function (words: SpeechSynthesisUtterance) {
+      w.__said.push(words.text);
+    };
+    localStorage.setItem('trek.directionsEvery', '0.05');
+  });
+  const b = await join_(second, invite, 'Bina');
+  const heard = () => b.evaluate(() => (window as unknown as { __said: string[] }).__said);
+  await b.goto('/settings');
+  await b.getByRole('switch', { name: /Directions on the trail/ }).click();
+  await expect.poll(heard, { timeout: 20_000 }).toEqual(['Directions on.', expect.stringMatching(/^Following Ghandruk to Chhomrong\./)]);
+  await b.waitForTimeout(3500);
+  await second.setGeolocation(on(half + 12));
+  await expect.poll(async () => (await heard()).at(-1), { timeout: 40_000 }).toMatch(/^(\d+ metres|\d(\.\d)? kilometres) to go to Chhomrong, about (\d+ hours?( \d+ minutes)?|\d+ minutes)\./);
+  await b.goto('/map');
+  await b.getByRole('button', { name: /Download the map/ }).click();
+  await b.locator('canvas').waitFor({ timeout: 120_000 });
+  await expect(b.getByRole('region', { name: 'Directions' })).toContainText(/Chhomrong: \d\.\d km to go, about/, { timeout: 20_000 });
+  await b.screenshot({ path: 'test-results/directions-to-go.png' });
+  await second.close();
 });

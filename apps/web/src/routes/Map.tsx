@@ -808,17 +808,43 @@ export function MapScreen() {
           </div>
         )}
         {dirCard && guide && (
-          <div className="pointer-events-auto mb-2 flex items-start gap-1 rounded-lg border-2 border-ink bg-paper py-2 pl-3" role="region" aria-label="Directions">
-            <div className="min-w-0 flex-1 py-1">
-              <p className="truncate text-sm text-ink-soft">Directions{guide.name && `: ${guide.name}`}</p>
+          <div className="pointer-events-auto mb-2 rounded-lg border-2 border-ink bg-paper pb-3 pl-3 pr-1" role="region" aria-label="Directions">
+            {/* The name and the two buttons share a line, so the directions below have the card's full width. */}
+            <div className="flex items-center gap-1">
+              <p className="min-w-0 flex-1 truncate text-sm text-ink-soft">Directions{guide.name && `: ${guide.name}`}</p>
+              <button
+                type="button"
+                aria-pressed={dirVoice && !muted}
+                aria-label={dirVoice && !muted ? 'Turn the voice off' : 'Turn the voice on'}
+                className="inline-flex size-12 shrink-0 items-center justify-center text-ink active:text-ink-soft"
+                onClick={() => {
+                  if (muted) return toast("The app's sounds are muted. Turn sounds on in the three-dots menu first.");
+                  setDirectionsVoice(!dirVoice);
+                  if (dirVoice) return toast('Directions are shown, not spoken');
+                  toast('Directions are spoken');
+                  sayAgain();
+                }}
+              >
+                {dirVoice && !muted ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
+              </button>
+              <button type="button" onClick={() => (setDirectionsOn(false), toast('Directions off'))} className="inline-flex size-12 shrink-0 items-center justify-center text-ink-soft active:text-ink" aria-label="Turn directions off">
+                <X className="size-5" aria-hidden />
+              </button>
+            </div>
+            <div className="pr-2">
               {guide.state === 'on' ? (
                 <>
                   <p className="display text-lg leading-tight">{guide.next ? `${guide.next.inM > 30 ? `In ${roughly(guide.next.inM)}: ` : ''}${guide.next.title}` : 'Nothing more on this route'}</p>
                   {guide.next?.detail && <p className="tnum text-sm">{guide.next.detail}</p>}
                   {guide.now && <p className="tnum mt-0.5 text-sm font-semibold">{guide.now}</p>}
-                  {guide.then && (
+                  {guide.then && guide.then.title !== guide.toGo?.name && (
                     <p className="tnum mt-0.5 text-sm text-ink-soft">
                       Then, in {roughly(guide.then.inM)}: {guide.then.title}
+                    </p>
+                  )}
+                  {guide.toGo && (
+                    <p className="tnum mt-0.5 text-sm text-ink-soft">
+                      {guide.toGo.name}: {km(guide.toGo.distanceM)} to go{guide.toGo.minutes !== null && `, about ${walkTime(guide.toGo.minutes)}`}
                     </p>
                   )}
                 </>
@@ -829,24 +855,6 @@ export function MapScreen() {
                 </>
               )}
             </div>
-            <button
-              type="button"
-              aria-pressed={dirVoice && !muted}
-              aria-label={dirVoice && !muted ? 'Turn the voice off' : 'Turn the voice on'}
-              className="inline-flex size-12 shrink-0 items-center justify-center text-ink active:text-ink-soft"
-              onClick={() => {
-                if (muted) return toast("The app's sounds are muted. Turn sounds on in the three-dots menu first.");
-                setDirectionsVoice(!dirVoice);
-                if (dirVoice) return toast('Directions are shown, not spoken');
-                toast('Directions are spoken');
-                sayAgain();
-              }}
-            >
-              {dirVoice && !muted ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
-            </button>
-            <button type="button" onClick={() => (setDirectionsOn(false), toast('Directions off'))} className="inline-flex size-12 shrink-0 items-center justify-center text-ink-soft active:text-ink" aria-label="Turn directions off">
-              <X className="size-5" aria-hidden />
-            </button>
           </div>
         )}
         {picking ? (

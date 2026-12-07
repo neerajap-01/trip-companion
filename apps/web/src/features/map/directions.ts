@@ -13,12 +13,12 @@ import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { sharedAudioContext } from '@/features/group/voice.ts';
 import { metres, useItinerary } from '@/features/itinerary/data.ts';
 import { createStore, getPref, setPref, soundMuted } from '@/lib/prefs.ts';
-import { nowLocal, useNow } from '@/lib/time.ts';
+import { appNow, deviceZone, nowLocal, useNow } from '@/lib/time.ts';
 import { useTrip } from '@/lib/trip.tsx';
 import { km, LEGS, pathBetween, PLACE_BY_ID, type PathLeg } from './geo.ts';
 import { wayWord } from './offroute.ts';
 import { useRoutes } from './routes.ts';
-import { liveFix, noteFix, stretchMinutes, walkTime } from './walktime.ts';
+import { arrivalFor, liveFix, noteFix, stretchMinutes, trailBetween, walkTime } from './walktime.ts';
 
 // ------------------------------------------------------------------ switches
 
@@ -295,6 +295,8 @@ export interface Guidance {
   then: StepAhead | null;
   /** What the trail is doing under the walker's feet, such as how much of a climb is left. */
   now: string;
+  /** What is left to the day's stop if it lies ahead on the route, else to the next village. Minutes are null when the heights are not known. */
+  toGo: { name: string; distanceM: number; minutes: number | null } | null;
   /** The last thing said aloud, for the screen to show and to say again. */
   said: string;
 }
@@ -308,15 +310,19 @@ const SAY_AHEAD_M = 110;
 /** Walked this far back along the route, the directions turn round too. */
 const TURN_ROUND_M = 120;
 const FRESH_MS = 2 * 60_000;
+/** While walking, what is left to go is said this often. (The setting is in minutes, and is there for the tests.) */
+const UPDATE_MS = (Number(getPref('directionsEvery')) || 30) * 60_000;
 
 interface Source {
   id: string;
   name: string;
+  /** Where the plan ends today's walk, as a place id, or ''. */
+  dayStop: string;
   forwards: () => Guide | null;
   backwards: () => Guide | null;
 }
 
-let following: { id: string; backwards: boolean; furthest: number; said: Set<number>; greeted: boolean } | null = null;
+let following: { id: string; backwards: boolean; furthest: number; said: Set<number>; greeted: boolean; told: number } | null = null;
 let lastSaid = '';
 
 function speak(text: string): void {
@@ -367,10 +373,10 @@ export function sayAgain(): void {
 function follow(sources: Source[]): void {
   if (sources.length === 0) {
     following = null;
-    return guidance.set({ state: 'none', name: '', next: null, then: null, now: '', said: '' });
+    return guidance.set({ state: 'none', name: '', next: null, then: null, now: '', toGo: null, said: '' });
   }
   const fix = liveFix.get();
-  if (!fix || Date.now() - fix.at > FRESH_MS) return guidance.set({ state: 'waiting', name: sources[0]!.name, next: null, then: null, now: '', said: lastSaid });
+  if (!fix || Date.now() - fix.at > FRESH_MS) return guidance.set({ state: 'waiting', name: sources[0]!.name, next: null, then: null, now: '', toGo: null, said: lastSaid });
   const here = [fix.lon, fix.lat];
   const reach = ON_M + Math.min(fix.accuracy, 40);
   let source: Source | undefined;
@@ -386,10 +392,10 @@ function follow(sources: Source[]): void {
   }
   if (!source || !forwards) {
     following = null;
-    return guidance.set({ state: 'away', name: sources[0]!.name, next: null, then: null, now: '', said: lastSaid });
+    return guidance.set({ state: 'away', name: sources[0]!.name, next: null, then: null, now: '', toGo: null, said: lastSaid });
   }
   if (following?.id !== source.id) {
-    following = { id: source.id, backwards: false, furthest: spot.s, said: new Set(), greeted: false };
+    following = { id: source.id, backwards: false, furthest: spot.s, said: new Set(), greeted: false, told: Date.now() };
     lastSaid = '';
   }
   // Which way is being walked is read from the walking itself: a route chosen for the way up still guides on the way down.
@@ -399,6 +405,7 @@ function follow(sources: Source[]): void {
     state.furthest = spot.s;
     state.said = new Set();
     state.greeted = false;
+    state.told = Date.now();
   } else {
     state.furthest = state.backwards ? Math.min(state.furthest, spot.s) : Math.max(state.furthest, spot.s);
   }
@@ -431,7 +438,33 @@ function follow(sources: Source[]): void {
     const left = Math.abs(end - height);
     if (left >= 20) now = `${under.kind === 'climb' ? 'Climbing' : 'Going down'}: ${metres(round10(left))} more ${under.kind === 'climb' ? 'up' : 'down'}, over ${km(under.until! - s)}`;
   }
-  guidance.set({ state: 'on', name: guide.name, next: view(upcoming[0]), then: view(upcoming[1]), now, said: lastSaid });
+
+  // What is left to walk: to the day's stop when it lies ahead on this route, else to the next village.
+  // Always on the card, and said aloud every so often.
+  const stop = PLACE_BY_ID.get(source.dayStop);
+  const stopAt = stop ? nearest(guide.line, guide.dist, [stop.lon, stop.lat]) : null;
+  const village = ahead.find(({ step }) => (step.kind === 'place' || step.kind === 'end') && step.at > s + 100)?.step;
+  const goal = stop && stopAt && stopAt.off <= 150 && stopAt.s > s + 100 ? { name: plain(stop.name), s: stopAt.s } : village ? { name: village.title.replace(/^The /, 'the '), s: village.at } : null;
+  let toGo: Guidance['toGo'] = null;
+  if (goal) {
+    const end = pointAt(guide.line, guide.dist, goal.s);
+    const along = goal.s - s;
+    const walk = trailBetween({ lat: fix.lat, lon: fix.lon }, { lat: end[1]!, lon: end[0]! }, reach + 60);
+    // The time is only trusted when the trails agree with the route about how far it is.
+    const agrees = walk && Math.abs(walk.distance - along) <= along * 0.3 + 200;
+    toGo = { name: goal.name, distanceM: agrees ? walk.distance : along, minutes: agrees ? walk.minutes : null };
+    if (state.greeted && due.length === 0 && Date.now() - state.told >= UPDATE_MS && toGo.distanceM > 300) {
+      state.told = Date.now();
+      const arrival = toGo.minutes !== null ? arrivalFor(appNow(), toGo.minutes, nowLocal().date, deviceZone(), end[1]!, end[0]!) : null;
+      const first = upcoming[0]?.step;
+      speak(
+        `${sayDistance(toGo.distanceM)} to go to ${toGo.name}${toGo.minutes !== null ? `, about ${sayTime(toGo.minutes)}` : ''}.` +
+          (arrival && arrival.spare < 0 ? ' That is after the valley loses its light. Keep headlamps ready.' : '') +
+          (first && first.title !== goal.name ? ` Next, in ${sayDistance(first.at - s)}: ${first.title}.` : ''),
+      );
+    }
+  }
+  guidance.set({ state: 'on', name: guide.name, next: view(upcoming[0]), then: view(upcoming[1]), now, toGo, said: lastSaid });
 }
 
 /** Mounted once for the whole app: keeps the directions going on whatever screen is open. */
@@ -456,13 +489,14 @@ export function useDirections(): void {
     const walk = from && to ? pathBetween(from, to) : null;
     if (walk) {
       const name = `${plain(PLACE_BY_ID.get(from)!.name)} to ${plain(PLACE_BY_ID.get(to)!.name)}`;
-      out.push({ id: `walk:${from}:${to}`, name, forwards: once(() => guideAlong('walk', name, walk)), backwards: once(() => guideAlong('walk-back', `${plain(PLACE_BY_ID.get(to)!.name)} to ${plain(PLACE_BY_ID.get(from)!.name)}`, turnedRound(walk))) });
+      out.push({ id: `walk:${from}:${to}`, name, dayStop: to, forwards: once(() => guideAlong('walk', name, walk)), backwards: once(() => guideAlong('walk-back', `${plain(PLACE_BY_ID.get(to)!.name)} to ${plain(PLACE_BY_ID.get(from)!.name)}`, turnedRound(walk))) });
     }
     if (chosen) {
       const legs = chosen.legs;
       out.push({
         id: `route:${chosenKey}`,
         name: chosen.name,
+        dayStop: to,
         forwards: once(() => (legs ? guideAlong(chosen.id, chosen.name, legs) : guideOnLine(chosen.id, chosen.name, chosen.line, chosen.stops))),
         backwards: once(() => (legs ? guideAlong(`${chosen.id}:back`, `${chosen.name}, the other way`, turnedRound(legs)) : guideOnLine(`${chosen.id}:back`, `${chosen.name}, the other way`, [...chosen.line].reverse(), chosen.stops))),
       });
