@@ -1761,3 +1761,52 @@ test('directions on the trail: switched on from the map menu, they show what com
   await b.screenshot({ path: 'test-results/directions-to-go.png' });
   await second.close();
 });
+
+test('a recording reads as one unbroken walk: the way to where it began is filled in along the trail, and it carries on by itself after the app was closed, filling in the gap', async ({ browser }) => {
+  const invite = freshTrip();
+  // Today's walk in the plan is Ghandruk to Chhomrong. The phone is already half way up the last climb when recording starts.
+  const legs = JSON.parse(readFileSync(join(ROOT, 'apps/web/src/data/route.json'), 'utf8')) as { from: string; to: string; line: [number, number, number][] }[];
+  const climb = legs.find((l) => l.from === 'kimrong-khola' && l.to === 'chhomrong')!.line;
+  const on = (i: number) => ({ latitude: climb[i]![1], longitude: climb[i]![0], accuracy: 8 });
+  const half = Math.floor(climb.length / 2);
+  const phone = await browser.newContext({ permissions: ['geolocation'], geolocation: on(half) });
+  const a = await join_(phone, invite, 'Asha');
+  await a.goto('/map');
+  await a.getByRole('button', { name: /Download the map/ }).click();
+  await a.locator('canvas').waitFor({ timeout: 120_000 });
+  await a.waitForTimeout(1500);
+
+  // Ghandruk to Komrong Danda (3.5 km), on to Kimrong Khola (2.3 km) and half of the 4.2 km climb: about 8 km before a step is recorded.
+  await a.getByRole('button', { name: 'Start recording my walk' }).click();
+  const panel = a.getByRole('status', { name: 'Recording your walk' });
+  // (The test's pretend GPS only speaks when the position changes, so the phone takes a step.)
+  await phone.setGeolocation(on(half + 1));
+  await expect(panel).toContainText(/[78]\.\d km/, { timeout: 15_000 });
+  const before = Number(/(\d+\.\d) km/.exec((await panel.textContent()) ?? '')![1]);
+  await a.screenshot({ path: 'test-results/walk-filled-in.png' });
+
+  // The app is closed, the walker carries on up the trail, and the app is opened again further along.
+  await a.waitForTimeout(1500);
+  await phone.setGeolocation(on(half + 60));
+  await a.reload();
+  await a.locator('canvas').waitFor({ timeout: 120_000 });
+  await expect(a.getByText('Recording your walk again, from where it stopped')).toBeVisible({ timeout: 20_000 });
+  await phone.setGeolocation(on(half + 61));
+  // The recording is the same one, and has grown by the stretch walked while the app was closed.
+  await expect.poll(async () => Number(/(\d+\.\d) km/.exec((await a.getByRole('button', { name: /Recording your walk: / }).or(panel).first().textContent()) ?? '')?.[1] ?? 0), { timeout: 20_000 }).toBeGreaterThan(before + 0.4);
+  await a.screenshot({ path: 'test-results/walk-carried-on.png' });
+  const showAll = a.getByRole('button', { name: /Recording your walk: .*Show details/ });
+  if (await showAll.isVisible()) await showAll.click();
+  await panel.getByRole('button', { name: 'Stop recording' }).click();
+  await expect(a.getByText(/Walk saved: (8|9)\.\d km/)).toBeVisible();
+
+  // One walk in the list, not two; and once stopped, opening the app again does not start it up.
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.getByRole('button', { name: 'Recorded walks' }).click();
+  await expect(a.getByRole('dialog').getByRole('listitem')).toHaveCount(1);
+  await a.reload();
+  await a.locator('canvas').waitFor({ timeout: 120_000 });
+  await a.waitForTimeout(2500);
+  await expect(a.getByRole('button', { name: 'Start recording my walk' })).toBeVisible();
+  await phone.close();
+});
