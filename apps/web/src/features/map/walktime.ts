@@ -28,8 +28,12 @@ const asWalked = (leg: PathLeg): Stretch => ({ distance: leg.distance, ascent: l
 export interface Walk {
   distance: number;
   minutes: number;
+  /** Metres climbed and descended along the way. */
+  ascent: number;
+  descent: number;
 }
-const total = (stretches: Stretch[]): Walk => stretches.reduce((sum, s) => ({ distance: sum.distance + s.distance, minutes: sum.minutes + stretchMinutes(s) }), { distance: 0, minutes: 0 });
+const total = (stretches: Stretch[]): Walk =>
+  stretches.reduce<Walk>((sum, s) => ({ distance: sum.distance + s.distance, minutes: sum.minutes + stretchMinutes(s), ascent: sum.ascent + s.ascent, descent: sum.descent + s.descent }), { distance: 0, minutes: 0, ascent: 0, descent: 0 });
 
 /** The whole of a mapped walk, leg by leg. */
 export const walkOf = (path: PathLeg[]): Walk => total(path.map(asWalked));
