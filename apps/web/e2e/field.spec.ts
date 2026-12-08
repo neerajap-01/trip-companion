@@ -1642,6 +1642,109 @@ test('how long the walk takes: on the home screen against the daylight, from whe
   await phone.close();
 });
 
+test("today's goal: a place found on the map becomes the day's goal for the whole group, and the time, the progress and the directions count to it; the plan is left alone", async ({ browser }) => {
+  const invite = freshTrip();
+  // The plan says Ghandruk to Chhomrong today. This phone is already past Chhomrong, on the way to Sinuwa.
+  const phone = await browser.newContext({ timezoneId: 'Asia/Kathmandu', permissions: ['geolocation'], geolocation: { latitude: 28.42618, longitude: 83.82264, accuracy: 8 } });
+  const a = await join_(phone, invite, 'Asha');
+  const other = await browser.newContext({ timezoneId: 'Asia/Kathmandu' });
+  const b = await join_(other, invite, 'Bina');
+
+  await a.goto('/map');
+  await a.getByRole('button', { name: /Download the map/ }).click();
+  await a.locator('canvas').waitFor({ timeout: 120_000 });
+  const locate = a.getByRole('button', { name: 'Show my position' });
+  if (await locate.isVisible()) await locate.click();
+  await expect(a.getByText(/From you: 1\.4 km to go/)).toBeVisible({ timeout: 20_000 });
+
+  // Find Bamboo and make it today's goal.
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.getByRole('button', { name: 'Find a place', exact: true }).click();
+  await a.getByLabel('Place name').fill('Bamboo');
+  await a.getByRole('dialog').getByRole('button', { name: /^Bamboo/ }).first().click();
+  await a.screenshot({ path: 'test-results/goal-place.png' });
+  await a.getByRole('button', { name: "Make this today's goal" }).click();
+  await expect(a.getByText("Today's goal: Bamboo, for everyone. Counted from Ghandruk.")).toBeVisible();
+  // The place now says it is the goal, and offers to take it away again.
+  await expect(a.getByRole('button', { name: "Remove today's goal" })).toBeVisible();
+  await a.screenshot({ path: 'test-results/goal-set.png' });
+  await a.getByRole('button', { name: 'Close' }).click();
+  // The map's card for the day is about the goal: the whole walk from where the day began, and what is left from here.
+  await expect(a.getByText("Today's goal, Mon 7 Dec")).toBeVisible();
+  await expect(a.getByText('Ghandruk to Bamboo')).toBeVisible();
+  await expect(a.getByText(/18 km on the trail, about .* up and .* down: about \d+ h( \d+ min)? of walking/)).toBeVisible();
+  await expect(a.getByText(/From you: 6\.3 km to go, about 3 h 30 min\. There by about 12:[23]\d PM/)).toBeVisible({ timeout: 20_000 });
+  await expect(a.getByRole('group', { name: 'Progress' })).toContainText(/Today.*65%, 6\.3 km left/);
+  await a.screenshot({ path: 'test-results/goal-map.png' });
+
+  // Directions follow the way to the goal.
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.getByRole('button', { name: 'Turn directions on' }).click();
+  const directions = a.getByRole('region', { name: 'Directions' });
+  await expect(directions).toContainText('Ghandruk to Bamboo', { timeout: 20_000 });
+  await expect(directions).toContainText(/Bamboo: 6\.3 km to go, about 3 h 30 min/);
+  await a.screenshot({ path: 'test-results/goal-directions.png' });
+
+  // A place's name written on the map can be tapped too, and offers the same. Directions to it are this
+  // phone's own: they take over from the goal's on this phone, and the group's goal stays as it is.
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.getByRole('button', { name: 'Find a place', exact: true }).click();
+  await a.getByLabel('Place name').fill('Dovan');
+  await a.getByRole('dialog').getByRole('button', { name: /^Dovan/ }).first().click();
+  await a.getByRole('button', { name: 'Close' }).click();
+  await a.waitForTimeout(1500); // the map settles on Dovan, and its name is drawn
+  const box = (await a.locator('canvas').boundingBox())!;
+  const toHere = a.getByRole('button', { name: 'Directions to here' });
+  // The name sits by the middle of the map; lodges' dots are close by, and a tap on one of those opens the lodge instead.
+  for (const [dx, dy] of [[0, 0], [0, 26], [0, -26], [36, 26], [-36, 26], [36, 0], [-36, 0], [36, -26], [-36, -26], [0, 52], [0, -52], [60, 0], [-60, 0]] as const) {
+    await a.mouse.click(box.x + box.width / 2 + dx, box.y + box.height / 2 + dy);
+    if (await a.getByText('Dovan', { exact: true }).isVisible().catch(() => false)) break;
+  }
+  await expect(a.getByText('Dovan', { exact: true })).toBeVisible();
+  await expect(a.getByRole('button', { name: "Make this today's goal instead" })).toBeVisible();
+  await a.screenshot({ path: 'test-results/goal-tapped-name.png' });
+  await toHere.click();
+  await expect(a.getByText('Directions to Dovan, on this phone only')).toBeVisible();
+  await expect(directions).toContainText('the way to Dovan', { timeout: 20_000 });
+  await expect(directions).toContainText(/Dovan: 8\.\d km to go/);
+  await a.screenshot({ path: 'test-results/goal-directions-to.png' });
+  // Stopping them hands the directions back to the goal.
+  await a.getByRole('button', { name: 'Map tools' }).click();
+  await a.getByRole('button', { name: 'Find a place', exact: true }).click();
+  await a.getByLabel('Place name').fill('Dovan');
+  await a.getByRole('dialog').getByRole('button', { name: /^Dovan/ }).first().click();
+  await a.getByRole('button', { name: 'Stop directions to here' }).click();
+  await expect(directions).toContainText('Ghandruk to Bamboo', { timeout: 20_000 });
+
+  // The home screen: the goal first, with its time and progress; the plan underneath, unchanged.
+  await a.goto('/');
+  const goal = a.getByRole('region', { name: "Today's goal" });
+  await expect(goal).toContainText('Ghandruk to Bamboo');
+  await expect(goal).toContainText(/Set by you at \d+:\d\d [AP]M, for the whole group\. The plan is not changed\./);
+  await expect(goal.getByRole('group', { name: 'Walking time' })).toContainText(/From where you are: 6\.3 km to go, about 3 h 30 min\./, { timeout: 20_000 });
+  await expect(goal.getByRole('progressbar', { name: "Today's walk" })).toHaveAttribute('aria-valuenow', '65');
+  await expect(goal).toContainText(/11 km done, 6\.3 km to go, about 3 h 30 min of walking/);
+  await expect(a.getByText('In the plan for today')).toBeVisible();
+  await goal.scrollIntoViewIfNeeded();
+  await a.screenshot({ path: 'test-results/goal-home.png' });
+
+  // Everyone has it: the other phone, which shares no position, sees the same goal and the whole of the walk.
+  const theirs = b.getByRole('region', { name: "Today's goal" });
+  await expect(theirs).toContainText('Ghandruk to Bamboo', { timeout: 20_000 });
+  await expect(theirs).toContainText(/Set by Asha at/);
+  await expect(theirs.getByRole('group', { name: 'Walking time' })).toContainText(/18 km on the trail, about \d+ h( \d+ min)? of walking/);
+  await theirs.scrollIntoViewIfNeeded();
+  await b.screenshot({ path: 'test-results/goal-home-other.png' });
+
+  // Anyone can take it away, and the plan's own walk counts again on every phone.
+  await theirs.getByRole('button', { name: 'Remove goal' }).click();
+  await expect(b.getByRole('region', { name: "Today's goal" })).toHaveCount(0);
+  await expect(a.getByRole('region', { name: "Today's goal" })).toHaveCount(0, { timeout: 20_000 });
+  await expect(a.getByRole('group', { name: 'Walking time' })).toContainText('10 km on the trail, about 6 h of walking');
+  await phone.close();
+  await other.close();
+});
+
 test('directions on the trail: switched on from the map menu, they show what comes next, say it shortly before, turn round with the walker, and can be silenced or switched off', async ({ browser }) => {
   const invite = freshTrip();
   // The trail from Chhomrong to Lower Sinuwa, as the app has it.

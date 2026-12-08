@@ -8,7 +8,7 @@ import { openEditor } from '@/features/editors.ts';
 import { assess, LEVEL_LABEL, LEVEL_TONE, useHealth } from '@/features/health/data.ts';
 import { metres, useItinerary } from '@/features/itinerary/data.ts';
 import { SunArc } from '@/features/itinerary/SunArc.tsx';
-import { WalkEstimate } from '@/features/itinerary/WalkEstimate.tsx';
+import { Estimate, WalkEstimate } from '@/features/itinerary/WalkEstimate.tsx';
 import { WalkProgress } from '@/features/itinerary/WalkProgress.tsx';
 import { useWeather } from '@/lib/weather.ts';
 import { StopCard, StopTitle, stopWarnings, TaskCheck, timeRange } from '@/features/itinerary/StopCard.tsx';
@@ -16,6 +16,9 @@ import { useMoney } from '@/features/money/data.ts';
 import { useState, useSyncExternalStore } from 'react';
 import { setSharingLocation, sharingLocation, useMeet } from '@/features/group/state.ts';
 import { haversine, km } from '@/features/map/geo.ts';
+import { clearGoal, GOAL_REACH_M, useDayWalk } from '@/features/map/goal.ts';
+import { clockIn } from '@/features/map/walktime.ts';
+import { toast } from '@/ui/Toast.tsx';
 import { showMeet } from '@/features/map/state.ts';
 import { ago } from '@/lib/time.ts';
 import { lastFix } from '@/lib/position.ts';
@@ -36,7 +39,7 @@ import { AltSwitch } from './Plan.tsx';
 const mainStop = (stops: Stop[]) => stops.find((s) => s.kind === 'trek') ?? stops.find((s) => s.kind === 'transport') ?? stops.find((s) => s.kind === 'activity') ?? stops[0];
 
 export function Today() {
-  const { trip, members, me, memberName, readOnly } = useTrip();
+  const { trip, tripId, members, me, memberName, readOnly } = useTrip();
   const itinerary = useItinerary();
   const money = useMoney();
   const health = useHealth();
@@ -44,6 +47,9 @@ export function Today() {
   const today = nowLocal(now).date;
   // Judged by the real clock, also while a different day is being previewed.
   const meet = useMeet(Date.now());
+  // The group's goal for today, when one was set on the map: it then stands in for the plan's walk.
+  const dayWalk = useDayWalk(now);
+  const goal = dayWalk?.kind === 'goal' ? dayWalk : null;
   const { weekday, day, month } = describeDate(today);
 
   const total = trip.startDate && trip.endDate ? daysBetween(trip.startDate, trip.endDate) + 1 : 0;
@@ -164,8 +170,30 @@ export function Today() {
 
 </div>
 <div>
+      {goal?.goal && (
+        <section className="mt-5" aria-label="Today's goal">
+          <p className="text-sm font-semibold">Today's goal</p>
+          <h2 className="display mt-1">
+            <FitLine max={38} min={20}>
+              {goal.name}
+            </FitLine>
+          </h2>
+          <p className="mt-0.5 text-sm text-ink-soft">
+            Set by {goal.goal.member === me?.id ? 'you' : memberName(goal.goal.member)} at {clockIn(goal.goal.at, deviceZone())}, for the whole group. The plan is not changed.
+          </p>
+          {goal.whole && <Estimate walk={{ whole: goal.whole, end: goal.to, date: goal.date, zone: goal.zone, plannedStart: null, reachToM: GOAL_REACH_M }} now={now} live />}
+          <WalkProgress now={now} />
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Link to="/map" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 border-ink bg-paper px-4 font-semibold active:bg-wash">
+              See it on the map
+            </Link>
+            {!readOnly && <Button onClick={() => void clearGoal(tripId).then(() => toast("Today's goal removed, for everyone"))}>Remove goal</Button>}
+          </div>
+        </section>
+      )}
       {phase !== 'after' && main && (
         <section className="mt-5">
+          {goal && <p className="text-sm font-semibold">In the plan for today</p>}
           {phase === 'before' && <p className="text-sm font-semibold">First day, {describeDate(focus).weekday} {describeDate(focus).day} {describeDate(focus).month}</p>}
           {/* One line, always: long routes shrink to fit rather than breaking in the middle. */}
           <h2 className="display mt-1">
@@ -179,8 +207,8 @@ export function Today() {
               {metres(previousNight.ele)} <span aria-label={main.ele >= previousNight.ele ? 'up to' : 'down to'}>{main.ele >= previousNight.ele ? '↗' : '↘'}</span> {metres(main.ele)}
             </p>
           )}
-          {walking && main.fromPlace && main.toPlace && <WalkEstimate stop={main} now={now} live={phase === 'during' && main.date === today} />}
-          {phase === 'during' && <WalkProgress now={now} />}
+          {!goal && walking && main.fromPlace && main.toPlace && <WalkEstimate stop={main} now={now} live={phase === 'during' && main.date === today} />}
+          {!goal && phase === 'during' && <WalkProgress now={now} />}
           {main.notes && <p className="mt-3 whitespace-pre-line text-sm text-ink-soft">{main.notes}</p>}
           <div className="mt-3 space-y-2">
             {groups.map((g) => (

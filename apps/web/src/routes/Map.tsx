@@ -18,6 +18,7 @@ import { offRoute, quietOffRoute, reportFix, roughly, showWayBack, wayWord } fro
 import { toast } from '@/ui/Toast.tsx';
 import { onlineMembers } from '@/lib/sync.ts';
 import { avatarOf, MemberAvatar } from '@/ui/avatars.tsx';
+import { canBeGoal, clearGoal, GOAL_REACH_M, placeAt, setGoal, useDayWalk } from '@/features/map/goal.ts';
 import { PLACES } from '@/features/map/places.ts';
 import poisJson from '@/data/pois.json';
 import { cardinal, requestCompass, useContinuousAngle, useHeading } from '@/lib/heading.ts';
@@ -33,7 +34,7 @@ import { metres, stopTitle, useItinerary } from '@/features/itinerary/data.ts';
 import { StopTitle } from '@/features/itinerary/StopCard.tsx';
 import { WalkProgress } from '@/features/itinerary/WalkProgress.tsx';
 import { arrivalFor, clockIn, trailBetween, walkOf, walkTime } from '@/features/map/walktime.ts';
-import { directionsOn, directionsVoice, guidance, primeVoice, sayAgain, setDirectionsOn, setDirectionsVoice } from '@/features/map/directions.ts';
+import { destination, directionsOn, directionsVoice, guidance, primeVoice, sayAgain, setDestination, setDirectionsOn, setDirectionsVoice } from '@/features/map/directions.ts';
 import { db } from '@/lib/db.ts';
 import { deletePack, downloadPack, EXTRA_PACKS, MAP_PACK, openPack, type PackProgress } from '@/lib/mapPack.ts';
 import { setPref } from '@/lib/prefs.ts';
@@ -281,7 +282,17 @@ function RoutesSheet({ open, onClose, options, chosen, onShow }: { open: boolean
 const shortLabel = (text: string) => (text.length > 10 ? `${text.slice(0, 9).trimEnd()}…` : text);
 const isNumberLabel = (label: string) => /^[\d,]+$/.test(label);
 
+/** A name tapped on the map that is one of the trek's mapped villages is that village: its own name and its spot on the trail. */
+function asMappedPlace(poi: Poi): Poi {
+  if (poi.kind !== 'place') return poi;
+  let best: (typeof PLACES)[number] | null = null;
+  for (const place of PLACES) if (haversine(poi, place) < (best ? haversine(poi, best) : 400)) best = place;
+  return best ? { name: best.name.replace(/\s*\([^)]*\)/g, ''), kind: 'place', lat: best.lat, lon: best.lon } : poi;
+}
+
 const NOBODY: PersonPin[] = [];
+/** Two things closer together than this on the map are the same place. */
+const SAME_SPOT_M = 60;
 const ISLAND = 'pointer-events-auto inline-flex size-12 items-center justify-center rounded-full border-2 border-ink bg-paper text-ink active:bg-wash';
 const ISLAND_ON = 'pointer-events-auto inline-flex size-12 items-center justify-center rounded-full border-2 border-ink bg-ink text-snow active:opacity-85';
 
@@ -430,6 +441,7 @@ export function MapScreen() {
   const wantWayBack = useSyncExternalStore(showWayBack.subscribe, showWayBack.get);
   // Directions along the route: switched on and off from the menu, shown as a card, spoken if wanted.
   const dirOn = useSyncExternalStore(directionsOn.subscribe, directionsOn.get);
+  const dest = useSyncExternalStore(destination.subscribe, destination.get);
   const dirVoice = useSyncExternalStore(directionsVoice.subscribe, directionsVoice.get);
   const guide = useSyncExternalStore(guidance.subscribe, guidance.get);
   const isOff = !!off;
@@ -563,7 +575,7 @@ export function MapScreen() {
   }
 
   // One pin per place the plan stops at. Tonight's is filled.
-  const { pins, pinStops, walk, trek } = useMemo(() => {
+  const { pins: planPins, pinStops, walk, trek } = useMemo(() => {
     const byPlace = new Map<string, Pin>();
     const pinStops = new Map<string, string[]>();
     const tonight = itinerary?.byDate.get(day)?.findLast((s) => s.overnight);
@@ -584,12 +596,73 @@ export function MapScreen() {
     return { pins: [...byPlace.values()], pinStops, walk, trek: walk.length ? trek : undefined };
   }, [itinerary, day]);
 
+  // The group's goal for today, when one is set: its walk is the one drawn and counted, in place of the plan's.
+  const dayWalk = useDayWalk(clock);
+  const goal = dayWalk?.kind === 'goal' ? dayWalk : null;
+  const { pins, todayLine } = useMemo(() => {
+    if (!goal) return { pins: planPins, todayLine: walk };
+    const line: PathLeg[] = goal.points.length > 1 ? [{ from: '', to: '', distance: goal.whole?.distance ?? 0, ascent: goal.whole?.ascent ?? 0, descent: goal.whole?.descent ?? 0, line: goal.points, reversed: false }] : [];
+    // The goal gets a pin of its own unless the plan already has one there.
+    const pinned = planPins.some((p) => haversine(p, goal.to) < SAME_SPOT_M);
+    return { pins: pinned ? planPins : [...planPins, { id: 'goal', lat: goal.to.lat, lon: goal.to.lon, label: 'Goal', title: goal.to.name, emphasis: true }], todayLine: line };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [planPins, walk, goal?.key]);
+
   // Walking times: what is left of today's walk from where the phone is, and the way on foot to whatever is tapped.
   const meKey = me ? `${me.lat.toFixed(4)},${me.lon.toFixed(4)}` : '';
-  const walkEnd = trek && day === today ? PLACE_BY_ID.get(trek.toPlace) : undefined;
-  const toGo = useMemo(() => (me && walkEnd ? trailBetween(me, walkEnd, 120 + me.accuracy) : null), [meKey, walkEnd]); // eslint-disable-line react-hooks/exhaustive-deps
+  const walkEnd = goal ? goal.to : trek && day === today ? PLACE_BY_ID.get(trek.toPlace) : undefined;
+  const toGo = useMemo(() => (me && walkEnd ? trailBetween(me, walkEnd, 120 + me.accuracy, goal ? GOAL_REACH_M : undefined) : null), [meKey, walkEnd]); // eslint-disable-line react-hooks/exhaustive-deps
   const tapped = pins.find((p) => p.id === selected) ?? poi;
-  const onFoot = useMemo(() => (me && tapped ? trailBetween(me, tapped, 120 + me.accuracy) : null), [meKey, tapped?.lat, tapped?.lon]); // eslint-disable-line react-hooks/exhaustive-deps
+  const onFoot = useMemo(() => (me && tapped ? trailBetween(me, tapped, 120 + me.accuracy, GOAL_REACH_M) : null), [meKey, tapped?.lat, tapped?.lon]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Whether the place being looked at is today's goal, or could be made it.
+  const tappedIsGoal = !!tapped && !!goal && haversine(tapped, goal.to) < SAME_SPOT_M;
+  const tappedCanBeGoal = useMemo(() => !!tapped && canBeGoal(tapped), [tapped?.lat, tapped?.lon]); // eslint-disable-line react-hooks/exhaustive-deps
+  const makeGoal = (spot: { lat: number; lon: number }, name: string) => {
+    if (!myself) return;
+    const from = trek && day === today ? PLACE_BY_ID.get(trek.fromPlace) : undefined;
+    const slept = itinerary?.active.filter((s) => s.date < today && s.overnight && s.lat !== undefined && s.lon !== undefined).sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+    void setGoal(tripId, myself.id, { name: name || placeAt(spot) || 'Goal', lat: spot.lat, lon: spot.lon }, {
+      planned: from ? { name: from.name.replace(/\s*\([^)]*\)/g, ''), lat: from.lat, lon: from.lon } : null,
+      here: me && me.accuracy <= 100 ? { lat: me.lat, lon: me.lon } : null,
+      slept: slept ? { name: slept.to || placeAt({ lat: slept.lat!, lon: slept.lon! }), lat: slept.lat!, lon: slept.lon! } : null,
+    }).then((start) => toast(start ? `Today's goal: ${name}, for everyone. Counted from ${start.name || 'where today began'}.` : `Today's goal: ${name}, for everyone.`));
+  };
+  // Directions to the place being looked at, for this phone only.
+  const tappedIsDest = !!tapped && !!dest && haversine(tapped, dest) < SAME_SPOT_M;
+  const directTo = (spot: { lat: number; lon: number }, name: string) => {
+    if (!me) return void toast('Directions start from where you are. Tap the position button first.');
+    const result = setDestination({ name, lat: spot.lat, lon: spot.lon }, me);
+    if (result === 'far') return void toast('No mapped trail joins where you are to this place.');
+    if (result === 'there') return void toast('You are already there.');
+    if (!dirOn) setDirectionsOn(true);
+    // Said from this tap, because a phone only lets a page speak once a tap has started it.
+    primeVoice(`Directions to ${name}.`);
+    if (watch.current === null && navigator.geolocation) startWatching(false);
+    // The place's card steps aside for the directions.
+    setSelected(null);
+    setPoi(null);
+    toast(`Directions to ${name}, on this phone only`);
+  };
+  const directionsButton = (spot: { lat: number; lon: number }, name: string) =>
+    readOnly ? null : tappedIsDest ? (
+      <Button className="mt-2" onClick={() => (setDestination(null), toast(`Directions to ${name} stopped`))}>
+        Stop directions to here
+      </Button>
+    ) : tappedCanBeGoal ? (
+      <Button className="mt-2" icon={<Milestone className="size-5" aria-hidden />} onClick={() => directTo(spot, name)}>
+        Directions to here
+      </Button>
+    ) : null;
+  const goalButton = (spot: { lat: number; lon: number }, name: string) =>
+    readOnly || day !== today ? null : tappedIsGoal ? (
+      <Button className="mt-2" onClick={() => void clearGoal(tripId).then(() => toast("Today's goal removed, for everyone"))}>
+        Remove today's goal
+      </Button>
+    ) : tappedCanBeGoal ? (
+      <Button className="mt-2" variant={goal ? 'quiet' : 'primary'} icon={<Flag className="size-5" aria-hidden />} onClick={() => makeGoal(spot, name)}>
+        {goal ? "Make this today's goal instead" : "Make this today's goal"}
+      </Button>
+    ) : null;
 
   const wantMeet = useSyncExternalStore(showMeet.subscribe, showMeet.get);
   useEffect(() => {
@@ -615,7 +688,7 @@ export function MapScreen() {
 
   const pin = pins.find((p) => p.id === selected);
   const stops = pin ? (itinerary?.active.filter((s) => pinStops.get(pin.id)?.includes(s.id)) ?? []) : [];
-  const stats = walk.length ? pathStats(walk) : null;
+  const stats = goal ? goal.whole : walk.length ? pathStats(walk) : null;
   const main = itinerary?.byDate.get(day)?.find((s) => s.kind === 'trek') ?? itinerary?.byDate.get(day)?.[0];
   const { weekday, day: dayNo, month } = describeDate(day);
   const away = pin && me ? haversine(me, pin) : null;
@@ -626,8 +699,10 @@ export function MapScreen() {
   const poiAway = poi && me ? haversine(me, poi) : null;
   // By the trail when both ends are on a mapped one, else as the crow flies.
   const fromYou = (straightM: number) => (onFoot && onFoot.distance >= 100 ? `${km(onFoot.distance)} from you on the trail, about ${walkTime(onFoot.minutes)} of walking` : `${km(straightM)} from you in a straight line`);
-  const wholeWalk = walk.length ? walkOf(walk) : null;
-  const left = toGo && toGo.distance >= 150 && trek && walkEnd ? { ...toGo, arrival: arrivalFor(clock, toGo.minutes, trek.date, trek.zone, walkEnd.lat, walkEnd.lon) } : null;
+  const wholeWalk = goal ? goal.whole : walk.length ? walkOf(walk) : null;
+  // The day and the clock today's walk is on: the goal's, else the plan's.
+  const walkDay = goal ? { date: goal.date, zone: goal.zone } : trek ? { date: trek.date, zone: trek.zone } : null;
+  const left = toGo && toGo.distance >= 150 && walkDay && walkEnd ? { ...toGo, arrival: arrivalFor(clock, toGo.minutes, walkDay.date, walkDay.zone, walkEnd.lat, walkEnd.lon) } : null;
   const selectedPerson = person ? members.find((m) => m.id === person) : undefined;
   const personAt = person ? group?.presence.get(person) : undefined;
   // True when no card is shown along the bottom, so the buttons can sit right down at the bottom edge.
@@ -636,7 +711,7 @@ export function MapScreen() {
   return (
     <div className={cx('fixed right-0 top-0 left-[var(--nav-w)] overflow-hidden bg-wash', fullscreen ? 'bottom-0 z-40' : 'bottom-[calc(var(--tabbar-h)+var(--safe-bottom))]')}>
       <Suspense fallback={null}>
-        <MapView key={extraMaps.key} pack={pack} extras={extraMaps.maps} terrain={extraMaps.terrain} pins={pins} today={walk} selected={selected} onSelect={setSelected} me={me} focus={command} routes={drawn} hiddenLines={hiddenLines} start={startAt} tracks={tracks} wayBack={off?.wayBack} onDrag={() => setSteering(false)} onView={setView} heading={following ? (heading ?? rec?.course ?? null) : null} onPoi={(p) => (setPoi(p), setPerson(null))} onCentre={setCentre} hidden={hidden} people={hiddenLines.includes('people') ? NOBODY : people} onPerson={(id) => (setPerson(id), setSelected(null), setPoi(null))} />
+        <MapView key={extraMaps.key} pack={pack} extras={extraMaps.maps} terrain={extraMaps.terrain} pins={pins} today={todayLine} selected={selected} onSelect={setSelected} me={me} focus={command} routes={drawn} hiddenLines={hiddenLines} start={startAt} tracks={tracks} wayBack={off?.wayBack} onDrag={() => setSteering(false)} onView={setView} heading={following ? (heading ?? rec?.course ?? null) : null} onPoi={(p) => (setPoi(p && asMappedPlace(p)), setPerson(null))} onCentre={setCentre} hidden={hidden} people={hiddenLines.includes('people') ? NOBODY : people} onPerson={(id) => (setPerson(id), setSelected(null), setPoi(null))} />
       </Suspense>
 
       {/* The three-dots menu closes when the map behind it is clicked. */}
@@ -1071,11 +1146,16 @@ export function MapScreen() {
                 {poi.name && <span>{POI_LABEL[poi.kind] ?? 'Place'}</span>}
                 {poiAway !== null && <span className="text-ink-soft">{poi.name ? ', ' : ''}{fromYou(poiAway)}</span>}
               </p>
-              {!readOnly && (
-                <Button className="mt-2" onClick={() => addStopAt({ lat: poi.lat, lon: poi.lon, name: poi.name || POI_LABEL[poi.kind], kind: poi.kind })}>
-                  Add to plan
-                </Button>
-              )}
+              {tappedIsGoal && <p className="text-sm font-semibold">Today's goal</p>}
+              <div className="flex flex-wrap gap-x-2">
+                {goalButton(poi, poi.name || placeAt(poi) || POI_LABEL[poi.kind] || 'Goal')}
+                {directionsButton(poi, poi.name || placeAt(poi) || POI_LABEL[poi.kind] || 'this place')}
+                {!readOnly && (
+                  <Button className="mt-2" onClick={() => addStopAt({ lat: poi.lat, lon: poi.lon, name: poi.name || POI_LABEL[poi.kind], kind: poi.kind })}>
+                    Add to plan
+                  </Button>
+                )}
+              </div>
             </div>
             <button type="button" onClick={() => setPoi(null)} className="inline-flex size-12 shrink-0 items-center justify-center text-ink-soft active:text-ink" aria-label="Close">
               <X className="size-5" aria-hidden />
@@ -1090,6 +1170,7 @@ export function MapScreen() {
                   {isNumberLabel(pin.label) && <span className="font-semibold">{pin.label} m</span>}
                   {away !== null && <span className="text-ink-soft">{isNumberLabel(pin.label) && ', '}{fromYou(away)}</span>}
                 </p>
+                {tappedIsGoal && <p className="text-sm font-semibold">Today's goal{goal?.whole ? `: ${km(goal.whole.distance)} from ${goal.from?.name || 'where today began'}, about ${walkTime(goal.whole.minutes)} of walking` : ''}</p>}
                 <ul className="mt-1 text-sm text-ink-soft">
                   {stops.slice(0, 3).map((s) => {
                     const d = describeDate(s.date);
@@ -1100,23 +1181,27 @@ export function MapScreen() {
                     );
                   })}
                 </ul>
+                <div className="flex flex-wrap gap-x-2">
+                  {goalButton(pin, pin.title)}
+                  {directionsButton(pin, pin.title)}
+                </div>
               </div>
             ) : (
               <div className="min-w-0 flex-1 py-1">
                 <p className="text-sm text-ink-soft">
-                  {day === today ? 'Today' : 'First day of the trip'}, {weekday} {dayNo} {month}
+                  {goal ? "Today's goal" : day === today ? 'Today' : 'First day of the trip'}, {weekday} {dayNo} {month}
                 </p>
-                <p className="display truncate text-lg">{main ? <StopTitle stop={main} /> : 'Nothing planned'}</p>
+                <p className="display truncate text-lg">{goal ? goal.name : main ? <StopTitle stop={main} /> : 'Nothing planned'}</p>
                 {stats && (
                   <p className="tnum text-sm">
                     <span className="font-semibold">{km(stats.distance)}</span> on the trail, about <span className="font-semibold">{metres(Math.round(stats.ascent / 10) * 10)}</span> up and {metres(Math.round(stats.descent / 10) * 10)} down
                     {wholeWalk && <>: about <span className="font-semibold">{walkTime(wholeWalk.minutes)}</span> of walking</>}
                   </p>
                 )}
-                {left && trek && (
+                {left && walkDay && (
                   <p className={cx('tnum text-sm', left.arrival && left.arrival.spare < 0 && 'font-semibold text-danger')}>
                     From you: <span className="font-semibold">{km(left.distance)}</span> to go, about <span className="font-semibold">{walkTime(left.minutes)}</span>
-                    {left.arrival && <>. There by about {clockIn(left.arrival.at, trek.zone)}; {left.arrival.spare < 0 ? `the valley is dark from about ${clockIn(left.arrival.dusk, trek.zone)}` : `light until about ${clockIn(left.arrival.dusk, trek.zone)}`}</>}.
+                    {left.arrival && <>. There by about {clockIn(left.arrival.at, walkDay.zone)}; {left.arrival.spare < 0 ? `the valley is dark from about ${clockIn(left.arrival.dusk, walkDay.zone)}` : `light until about ${clockIn(left.arrival.dusk, walkDay.zone)}`}</>}.
                   </p>
                 )}
                 {day === today && <WalkProgress now={clock} compact />}

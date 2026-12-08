@@ -21,6 +21,7 @@ import { createStore, getPref, setPref, soundMuted } from '@/lib/prefs.ts';
 import { nowLocal, useNow } from '@/lib/time.ts';
 import { useTrip } from '@/lib/trip.tsx';
 import { pathBetween } from './geo.ts';
+import { useDayWalk } from './goal.ts';
 import { useRoutes } from './routes.ts';
 import { noteFix } from './walktime.ts';
 
@@ -268,11 +269,15 @@ function useGuideLines(): Line[] {
   // Keyed by which route it is, not by the object: the trip's data is read afresh on every sync, and
   // a fresh copy of the same route must not start the judging over.
   const chosenKey = chosen ? `${chosen.id}:${chosen.line.length}` : '';
+  const dayWalk = useDayWalk(useNow());
+  const goal = dayWalk?.kind === 'goal' ? dayWalk : null;
   return useMemo(() => {
     const walk: Line = (from && to ? (pathBetween(from, to) ?? []) : []).flatMap((leg) => (leg.reversed ? [...leg.line].reverse() : leg.line).map(([lon, lat]): [number, number] => [lon, lat]));
-    return [chosen?.line ?? [], walk].filter((l) => l.length > 1);
+    // Walking to the group's goal for today is being on the route, whatever the plan says.
+    const toGoal: Line = (goal?.points ?? []).map(([lon, lat]): [number, number] => [lon, lat]);
+    return [chosen?.line ?? [], walk, toGoal].filter((l) => l.length > 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chosenKey, from, to]);
+  }, [chosenKey, from, to, goal?.key]);
 }
 
 /**

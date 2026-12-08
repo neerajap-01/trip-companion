@@ -32,10 +32,14 @@ export const TYPES = {
   budget: 'budget',
   nudge: 'nudge',
   doc: 'doc',
+  goal: 'goal',
 } as const;
 
 /** The trip's one meeting point lives in an entity with this id: setting a new one replaces the old. */
 export const MEET_EID = 'meet';
+
+/** The group's goal for the day lives in one entity with this id: setting a new one replaces the old. */
+export const GOAL_EID = 'goal';
 
 /** The trip's settings live in one entity with this id. */
 export const TRIP_EID = 'trip';
@@ -679,6 +683,8 @@ export interface TrackPart extends Base {
   track: string;
   n: number;
   points: TrackPoint[];
+  /** True for a stretch that was filled in along the trail, not read from the GPS. */
+  est: boolean;
 }
 export function readTrackPart(e: Entity): TrackPart | null {
   if (e.deleted) return null;
@@ -690,7 +696,7 @@ export function readTrackPart(e: Entity): TrackPart | null {
     if (!Array.isArray(p) || typeof p[0] !== 'number' || typeof p[1] !== 'number') continue;
     points.push([p[0], p[1], typeof p[2] === 'number' ? p[2] : null, typeof p[3] === 'number' ? p[3] : 0]);
   }
-  return { ...base(e), track, n: num(f.n), points };
+  return { ...base(e), track, n: num(f.n), points, est: f.est === true };
 }
 
 // ---------------------------------------------------------------- routes
@@ -794,6 +800,36 @@ export function readMeet(e: Entity): Meet | null {
   const lon = optNum(e.fields.lon);
   if (lat === undefined || lon === undefined || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
   return { ...base(e), lat, lon, member: str(e.fields.member), at: num(e.fields.at), cleared: e.fields.cleared === true };
+}
+
+/**
+ * Where the group means to walk to today, when that is not what the plan says (or the plan says nothing).
+ * It is for one date only, and leaves the plan as it is.
+ */
+export interface Goal extends Base {
+  /** The day it is for, YYYY-MM-DD. */
+  date: string;
+  name: string;
+  lat: number;
+  lon: number;
+  /** Where the day's walk set off from, when the phone that set the goal could tell. */
+  start: { name: string; lat: number; lon: number } | null;
+  /** Member id of who set it. */
+  member: string;
+  at: number;
+  /** True once someone has removed it. */
+  cleared: boolean;
+}
+export function readGoal(e: Entity): Goal | null {
+  if (e.deleted) return null;
+  const lat = optNum(e.fields.lat);
+  const lon = optNum(e.fields.lon);
+  const date = str(e.fields.date);
+  if (lat === undefined || lon === undefined || Math.abs(lat) > 90 || Math.abs(lon) > 180 || !isDate(date)) return null;
+  const startLat = optNum(e.fields.startLat);
+  const startLon = optNum(e.fields.startLon);
+  const start = startLat !== undefined && startLon !== undefined && Math.abs(startLat) <= 90 && Math.abs(startLon) <= 180 ? { name: str(e.fields.startName), lat: startLat, lon: startLon } : null;
+  return { ...base(e), date, name: str(e.fields.name).trim() || 'Goal', lat, lon, start, member: str(e.fields.member), at: num(e.fields.at), cleared: e.fields.cleared === true };
 }
 
 /**
