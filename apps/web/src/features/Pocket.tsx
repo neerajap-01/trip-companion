@@ -2,7 +2,7 @@ import { Moon } from 'lucide-react';
 import { setListening } from '@/features/group/live.ts';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { km } from '@/features/map/geo.ts';
-import { duration, recording } from '@/features/map/tracking.ts';
+import { duration, recordedMs, recording } from '@/features/map/tracking.ts';
 import { DEVICE } from '@/lib/device.ts';
 import { createStore } from '@/lib/prefs.ts';
 
@@ -95,7 +95,8 @@ export function Pocket() {
         <p className="display tnum mt-2 text-3xl">{time}</p>
         {rec && (
           <p className="tnum mt-1 text-lg">
-            {km(rec.distanceM)} · {duration(Math.max(now, rec.startedAt) - rec.startedAt)}
+            {rec.pausedAt !== null && 'Paused · '}
+            {km(rec.distanceM)} · {duration(recordedMs(rec, now))}
           </p>
         )}
         <p className="mt-3 text-sm">{rec ? 'Recording your walk. The walkie-talkie is listening.' : 'The walkie-talkie is listening.'}</p>

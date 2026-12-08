@@ -1745,6 +1745,60 @@ test("today's goal: a place found on the map becomes the day's goal for the whol
   await other.close();
 });
 
+test('a recording can be paused: nothing is added and its clock stands still, Resume carries on, and walking on while paused carries it on by itself with the gap filled in along the trail', async ({ browser }) => {
+  const invite = freshTrip();
+  // At Chhomrong, the end of today's walk in the plan.
+  const phone = await browser.newContext({ timezoneId: 'Asia/Kathmandu', permissions: ['geolocation'], geolocation: { latitude: 28.4162, longitude: 83.8196, accuracy: 8 } });
+  const a = await join_(phone, invite, 'Asha');
+  await a.goto('/map');
+  await a.getByRole('button', { name: /Download the map/ }).click();
+  await a.locator('canvas').waitFor({ timeout: 120_000 });
+  await a.waitForTimeout(2000);
+  await a.getByRole('button', { name: 'Start recording my walk' }).click();
+  const panel = a.getByRole('status', { name: 'Recording your walk' });
+  await expect(panel).toBeVisible();
+  for (let step = 1; step <= 3; step++) {
+    await phone.setGeolocation({ latitude: 28.4162 + step * 0.0001, longitude: 83.8196 + step * 0.0001, accuracy: 8 });
+    await a.waitForTimeout(700);
+  }
+  // The way to where the recording began is filled in first, so the distance is already some kilometres.
+  await expect(panel).toContainText(/7\.9 km/, { timeout: 10_000 });
+
+  // Pause: the panel says so, and neither the distance nor the time moves, though the phone does a little.
+  await panel.getByRole('button', { name: 'Pause recording' }).click();
+  const paused = a.getByRole('status', { name: 'Recording paused' });
+  await expect(paused).toContainText('Paused: nothing is added. It carries on by itself once you walk on.');
+  const stood = await paused.locator('dl').innerText();
+  await phone.setGeolocation({ latitude: 28.4162 + 0.0006, longitude: 83.8196 + 0.0006, accuracy: 8 });
+  await a.waitForTimeout(2500);
+  expect(await paused.locator('dl').innerText()).toBe(stood);
+  await a.screenshot({ path: 'test-results/walk-paused.png' });
+  // Made small, and on other screens, it still says it is paused.
+  await paused.getByRole('button', { name: 'Make this smaller' }).click();
+  await expect(a.getByRole('button', { name: /Recording paused: 7\.9 km/ })).toContainText('Paused');
+  await a.getByRole('button', { name: /Recording paused: .*Show details/ }).click();
+
+  // Resume by hand: recording again, and the short way moved meanwhile is simply walked on from.
+  await paused.getByRole('button', { name: 'Resume recording' }).click();
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Pause recording' })).toBeVisible();
+
+  // Paused again and forgotten: once the phone is well along the trail (Lower Sinuwa, 2.8 km on), the recording
+  // carries on by itself, and the way there is filled in along the trail.
+  await panel.getByRole('button', { name: 'Pause recording' }).click();
+  await expect(paused).toBeVisible();
+  const legs = JSON.parse(readFileSync(join(ROOT, 'apps/web/src/data/route.json'), 'utf8')) as { from: string; to: string; line: [number, number, number][] }[];
+  const sinuwa = legs.find((l) => l.from === 'chhomrong' && l.to === 'lower-sinuwa')!.line.at(-1)!;
+  await phone.setGeolocation({ latitude: sinuwa[1], longitude: sinuwa[0], accuracy: 8 });
+  await expect(a.getByText('Recording again: you have walked on from where you paused')).toBeVisible({ timeout: 10_000 });
+  await expect(panel).toContainText(/1[01] km/, { timeout: 10_000 });
+  await a.screenshot({ path: 'test-results/walk-resumed.png' });
+
+  await panel.getByRole('button', { name: 'Stop recording' }).click();
+  await expect(a.getByText(/Walk saved: 1[01] km in \d+:\d\d/)).toBeVisible();
+  await phone.close();
+});
+
 test('directions on the trail: switched on from the map menu, they show what comes next, say it shortly before, turn round with the walker, and can be silenced or switched off', async ({ browser }) => {
   const invite = freshTrip();
   // The trail from Chhomrong to Lower Sinuwa, as the app has it.

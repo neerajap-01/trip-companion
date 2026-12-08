@@ -39,7 +39,14 @@ export interface Recording {
   problem: string;
   /** The direction being walked, in degrees from north, from the last two GPS points. Null until there are two. */
   course: number | null;
+  /** When the pause now in force began, or null while recording. */
+  pausedAt: number | null;
+  /** How long it has been paused in all, not counting a pause now in force. */
+  pausedMs: number;
 }
+
+/** How long the walk has been recorded for: from its start to now, with the pauses left out. */
+export const recordedMs = (rec: Pick<Recording, 'startedAt' | 'pausedAt' | 'pausedMs'>, now: number) => Math.max(0, (rec.pausedAt ?? now) - rec.startedAt - rec.pausedMs);
 
 /** The walk being recorded on this phone right now, or null. */
 export const recording = createStore<Recording | null>(null);
@@ -61,6 +68,8 @@ const PART_POINTS = 40;
 const PART_MS = 60_000;
 /** Height wobbles by a few metres even standing still; only climbs larger than this are counted. */
 const CLIMB_STEP_M = 4;
+/** Paused and then carried this far, the walker has plainly set off again: recording carries on by itself. */
+const WALKED_ON_M = 150;
 
 let watch: number | null = null;
 let timer: ReturnType<typeof setInterval> | undefined;
@@ -70,6 +79,8 @@ let parts = 0;
 let lastSaved = 0;
 let climbFrom: number | null = null;
 let target = { trip: '', member: '' };
+/** Where the phone was when the recording was paused. */
+let pausedWhere: Spot | null = null;
 
 // ------------------------------------------------------------------ one unbroken walk
 
@@ -171,7 +182,7 @@ async function flush(end = false): Promise<void> {
     parts += 1;
     pending = [];
   }
-  changes.push({ type: TYPES.track, eid: now.id, fields: { member: target.member, startedAt: now.startedAt, endedAt: end ? Date.now() : 0, distanceM: Math.round(now.distanceM), ascentM: Math.round(now.ascentM) } });
+  changes.push({ type: TYPES.track, eid: now.id, fields: { member: target.member, startedAt: now.startedAt, endedAt: end ? Date.now() : 0, distanceM: Math.round(now.distanceM), ascentM: Math.round(now.ascentM), pausedMs: Math.round(now.pausedMs), pausedAt: now.pausedAt ?? 0 } });
   lastSaved = Date.now();
   await commit(target.trip, changes);
 }
@@ -182,7 +193,7 @@ function keepAwake(): void {
     .then((lock) => (wake = lock))
     .catch(() => null);
 }
-const onVisible = () => document.visibilityState === 'visible' && recording.get() && keepAwake();
+const onVisible = () => document.visibilityState === 'visible' && recording.get()?.pausedAt === null && keepAwake();
 
 /** Begin recording. Returns a message if it cannot start. */
 export function startTrack(trip: string, member: string): string {
@@ -195,7 +206,7 @@ export function startTrack(trip: string, member: string): string {
   lastSaved = Date.now();
   // The first good position is joined up with where the last recording stopped, or where the trek begins.
   awaiting = 'origin';
-  recording.set({ id: newEntityId(), startedAt: Date.now(), line: [], distanceM: 0, ascentM: 0, at: null, problem: '', course: null });
+  recording.set({ id: newEntityId(), startedAt: Date.now(), line: [], distanceM: 0, ascentM: 0, at: null, problem: '', course: null, pausedAt: null, pausedMs: 0 });
   listen();
   void flush(); // the walk exists from the first moment, even if the app is closed before the first stretch
   return '';
@@ -215,7 +226,8 @@ export function resumeTrack(trip: string, member: string, saved: SavedTrack): vo
   lastSaved = Date.now();
   const first = saved.line[0];
   const last = saved.line[saved.line.length - 1];
-  recording.set({ id: saved.id, startedAt: saved.startedAt, line: saved.line, distanceM: saved.distanceM, ascentM: saved.ascentM, at: last ? { lat: last[1], lon: last[0] } : null, problem: '', course: null });
+  // A recording that was paused when the app closed carries on like any other; the time since it was paused stays left out.
+  recording.set({ id: saved.id, startedAt: saved.startedAt, line: saved.line, distanceM: saved.distanceM, ascentM: saved.ascentM, at: last ? { lat: last[1], lon: last[0] } : null, problem: '', course: null, pausedAt: null, pausedMs: saved.pausedMs + (saved.pausedAt ? Math.max(0, Date.now() - saved.pausedAt) : 0) });
   const began = saved.firstAt || saved.startedAt;
   if (first && !saved.hasOrigin) joinUp(origins(saved.id, began, dateOf(began)), { lat: first[1], lon: first[0] }, began, dateOf(began), true);
   awaiting = last ? { lat: last[1], lon: last[0], at: saved.lastAt || null, date: dateOf(saved.lastAt || saved.startedAt) } : 'origin';
@@ -234,6 +246,12 @@ function listen(): void {
       if (pos.coords.accuracy > MAX_ACCURACY_M) {
         const waiting = recording.get()!;
         return recording.set({ ...waiting, at: waiting.at ?? here, problem: 'Waiting for a sharper GPS fix…' });
+      }
+      // Paused: nothing is added. But a phone carried well away from where it was paused is walking again.
+      const held = recording.get()!;
+      if (held.pausedAt !== null) {
+        if (!pausedWhere || haversine(pausedWhere, here) < WALKED_ON_M) return recording.set({ ...held, at: here, problem: '' });
+        unpauseTrack(true);
       }
       if (awaiting) {
         const from = awaiting;
@@ -271,10 +289,45 @@ function listen(): void {
   document.addEventListener('visibilitychange', onVisible);
 }
 
+/** Pause: nothing more is added to the walk, and its clock stops, until it is carried on. */
+export function pauseTrack(): void {
+  const now = recording.get();
+  if (!now || now.pausedAt !== null) return;
+  const last = now.line[now.line.length - 1];
+  pausedWhere = now.at ?? (last ? { lat: last[1], lon: last[0] } : null);
+  recording.set({ ...now, pausedAt: Date.now(), problem: '' });
+  // The screen may sleep while paused.
+  void wake?.release();
+  wake = null;
+  void flush();
+}
+
+/**
+ * Carry on after a pause. Whatever was walked meanwhile is filled in along the trail from where the pause
+ * began, once the phone knows where it is. `byItself` is when the app noticed the walking and did it unasked.
+ */
+export function unpauseTrack(byItself = false): void {
+  const now = recording.get();
+  if (!now || now.pausedAt === null) return;
+  const last = now.line[now.line.length - 1];
+  if (last) awaiting = { lat: last[1], lon: last[0], at: now.pausedAt, date: dateOf(now.pausedAt) };
+  recording.set({ ...now, pausedAt: null, pausedMs: now.pausedMs + Math.max(0, Date.now() - now.pausedAt) });
+  pausedWhere = null;
+  climbFrom = null;
+  keepAwake();
+  void flush();
+  if (byItself) toast('Recording again: you have walked on from where you paused');
+}
+
 /** Stop and save. Returns the finished walk's totals. */
 export async function stopTrack(): Promise<{ distanceM: number; ascentM: number; ms: number } | null> {
-  const now = recording.get();
+  let now = recording.get();
   if (!now) return null;
+  // Stopped while paused: the pause ends here, and its time stays left out.
+  if (now.pausedAt !== null) {
+    now = { ...now, pausedAt: null, pausedMs: now.pausedMs + Math.max(0, Date.now() - now.pausedAt) };
+    recording.set(now);
+  }
   if (watch !== null) navigator.geolocation.clearWatch(watch);
   watch = null;
   clearInterval(timer);
@@ -285,7 +338,7 @@ export async function stopTrack(): Promise<{ distanceM: number; ascentM: number;
   awaiting = null;
   setPref('recordingNow', '');
   recording.set(null);
-  return { distanceM: now.distanceM, ascentM: now.ascentM, ms: Date.now() - now.startedAt };
+  return { distanceM: now.distanceM, ascentM: now.ascentM, ms: recordedMs(now, Date.now()) };
 }
 
 export interface SavedTrack extends Track {

@@ -3,7 +3,7 @@ import { PersonButton } from '@/features/group/PersonButton.tsx';
 import { describeDate } from '@trek/core';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Flag, Moon, Check, ChevronDown, ChevronUp, Download, Ellipsis, FileUp, Footprints, Link2, Play, Radio, Square, Trash2, Layers, LocateFixed, Volume2, VolumeX, MapPinPlus, Maximize2, MessageSquare, Milestone, Minimize2, Minus, Mountain, Plus, Route, Search, UserRound, Users, X } from 'lucide-react';
+import { Flag, Moon, Pause, Check, ChevronDown, ChevronUp, Download, Ellipsis, FileUp, Footprints, Link2, Play, Radio, Square, Trash2, Layers, LocateFixed, Volume2, VolumeX, MapPinPlus, Maximize2, MessageSquare, Milestone, Minimize2, Minus, Mountain, Plus, Route, Search, UserRound, Users, X } from 'lucide-react';
 import { pocketMode } from '@/features/Pocket.tsx';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { km, pathBetween, pathStats, PLACE_BY_ID, haversine, type PathLeg } from '@/features/map/geo.ts';
@@ -13,7 +13,7 @@ import type { DrawnRoute, ExtraMap, MapAction, MapCommand, PersonPin, Pin, Poi, 
 import { chooseRoute, deleteRoute, routeFromFile, routeFromLink, routePreview, saveRoute, simplify, useRoutes, type RouteOption } from '@/features/map/routes.ts';
 import { lastFix } from '@/lib/position.ts';
 import { MapsList } from '@/features/map/MapsList.tsx';
-import { duration, recording, recordingSmall, startTrack, stopTrack, useTracks } from '@/features/map/tracking.ts';
+import { duration, pauseTrack, recordedMs, recording, recordingSmall, startTrack, stopTrack, unpauseTrack, useTracks } from '@/features/map/tracking.ts';
 import { offRoute, quietOffRoute, reportFix, roughly, showWayBack, wayWord } from '@/features/map/offroute.ts';
 import { toast } from '@/ui/Toast.tsx';
 import { onlineMembers } from '@/lib/sync.ts';
@@ -781,10 +781,11 @@ export function MapScreen() {
             {!toolsOpen && (
               <div className="mr-auto flex flex-col items-start gap-2">
               {rec && recSmall && !toolsOpen && (
-                <button type="button" onClick={() => recordingSmall.set(false)} className="pointer-events-auto inline-flex h-11 items-center gap-2 rounded-full border-2 border-ink bg-paper px-3.5 text-sm font-bold active:bg-wash" aria-label={`Recording your walk: ${km(rec.distanceM)}, ${duration(recTick - rec.startedAt)}. Show details`}>
-                  <span className="size-2.5 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />
+                <button type="button" onClick={() => recordingSmall.set(false)} className="pointer-events-auto inline-flex h-11 items-center gap-2 rounded-full border-2 border-ink bg-paper px-3.5 text-sm font-bold active:bg-wash" aria-label={`${rec.pausedAt !== null ? 'Recording paused' : 'Recording your walk'}: ${km(rec.distanceM)}, ${duration(recordedMs(rec, recTick))}. Show details`}>
+                  <span className={rec.pausedAt !== null ? 'size-2.5 rounded-full bg-ink-soft' : 'size-2.5 animate-pulse rounded-full bg-[#c8102e]'} aria-hidden />
                   <span className="tnum">
-                    {km(rec.distanceM)} · {duration(recTick - rec.startedAt)}
+                    {rec.pausedAt !== null && 'Paused · '}
+                    {km(rec.distanceM)} · {duration(recordedMs(rec, recTick))}
                   </span>
                   <ChevronUp className="size-4" aria-hidden />
                 </button>
@@ -1019,13 +1020,13 @@ export function MapScreen() {
             )}
           </div>
         ) : rec && !recSmall ? (
-          <div className="pointer-events-auto rounded-lg border-2 border-ink bg-paper p-3" role="status" aria-label="Recording your walk">
+          <div className="pointer-events-auto rounded-lg border-2 border-ink bg-paper p-3" role="status" aria-label={rec.pausedAt !== null ? 'Recording paused' : 'Recording your walk'}>
             <div className="flex items-center gap-3">
-              <span className="size-3 shrink-0 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />
+              <span className={rec.pausedAt !== null ? 'size-3 shrink-0 rounded-full bg-ink-soft' : 'size-3 shrink-0 animate-pulse rounded-full bg-[#c8102e]'} aria-hidden />
               <dl className="grid min-w-0 flex-1 grid-cols-3 gap-1 text-center">
                 {[
                   { label: 'Distance', value: km(rec.distanceM) },
-                  { label: 'Time', value: duration(recTick - rec.startedAt) },
+                  { label: 'Time', value: duration(recordedMs(rec, recTick)) },
                   { label: 'Climbed', value: `${Math.round(rec.ascentM)} m` },
                 ].map((item) => (
                   <div key={item.label}>
@@ -1034,12 +1035,23 @@ export function MapScreen() {
                   </div>
                 ))}
               </dl>
-              <button type="button" onClick={() => void stopWalk()} className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#c8102e] px-4 font-bold text-white active:opacity-85" aria-label="Stop recording">
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {rec.pausedAt !== null ? (
+                <button type="button" onClick={() => unpauseTrack()} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-4 font-bold text-snow active:opacity-85" aria-label="Resume recording">
+                  <Play className="size-4 fill-current" aria-hidden /> Resume
+                </button>
+              ) : (
+                <button type="button" onClick={() => pauseTrack()} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-wash px-4 font-bold active:bg-line" aria-label="Pause recording">
+                  <Pause className="size-4 fill-current" aria-hidden /> Pause
+                </button>
+              )}
+              <button type="button" onClick={() => void stopWalk()} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#c8102e] px-4 font-bold text-white active:opacity-85" aria-label="Stop recording">
                 <Square className="size-4 fill-current" aria-hidden /> Stop
               </button>
             </div>
             <div className="mt-1 flex items-center gap-2">
-              <p className="min-w-0 flex-1 text-xs text-ink-soft">{rec.problem || (steering ? 'Keep the app open while you walk, or use pocket mode.' : 'Map moved. Tap the target button to follow yourself again.')}</p>
+              <p className="min-w-0 flex-1 text-xs text-ink-soft">{rec.problem || (rec.pausedAt !== null ? 'Paused: nothing is added. It carries on by itself once you walk on.' : steering ? 'Keep the app open while you walk, or use pocket mode.' : 'Map moved. Tap the target button to follow yourself again.')}</p>
               <button type="button" onClick={() => pocketMode.set(true)} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-wash px-3 text-sm font-semibold active:bg-line">
                 <Moon className="size-4" aria-hidden /> Pocket mode
               </button>
@@ -1329,7 +1341,7 @@ export function MapScreen() {
                       {t.member === myself?.id ? 'You' : memberName(t.member)}, {when.weekday} {when.day} {when.month}
                     </span>
                     <span className="tnum block text-sm text-ink-soft">
-                      {km(t.distanceM)} · {t.endedAt ? duration(t.endedAt - t.startedAt) : t.id === rec?.id ? 'recording now' : 'not finished'} · {Math.round(t.ascentM)} m climbed
+                      {km(t.distanceM)} · {t.endedAt ? duration(t.endedAt - t.startedAt - t.pausedMs) : t.id === rec?.id ? 'recording now' : 'not finished'} · {Math.round(t.ascentM)} m climbed
                     </span>
                   </button>
                   {!readOnly && t.id !== rec?.id && t.line.length > 1 && (
