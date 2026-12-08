@@ -1,7 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { km } from './geo.ts';
-import { duration, recording } from './tracking.ts';
+import { duration, recordedMs, recording } from './tracking.ts';
 
 /**
  * Shown on every screen except the map while a walk is being recorded, so it is never forgotten.
@@ -22,11 +22,12 @@ export function RecordingPill() {
     <Link
       to="/map"
       className="fixed bottom-[calc(var(--tabbar-h)+var(--safe-bottom)+10px)] left-[calc(var(--nav-w)+max(12px,(100vw-var(--nav-w)-var(--page-w))/2+12px))] z-[46] inline-flex h-11 items-center gap-2 rounded-full border-2 border-ink bg-paper px-3.5 text-sm font-bold text-ink shadow-none active:bg-wash"
-      aria-label={`Recording your walk: ${km(rec.distanceM)}, ${duration(now - rec.startedAt)}. Open the map`}
+      aria-label={`${rec.pausedAt !== null ? 'Recording paused' : 'Recording your walk'}: ${km(rec.distanceM)}, ${duration(recordedMs(rec, now))}. Open the map`}
     >
-      <span className="size-2.5 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />
+      <span className={rec.pausedAt !== null ? 'size-2.5 rounded-full bg-ink-soft' : 'size-2.5 animate-pulse rounded-full bg-[#c8102e]'} aria-hidden />
       <span className="tnum">
-        {km(rec.distanceM)} · {duration(Math.max(now, rec.startedAt) - rec.startedAt)}
+        {rec.pausedAt !== null && 'Paused · '}
+        {km(rec.distanceM)} · {duration(recordedMs(rec, now))}
       </span>
     </Link>
   );

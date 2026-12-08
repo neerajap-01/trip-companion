@@ -667,13 +667,17 @@ export interface Track extends Base {
   endedAt: number;
   distanceM: number;
   ascentM: number;
+  /** How long the recording was paused in all: left out of the walk's time. */
+  pausedMs: number;
+  /** When it was paused, if it is paused now; else 0. */
+  pausedAt: number;
 }
 export function readTrack(e: Entity): Track | null {
   if (e.deleted) return null;
   const f = e.fields;
   const member = str(f.member);
   if (!member || !num(f.startedAt)) return null;
-  return { ...base(e), member, startedAt: num(f.startedAt), endedAt: num(f.endedAt), distanceM: Math.max(0, num(f.distanceM)), ascentM: Math.max(0, num(f.ascentM)) };
+  return { ...base(e), member, startedAt: num(f.startedAt), endedAt: num(f.endedAt), distanceM: Math.max(0, num(f.distanceM)), ascentM: Math.max(0, num(f.ascentM)), pausedMs: Math.max(0, num(f.pausedMs)), pausedAt: Math.max(0, num(f.pausedAt)) };
 }
 
 /** One point of a path: longitude, latitude, height in metres (null if the phone did not know) and the time. */
