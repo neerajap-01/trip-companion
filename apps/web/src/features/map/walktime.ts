@@ -159,15 +159,33 @@ export interface TrailLine extends Walk {
   points: [number, number, number][];
 }
 
-function bestWay(from: { lat: number; lon: number }, to: { lat: number; lon: number }, reachM: number, reachToM = SNAP_M): { walk: Walk; line: () => [number, number, number][] } | null {
+/** The legs a way follows, in walking order, with how much of the first lies before the start and of the last after the end (metres along the line). */
+interface Followed {
+  path: PathLeg[];
+  skip: number;
+  short: number;
+}
+interface Way {
+  walk: Walk;
+  line: () => [number, number, number][];
+  legs: () => Followed;
+}
+
+function bestWay(from: { lat: number; lon: number }, to: { lat: number; lon: number }, reachM: number, reachToM = SNAP_M): Way | null {
   const a = snap(from, reachM);
   const b = snap(to, reachToM);
   if (!a || !b) return null;
-  const ways: { walk: Walk; line: () => [number, number, number][] }[] = [];
+  const ways: Way[] = [];
+  const whole = (leg: Leg) => sumsOf(leg).dist[leg.line.length - 1]!;
   if (a.leg === b.leg && !(atPlace(a) && atPlace(b))) {
     const s = sumsOf(a.leg);
     const along: Stretch = { distance: Math.abs(b.dist - a.dist) * s.fDist, ascent: Math.abs(b.up - a.up) * s.fUp, descent: Math.abs(b.down - a.down) * s.fDown };
-    ways.push({ walk: total([b.dist >= a.dist ? along : flip(along)]), line: () => cut(a.leg, a.dist, b.dist) });
+    const onwards = b.dist >= a.dist;
+    ways.push({
+      walk: total([onwards ? along : flip(along)]),
+      line: () => cut(a.leg, a.dist, b.dist),
+      legs: () => ({ path: [{ ...a.leg, reversed: !onwards }], skip: onwards ? a.dist : whole(a.leg) - a.dist, short: onwards ? whole(a.leg) - b.dist : b.dist }),
+    });
   }
   const far = (leg: Leg, end: 'from' | 'to') => (end === 'to' ? sumsOf(leg).dist[leg.line.length - 1]! : 0);
   for (const endA of endsOf(a)) {
@@ -182,18 +200,24 @@ function bestWay(from: { lat: number; lon: number }, to: { lat: number; lon: num
       ways.push({
         walk: total([toEnd(a, endA), ...between.map(asWalked), flip(toEnd(b, endB))]),
         line: () => [...cut(a.leg, a.dist, far(a.leg, endA)), ...between.flatMap((leg) => (leg.reversed ? [...leg.line].reverse() : leg.line)), ...cut(b.leg, far(b.leg, endB), b.dist)],
+        // A point that is at a village starts (or ends) there: the few metres of whichever trail it was matched to are left out.
+        legs: () => ({
+          path: [...(atPlace(a) ? [] : [{ ...a.leg, reversed: endA === 'from' }]), ...between, ...(atPlace(b) ? [] : [{ ...b.leg, reversed: endB === 'to' }])],
+          skip: atPlace(a) ? 0 : endA === 'to' ? a.dist : whole(a.leg) - a.dist,
+          short: atPlace(b) ? 0 : endB === 'from' ? whole(b.leg) - b.dist : b.dist,
+        }),
       });
     }
   }
-  return ways.reduce<(typeof ways)[number] | null>((best, way) => (!best || way.walk.minutes < best.walk.minutes ? way : best), null);
+  return ways.reduce<Way | null>((best, way) => (!best || way.walk.minutes < best.walk.minutes ? way : best), null);
 }
 
 /**
  * The walk between any two points, along the mapped trails. Null when either of them is not on a mapped
  * trail (give or take `reachM` for the first, which is usually a phone's position).
  */
-export function trailBetween(from: { lat: number; lon: number }, to: { lat: number; lon: number }, reachM = SNAP_M): Walk | null {
-  return bestWay(from, to, reachM)?.walk ?? null;
+export function trailBetween(from: { lat: number; lon: number }, to: { lat: number; lon: number }, reachM = SNAP_M, reachToM = SNAP_M): Walk | null {
+  return bestWay(from, to, reachM, reachToM)?.walk ?? null;
 }
 
 /**
@@ -214,6 +238,16 @@ export function trailLineThrough(through: { lat: number; lon: number }[], reachM
     out.points.push(...way.line());
   }
   return out;
+}
+
+/** Is this point on a mapped trail, give or take `reachM`? */
+export const nearTrail = (p: { lat: number; lon: number }, reachM = SNAP_M) => snap(p, reachM) !== null;
+
+/** A walk between two points with its line and the legs it follows, for directions along it. */
+export interface TrailWay extends TrailLine, Followed {}
+export function trailWay(from: { lat: number; lon: number }, to: { lat: number; lon: number }, reachM = SNAP_M): TrailWay | null {
+  const way = bestWay(from, to, reachM, reachM);
+  return way ? { ...way.walk, points: way.line(), ...way.legs() } : null;
 }
 
 // ------------------------------------------------------------------ the phone's position, for any screen

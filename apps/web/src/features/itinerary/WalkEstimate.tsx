@@ -1,7 +1,7 @@
 import { formatDuration, zonedToUtc, type Stop } from '@trek/core';
 import { useMemo, useSyncExternalStore } from 'react';
 import { km, pathBetween, PLACE_BY_ID } from '@/features/map/geo.ts';
-import { arrivalFor, clockIn, FIX_FRESH_MS, liveFix, trailBetween, walkOf, walkTime } from '@/features/map/walktime.ts';
+import { arrivalFor, clockIn, FIX_FRESH_MS, liveFix, trailBetween, walkOf, walkTime, type Walk } from '@/features/map/walktime.ts';
 import { Notice } from '@/ui/bits.tsx';
 
 interface Props {
@@ -16,22 +16,38 @@ const THERE_M = 150;
 /** Less light than this to spare on arriving is worth a caution. */
 const TIGHT_MIN = 45;
 
+/** A walk to estimate: the whole of it, where it ends, and the day and clock it is walked on. */
+export interface WalkToEstimate {
+  whole: Walk;
+  end: { lat: number; lon: number };
+  date: string;
+  zone: string;
+  /** When the plan says it starts, if it does. */
+  plannedStart: number | null;
+  /** How far from a mapped trail the end may stand. */
+  reachToM?: number;
+}
+
 /**
  * How long a planned walk takes on foot, when that puts the group at the other end, and whether the
  * valley still has light by then. Once the phone is on the trail it counts from where the phone is.
  */
 export function WalkEstimate({ stop, now, live }: Props) {
-  const fix = useSyncExternalStore(liveFix.subscribe, liveFix.get);
-  const whole = useMemo(() => {
+  const walk = useMemo((): WalkToEstimate | null => {
     const path = pathBetween(stop.fromPlace, stop.toPlace);
-    return path ? walkOf(path) : null;
-  }, [stop.fromPlace, stop.toPlace]);
-  const end = PLACE_BY_ID.get(stop.toPlace);
-  const here = live && fix && Date.now() - fix.at < FIX_FRESH_MS ? fix : null;
-  const toGo = useMemo(() => (here && end ? trailBetween(here, end, 120 + here.accuracy) : null), [here, end]);
-  if (!whole || !end) return null;
+    const end = PLACE_BY_ID.get(stop.toPlace);
+    return path && end ? { whole: walkOf(path), end, date: stop.date, zone: stop.zone, plannedStart: stop.start ? zonedToUtc(stop.date, stop.start, stop.zone) : null } : null;
+  }, [stop.fromPlace, stop.toPlace, stop.date, stop.zone, stop.start]);
+  return walk ? <Estimate walk={walk} now={now} live={live} /> : null;
+}
 
-  const clock = (ms: number) => clockIn(ms, stop.zone);
+/** The same for any walk along the trails, such as the one to today's goal. */
+export function Estimate({ walk: { whole, end, date, zone, plannedStart, reachToM = 150 }, now, live }: { walk: WalkToEstimate; now: number; live: boolean }) {
+  const fix = useSyncExternalStore(liveFix.subscribe, liveFix.get);
+  const here = live && fix && Date.now() - fix.at < FIX_FRESH_MS ? fix : null;
+  const toGo = useMemo(() => (here ? trailBetween(here, end, 120 + here.accuracy, reachToM) : null), [here, end, reachToM]);
+
+  const clock = (ms: number) => clockIn(ms, zone);
   const facts = (
     <p className="tnum">
       <span className="font-semibold">{km(whole.distance)}</span> on the trail, about <span className="font-semibold">{walkTime(whole.minutes)}</span> of walking
@@ -40,10 +56,9 @@ export function WalkEstimate({ stop, now, live }: Props) {
   if (toGo && toGo.distance < THERE_M) return <div className="mt-2">{facts}</div>;
 
   // Counted from where the phone is, else from the planned start, else (today) from this minute.
-  const plannedStart = stop.start ? zonedToUtc(stop.date, stop.start, stop.zone) : null;
   const basis = toGo ? 'here' : plannedStart !== null && (!live || now <= plannedStart + 10 * 60_000) ? 'plan' : live ? 'now' : 'none';
   const walk = toGo ?? whole;
-  const arrival = arrivalFor(basis === 'plan' ? plannedStart! : now, walk.minutes, stop.date, stop.zone, end.lat, end.lon);
+  const arrival = arrivalFor(basis === 'plan' ? plannedStart! : now, walk.minutes, date, zone, end.lat, end.lon);
   if (!arrival) return <div className="mt-2">{facts}</div>;
 
   const leaveBy = `Leave by ${clock(arrival.leaveBy)}`;

@@ -10,6 +10,7 @@ import { useItinerary } from '@/features/itinerary/data.ts';
 import { getPref, setPref } from '@/lib/prefs.ts';
 import { nowLocal } from '@/lib/time.ts';
 import { pathBetween, PLACE_BY_ID } from './geo.ts';
+import { GOAL_REACH_M, useDayWalk } from './goal.ts';
 import { FIX_FRESH_MS, liveFix, trailBetween, walkOf, type Walk } from './walktime.ts';
 
 export interface Bar {
@@ -28,6 +29,8 @@ export interface TrekProgress {
   today: (Bar & { /** When the position behind it was read, if that was not just now. */ asOf: number | null }) | null;
   /** True when there is a walk today (whether or not the phone has been located on it). */
   walkingToday: boolean;
+  /** The group's goal for today, when today's figures are counted to it and not to the plan's stop. */
+  goalName: string | null;
   /** Null when the plan has fewer than two walking days. */
   trek: (Bar & { day: number; days: number }) | null;
 }
@@ -41,9 +44,9 @@ interface Kept {
   left: Walk;
   at: number;
 }
-function kept(date: string, to: string): Kept | null {
+function kept(pref: string, date: string, to: string): Kept | null {
   try {
-    const last = JSON.parse(getPref('walkProgress') ?? 'null') as Kept | null;
+    const last = JSON.parse(getPref(pref) ?? 'null') as Kept | null;
     return last && last.date === date && last.to === to && Number.isFinite(last.left?.distance) ? last : null;
   } catch {
     return null;
@@ -67,6 +70,8 @@ const plus = (a: Walk, b: Walk): Walk => ({ distance: a.distance + b.distance, m
 export function useTrekProgress(now: number): TrekProgress {
   const itinerary = useItinerary();
   const fix = useSyncExternalStore(liveFix.subscribe, liveFix.get);
+  const walk = useDayWalk(now);
+  const goal = walk?.kind === 'goal' ? walk : null;
   const today = nowLocal(now).date;
   // Every walking day in the plan that follows mapped trails, in order.
   const days = useMemo(
@@ -82,30 +87,33 @@ export function useTrekProgress(now: number): TrekProgress {
   );
 
   return useMemo(() => {
+    // What is left to an end of the day's walk: from the phone's position, else from where it last was today.
+    const leftTo = (pref: string, key: string, end: { lat: number; lon: number }, reachToM: number): { left: Walk; asOf: number | null } | null => {
+      const live = fix && Date.now() - fix.at < FIX_FRESH_MS ? trailBetween(fix, end, 120 + fix.accuracy, reachToM) : null;
+      if (live) {
+        const left = live.distance < THERE_M ? none : live;
+        setPref(pref, JSON.stringify({ date: today, to: key, left, at: Date.now() } satisfies Kept));
+        return { left, asOf: null };
+      }
+      const last = kept(pref, today, key);
+      return last ? { left: last.left, asOf: last.at } : null;
+    };
     const todays = days.filter((d) => d.date === today);
     const whole = todays.reduce((sum, d) => plus(sum, d.walk), none);
     const end = PLACE_BY_ID.get(todays[todays.length - 1]?.to ?? '');
-    let left: Walk | null = null;
-    let asOf: number | null = null;
-    if (end) {
-      const live = fix && Date.now() - fix.at < FIX_FRESH_MS ? trailBetween(fix, end, 120 + fix.accuracy) : null;
-      if (live) {
-        left = live.distance < THERE_M ? none : live;
-        setPref('walkProgress', JSON.stringify({ date: today, to: end.id, left, at: Date.now() } satisfies Kept));
-      } else {
-        const last = kept(today, end.id);
-        if (last) [left, asOf] = [last.left, last.at];
-      }
-    }
-    const todayBar = end && left ? { ...bar(whole, left), asOf } : null;
+    const planAt = end ? leftTo('walkProgress', end.id, end, 150) : null;
+    const planBar = planAt ? { ...bar(whole, planAt.left), asOf: planAt.asOf } : null;
+    // A goal set for today is what today's figures count to. The whole trek still follows the plan.
+    const goalAt = goal ? leftTo('goalProgress', goal.key, goal.to, GOAL_REACH_M) : null;
+    const goalBar = goal?.whole && goalAt ? { ...bar(goal.whole, goalAt.left), asOf: goalAt.asOf } : null;
 
     const before = days.filter((d) => d.date < today).reduce((sum, d) => plus(sum, d.walk), none);
     const after = days.filter((d) => d.date > today).reduce((sum, d) => plus(sum, d.walk), none);
     const all = plus(plus(before, whole), after);
     // Today counts for as much of it as has been walked; until the phone is located on it, for none.
-    const stillToday: Walk = todayBar ? { distance: todayBar.leftM, minutes: todayBar.minutesLeft, ascent: todayBar.climbLeftM, descent: 0 } : whole;
+    const stillToday: Walk = planBar ? { distance: planBar.leftM, minutes: planBar.minutesLeft, ascent: planBar.climbLeftM, descent: 0 } : whole;
     const walkedDays = new Set(days.filter((d) => d.date <= today).map((d) => d.date)).size;
     const trek = new Set(days.map((d) => d.date)).size >= 2 ? { ...bar(all, plus(stillToday, after)), day: walkedDays, days: new Set(days.map((d) => d.date)).size } : null;
-    return { today: todayBar, walkingToday: !!end, trek };
-  }, [days, today, fix]);
+    return { today: goal ? goalBar : planBar, walkingToday: !!goal || !!end, goalName: goal ? goal.to.name : null, trek };
+  }, [days, today, fix, goal]);
 }
