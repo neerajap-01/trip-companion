@@ -41,6 +41,8 @@ export interface Poi {
   lat: number;
   lon: number;
 }
+/** The map's own drawings (routes, walks, dots): a name written by one of these is not a place's name on the map. */
+const OWN_SOURCES = new Set(['route', 'today', 'tracks', 'wayback', 'routes', 'pois']);
 export const POI_LAYERS = { health: 'poi-health', water: 'poi-water', lodges: 'poi-lodges' } as const;
 export type PoiGroup = keyof typeof POI_LAYERS;
 
@@ -361,15 +363,20 @@ export function MapView({ pack, extras = [], terrain = null, pins, people = [], 
         if (box) map.fitBounds(box, { padding: { top: 90, bottom: 190, left: 70, right: 80 }, maxZoom: 14, duration: 0 });
       }
     });
-    // A tap near a dot selects it. The search box is generous (a fingertip, not a pixel).
+    // A tap on or near a dot selects it, and so does a tap on a place's name as the map itself writes it.
+    // What is right under the finger wins; failing that, the search is generous (a fingertip, not a pixel).
     map.on('click', (event) => {
       const { x, y } = event.point;
       const layers = Object.values(POI_LAYERS).filter((id) => map.getLayer(id));
-      const hit = map.queryRenderedFeatures([[x - 20, y - 20], [x + 20, y + 20]], { layers })[0];
+      const isName = (f: maplibregl.MapGeoJSONFeature) => f.layer.type === 'symbol' && f.geometry.type === 'Point' && !OWN_SOURCES.has(f.source) && !!(f.properties['name:en'] || f.properties.name);
+      const dot = (reach: number) => map.queryRenderedFeatures([[x - reach, y - reach], [x + reach, y + reach]], { layers })[0];
+      const name = (reach: number) => map.queryRenderedFeatures([[x - reach, y - reach], [x + reach, y + reach]]).find(isName);
+      const hit = dot(4) ?? name(2) ?? dot(20) ?? name(14);
       onSelectRef.current(null);
       if (hit && hit.geometry.type === 'Point') {
         const [lon, lat] = hit.geometry.coordinates as [number, number];
-        onPoiRef.current?.({ name: String(hit.properties.name ?? ''), kind: String(hit.properties.kind ?? ''), lat, lon });
+        const written = isName(hit);
+        onPoiRef.current?.({ name: String((written ? hit.properties['name:en'] || hit.properties.name : hit.properties.name) ?? ''), kind: written ? 'place' : String(hit.properties.kind ?? ''), lat, lon });
       } else {
         onPoiRef.current?.(null);
       }

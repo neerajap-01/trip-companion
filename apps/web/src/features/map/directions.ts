@@ -17,9 +17,9 @@ import { appNow, deviceZone, nowLocal, useNow } from '@/lib/time.ts';
 import { useTrip } from '@/lib/trip.tsx';
 import { km, LEGS, pathBetween, PLACE_BY_ID, type PathLeg } from './geo.ts';
 import { wayWord } from './offroute.ts';
-import { useDayWalk } from './goal.ts';
+import { GOAL_REACH_M, useDayWalk } from './goal.ts';
 import { useRoutes } from './routes.ts';
-import { arrivalFor, liveFix, noteFix, stretchMinutes, trailBetween, walkTime } from './walktime.ts';
+import { arrivalFor, liveFix, noteFix, stretchMinutes, trailBetween, trailWay, walkTime } from './walktime.ts';
 
 // ------------------------------------------------------------------ switches
 
@@ -28,12 +28,56 @@ export const directionsOn = createStore(getPref('directions') === 'on');
 export function setDirectionsOn(on: boolean): void {
   setPref('directions', on ? 'on' : 'off');
   directionsOn.set(on);
+  // Directions to one place end with the directions themselves.
+  if (!on) setDestination(null);
 }
 /** Whether the directions are also spoken. The app's Mute switch silences them as well. */
 export const directionsVoice = createStore(getPref('directionsVoice') !== 'off');
 export function setDirectionsVoice(on: boolean): void {
   setPref('directionsVoice', on ? 'on' : 'off');
   directionsVoice.set(on);
+}
+
+// ------------------------------------------------------------------ directions to one place, on this phone only
+
+/**
+ * A place this phone is being guided to, from where it was when that was asked. It is this phone's own:
+ * the group's goal and the plan are not touched. It ends on arriving, with the day, or when directions are
+ * switched off or pointed somewhere else.
+ */
+export interface Destination {
+  name: string;
+  lat: number;
+  lon: number;
+  from: { lat: number; lon: number };
+  date: string;
+  at: number;
+}
+function keptDestination(): Destination | null {
+  try {
+    const kept = JSON.parse(getPref('directionsTo') || 'null') as Destination | null;
+    return kept && kept.date === nowLocal().date && Number.isFinite(kept.lat) && Number.isFinite(kept.lon) && Number.isFinite(kept.from?.lat) && Number.isFinite(kept.from?.lon) ? kept : null;
+  } catch {
+    return null;
+  }
+}
+export const destination = createStore<Destination | null>(keptDestination());
+/** Guide this phone to a place from where it is. Says why not, when it cannot: 'far' (no mapped trail joins the two) or 'there' (already at it). */
+export function setDestination(to: { name: string; lat: number; lon: number } | null, from?: { lat: number; lon: number }): 'ok' | 'far' | 'there' {
+  if (!to || !from) {
+    if (destination.get()) {
+      setPref('directionsTo', null);
+      destination.set(null);
+    }
+    return 'ok';
+  }
+  const way = trailBetween(from, to, GOAL_REACH_M, GOAL_REACH_M);
+  if (!way) return 'far';
+  if (way.distance < 100) return 'there';
+  const next: Destination = { name: to.name, lat: to.lat, lon: to.lon, from: { lat: from.lat, lon: from.lon }, date: nowLocal().date, at: Date.now() };
+  setPref('directionsTo', JSON.stringify(next));
+  destination.set(next);
+  return 'ok';
 }
 
 // ------------------------------------------------------------------ a route with its steps
@@ -343,6 +387,8 @@ interface Source {
   dayStop: string;
   /** True when the route itself ends at the day's stop (today's goal): what is left is then counted to its end. */
   toEnd?: boolean;
+  /** Called once the walker has reached the end of it. */
+  arrive?: () => void;
   forwards: () => Guide | null;
   backwards: () => Guide | null;
 }
@@ -491,7 +537,11 @@ function follow(sources: Source[]): void {
     }
   }
   guidance.set({ state: 'on', name: guide.name, next: view(upcoming[0]), then: view(upcoming[1]), now, toGo, said: lastSaid });
+  if (source.arrive && guide === forwards && total - s <= ARRIVED_M) source.arrive();
 }
+
+/** Within this distance of the end of the way to a place, the walker is there. */
+const ARRIVED_M = 40;
 
 /** Mounted once for the whole app: keeps the directions going on whatever screen is open. */
 export function useDirections(): void {
@@ -506,15 +556,37 @@ export function useDirections(): void {
   const chosenKey = chosen ? `${chosen.id}:${chosen.line.length}` : '';
   const dayWalk = useDayWalk(useNow());
   const goal = dayWalk?.kind === 'goal' ? dayWalk : null;
+  const asked = useSyncExternalStore(destination.subscribe, destination.get);
+  const to_ = asked && asked.date === today ? asked : null;
 
   // Built only when first needed, and once: a long route takes a moment to read through.
   const sources = useMemo(() => {
-    const once = (make: () => Guide | null) => {
-      let made: Guide | null | undefined;
+    const once = <T,>(make: () => T | null) => {
+      let made: T | null | undefined;
       return () => (made === undefined ? (made = make()) : made);
     };
     const out: Source[] = [];
-    // The group's goal for today comes first: it is where the group is actually walking to.
+    // A place this phone asked to be guided to comes before everything else.
+    if (to_) {
+      const way = once(() => trailWay(to_.from, to_, GOAL_REACH_M));
+      const name = `the way to ${to_.name}`;
+      out.push({
+        id: `to:${to_.at}`,
+        name: `To ${to_.name}`,
+        dayStop: '',
+        toEnd: true,
+        arrive: () => setDestination(null),
+        forwards: once(() => {
+          const w = way();
+          return w ? guideOnWay('to', name, w, to_.name, 'Where you asked to go') : null;
+        }),
+        backwards: once(() => {
+          const w = way();
+          return w ? guideOnWay('to-back', `${name}, the other way`, { path: turnedRound(w.path), skip: w.short, short: w.skip }, 'where you started', 'Where you started') : null;
+        }),
+      });
+    }
+    // The group's goal for today comes next: it is where the group is actually walking to.
     const way = goal?.way;
     if (goal && way) {
       const back = { path: turnedRound(way.path), skip: way.short, short: way.skip };
@@ -544,7 +616,7 @@ export function useDirections(): void {
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [from, to, chosenKey, goal?.key]);
+  }, [from, to, chosenKey, goal?.key, to_?.at]);
 
   useEffect(() => {
     if (!on) {
