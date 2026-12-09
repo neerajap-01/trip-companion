@@ -58,7 +58,30 @@ function tryLocation(): Promise<{ state: State; why: string }> {
   );
 }
 
-function Item({ icon, title, use, state, why, busy, onCheck, checkLabel, extra }: { icon: ReactNode; title: string; use: string; state: State; why?: string; busy?: boolean; onCheck?: () => void; checkLabel?: string; extra?: ReactNode }) {
+/** iPhones and iPads: every browser and every Home Screen app there runs on Safari's engine, so Safari's switches are the ones that count. */
+const APPLE = typeof navigator !== 'undefined' && (/iPhone|iPod|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+/** Opened from the Home Screen, not in a browser tab. */
+const INSTALLED = typeof window !== 'undefined' && ((navigator as Navigator & { standalone?: boolean }).standalone === true || window.matchMedia?.('(display-mode: standalone)').matches === true);
+
+/** Where an iPhone keeps the location switch for an app on the Home Screen. Not where anyone would look: it is filed under Safari, whichever browser added the app. */
+function IphoneLocationSteps() {
+  return (
+    <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm">
+      <li>
+        Open the Settings app, then Privacy &amp; Security, then Location Services, then <span className="font-semibold">Safari Websites</span>. Choose “While Using the App” and switch Precise Location on. (The Chrome entry does not count for this app.)
+      </li>
+      <li>
+        Settings, then Apps, then Safari, then Location: choose “Ask” or “Allow”, not “Deny”.
+      </li>
+      <li>Close this app completely (swipe it away), open it again, and tap “Ask for it now” here. Answer “Allow”.</li>
+      <li>
+        Still blocked? Some newer iPhones refuse a Home Screen app by mistake. Settings, then General, then Transfer or Reset iPhone, then Reset, then <span className="font-semibold">Reset Location &amp; Privacy</span>. Nothing is deleted: every app on the phone just asks again. Then do step 3.
+      </li>
+    </ol>
+  );
+}
+
+function Item({ icon, title, use, state, why, busy, onCheck, checkLabel, extra, blockedHelp }: { icon: ReactNode; title: string; use: string; state: State; why?: string; busy?: boolean; onCheck?: () => void; checkLabel?: string; extra?: ReactNode; blockedHelp?: ReactNode }) {
   return (
     <li className="py-4">
       <div className="flex items-start gap-3">
@@ -70,7 +93,8 @@ function Item({ icon, title, use, state, why, busy, onCheck, checkLabel, extra }
           </p>
           <p className="mt-0.5 text-sm text-ink-soft">{use}</p>
           {why && <p className="mt-1 text-sm font-semibold">{why}</p>}
-          {state === 'blocked' && <p className="mt-1 text-sm font-semibold text-danger">The {DEVICE} is refusing this, so the app cannot ask again. Turn it back on as described under “Blocked?” below, then check here again.</p>}
+          {state === 'blocked' && <p className="mt-1 text-sm font-semibold text-danger">The {DEVICE} is refusing this, so the app cannot ask again. {blockedHelp ? 'Turn it back on like this, then check here again:' : 'Turn it back on as described under “Blocked?” below, then check here again.'}</p>}
+          {state === 'blocked' && blockedHelp}
           <div className="mt-2 flex flex-wrap gap-2">
             {onCheck && state !== 'missing' && (
               <Button onClick={onCheck} disabled={busy}>
@@ -152,6 +176,7 @@ export function Permissions() {
             why={place.why}
             busy={busy === 'place'}
             onCheck={() => void run('place', async () => setPlace(await tryLocation()))}
+            blockedHelp={APPLE && INSTALLED ? <IphoneLocationSteps /> : undefined}
           />
           <Item
             icon={<Bell className="size-6" aria-hidden />}
@@ -184,7 +209,7 @@ export function Permissions() {
           </p>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm">
             <li>
-              <span className="font-semibold">iPhone, app on the Home Screen:</span> the microphone, camera and location are asked for again each time the app is opened, so there is nothing left switched on. To stop notifications: Settings, then Notifications, then Trip Companion.
+              <span className="font-semibold">iPhone, app on the Home Screen:</span> the app runs on Safari, whichever browser added it, so Safari's switches count and Chrome's do not. Location: Settings, then Privacy &amp; Security, then Location Services, then Safari Websites. Microphone, camera and location: Settings, then Apps, then Safari. After changing one, close the app completely and open it again. To stop notifications: Settings, then Notifications, then Trip Companion.
             </li>
             <li>
               <span className="font-semibold">iPhone, in Safari:</span> tap the button at the left of the address bar, then Website Settings. Or in the Settings app: Apps, then Safari, then Camera, Microphone or Location.

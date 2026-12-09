@@ -418,6 +418,23 @@ test('More is short and in order; settings and permissions have their own pages;
   await phone.close();
 });
 
+test('an iPhone Home Screen app whose location is refused is told where the switch really is: under Safari, not the browser that added it', async ({ browser }) => {
+  const invite = freshTrip();
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1' });
+  await phone.addInitScript(() => Object.defineProperty(navigator, 'standalone', { get: () => true }));
+  const page = await join_(phone, invite, 'Asha');
+  await page.goto('/permissions');
+  const row = page.getByRole('listitem').filter({ hasText: 'For your dot on the map' }).first();
+  await row.getByRole('button', { name: 'Ask for it now' }).click();
+  await expect(row.getByText('Blocked', { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(row.getByText('Safari Websites')).toBeVisible();
+  await expect(row.getByText(/The Chrome entry does not count/)).toBeVisible();
+  await expect(row.getByText('Reset Location & Privacy')).toBeVisible();
+  await row.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'test-results/permissions-iphone-location-blocked.png' });
+  await phone.close();
+});
+
 test('pictures: a few drawings first, the rest and every flag behind one tile, or a photo of your own', async ({ browser }) => {
   const invite = freshTrip();
   const phoneA = await browser.newContext();
